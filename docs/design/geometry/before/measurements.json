@@ -1,0 +1,2150 @@
+[
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "section": "dashboard",
+    "horizontalOverflow": false,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "sidebar": {
+      "x": 12,
+      "y": 81.88,
+      "width": 220,
+      "height": 794.13
+    },
+    "main": {
+      "x": 280,
+      "y": 88,
+      "width": 1136,
+      "height": 830
+    },
+    "breadcrumb": null,
+    "pageHeader": {
+      "x": 312,
+      "y": 120,
+      "width": 1072,
+      "height": 133.09
+    },
+    "heading": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "firstCard": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "inputHeights": [],
+    "rowHeights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "navItems": [
+      {
+        "label": "Dashboard",
+        "aria": "Dashboard",
+        "x": 31.1875,
+        "y": 119.875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Leads",
+        "aria": "Leads",
+        "x": 31.1875,
+        "y": 217.0625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Clientes",
+        "aria": "Clientes",
+        "x": 31.1875,
+        "y": 314.25,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Contratos",
+        "aria": "Contratos",
+        "x": 31.1875,
+        "y": 366.25,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Catálogo e LPU",
+        "aria": "Catálogo e LPU",
+        "x": 31.1875,
+        "y": 463.4375,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Serviços contratados",
+        "aria": "Serviços contratados",
+        "x": 31.1875,
+        "y": 515.4375,
+        "width": 180.625,
+        "height": 54
+      },
+      {
+        "label": "Projetos e tarefas",
+        "aria": "Projetos e tarefas",
+        "x": 31.1875,
+        "y": 622.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Agenda e ritos",
+        "aria": "Agenda e ritos",
+        "x": 31.1875,
+        "y": 674.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Documentos ISO",
+        "aria": "Documentos ISO",
+        "x": 31.1875,
+        "y": 726.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Treinamentos",
+        "aria": "Treinamentos",
+        "x": 31.1875,
+        "y": 778.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Alocações",
+        "aria": "Alocações",
+        "x": 31.1875,
+        "y": 830.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Normas e modelos",
+        "aria": "Normas e modelos",
+        "x": 31.1875,
+        "y": 927.8125,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Implantações ISO",
+        "aria": "Implantações ISO",
+        "x": 31.1875,
+        "y": 979.8125,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Medições e BM",
+        "aria": "Medições e BM",
+        "x": 31.1875,
+        "y": 1077,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Organização",
+        "aria": "Organização",
+        "x": 31.1875,
+        "y": 1174.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Usuários",
+        "aria": "Usuários",
+        "x": 31.1875,
+        "y": 1226.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Perfis e permissões",
+        "aria": "Perfis e permissões",
+        "x": 31.1875,
+        "y": 1278.1875,
+        "width": 180.625,
+        "height": 54
+      },
+      {
+        "label": "Identidade visual",
+        "aria": "Identidade visual",
+        "x": 31.1875,
+        "y": 1340.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Segurança",
+        "aria": "Segurança",
+        "x": 31.1875,
+        "y": 1392.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Auditoria",
+        "aria": "Auditoria",
+        "x": 31.1875,
+        "y": 1444.1875,
+        "width": 180.625,
+        "height": 44
+      }
+    ],
+    "navGaps": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "duplicateNavLabels": [],
+    "visibleActionGroups": 1
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "section": "leads",
+    "horizontalOverflow": false,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "sidebar": {
+      "x": 12,
+      "y": 81.88,
+      "width": 220,
+      "height": 794.13
+    },
+    "main": {
+      "x": 280,
+      "y": 88,
+      "width": 1136,
+      "height": 1360.19
+    },
+    "breadcrumb": null,
+    "pageHeader": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "heading": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "firstCard": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "inputHeights": [
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44
+    ],
+    "rowHeights": [
+      119.45,
+      81.67,
+      100.56,
+      100.56,
+      100.56
+    ],
+    "navItems": [
+      {
+        "label": "Dashboard",
+        "aria": "Dashboard",
+        "x": 31.1875,
+        "y": 119.875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Leads",
+        "aria": "Leads",
+        "x": 31.1875,
+        "y": 217.0625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Clientes",
+        "aria": "Clientes",
+        "x": 31.1875,
+        "y": 314.25,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Contratos",
+        "aria": "Contratos",
+        "x": 31.1875,
+        "y": 366.25,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Catálogo e LPU",
+        "aria": "Catálogo e LPU",
+        "x": 31.1875,
+        "y": 463.4375,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Serviços contratados",
+        "aria": "Serviços contratados",
+        "x": 31.1875,
+        "y": 515.4375,
+        "width": 180.625,
+        "height": 54
+      },
+      {
+        "label": "Projetos e tarefas",
+        "aria": "Projetos e tarefas",
+        "x": 31.1875,
+        "y": 622.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Agenda e ritos",
+        "aria": "Agenda e ritos",
+        "x": 31.1875,
+        "y": 674.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Documentos ISO",
+        "aria": "Documentos ISO",
+        "x": 31.1875,
+        "y": 726.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Treinamentos",
+        "aria": "Treinamentos",
+        "x": 31.1875,
+        "y": 778.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Alocações",
+        "aria": "Alocações",
+        "x": 31.1875,
+        "y": 830.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Normas e modelos",
+        "aria": "Normas e modelos",
+        "x": 31.1875,
+        "y": 927.8125,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Implantações ISO",
+        "aria": "Implantações ISO",
+        "x": 31.1875,
+        "y": 979.8125,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Medições e BM",
+        "aria": "Medições e BM",
+        "x": 31.1875,
+        "y": 1077,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Organização",
+        "aria": "Organização",
+        "x": 31.1875,
+        "y": 1174.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Usuários",
+        "aria": "Usuários",
+        "x": 31.1875,
+        "y": 1226.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Perfis e permissões",
+        "aria": "Perfis e permissões",
+        "x": 31.1875,
+        "y": 1278.1875,
+        "width": 180.625,
+        "height": 54
+      },
+      {
+        "label": "Identidade visual",
+        "aria": "Identidade visual",
+        "x": 31.1875,
+        "y": 1340.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Segurança",
+        "aria": "Segurança",
+        "x": 31.1875,
+        "y": 1392.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Auditoria",
+        "aria": "Auditoria",
+        "x": 31.1875,
+        "y": 1444.1875,
+        "width": 180.625,
+        "height": 44
+      }
+    ],
+    "navGaps": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "duplicateNavLabels": [],
+    "visibleActionGroups": 39
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "section": "customers",
+    "horizontalOverflow": false,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "sidebar": {
+      "x": 12,
+      "y": 81.88,
+      "width": 220,
+      "height": 794.13
+    },
+    "main": {
+      "x": 280,
+      "y": 88,
+      "width": 1136,
+      "height": 2349.59
+    },
+    "breadcrumb": null,
+    "pageHeader": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "heading": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "firstCard": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "inputHeights": [
+      44
+    ],
+    "rowHeights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "navItems": [
+      {
+        "label": "Dashboard",
+        "aria": "Dashboard",
+        "x": 31.1875,
+        "y": 119.875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Leads",
+        "aria": "Leads",
+        "x": 31.1875,
+        "y": 217.0625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Clientes",
+        "aria": "Clientes",
+        "x": 31.1875,
+        "y": 314.25,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Contratos",
+        "aria": "Contratos",
+        "x": 31.1875,
+        "y": 366.25,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Catálogo e LPU",
+        "aria": "Catálogo e LPU",
+        "x": 31.1875,
+        "y": 463.4375,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Serviços contratados",
+        "aria": "Serviços contratados",
+        "x": 31.1875,
+        "y": 515.4375,
+        "width": 180.625,
+        "height": 54
+      },
+      {
+        "label": "Projetos e tarefas",
+        "aria": "Projetos e tarefas",
+        "x": 31.1875,
+        "y": 622.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Agenda e ritos",
+        "aria": "Agenda e ritos",
+        "x": 31.1875,
+        "y": 674.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Documentos ISO",
+        "aria": "Documentos ISO",
+        "x": 31.1875,
+        "y": 726.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Treinamentos",
+        "aria": "Treinamentos",
+        "x": 31.1875,
+        "y": 778.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Alocações",
+        "aria": "Alocações",
+        "x": 31.1875,
+        "y": 830.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Normas e modelos",
+        "aria": "Normas e modelos",
+        "x": 31.1875,
+        "y": 927.8125,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Implantações ISO",
+        "aria": "Implantações ISO",
+        "x": 31.1875,
+        "y": 979.8125,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Medições e BM",
+        "aria": "Medições e BM",
+        "x": 31.1875,
+        "y": 1077,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Organização",
+        "aria": "Organização",
+        "x": 31.1875,
+        "y": 1174.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Usuários",
+        "aria": "Usuários",
+        "x": 31.1875,
+        "y": 1226.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Perfis e permissões",
+        "aria": "Perfis e permissões",
+        "x": 31.1875,
+        "y": 1278.1875,
+        "width": 180.625,
+        "height": 54
+      },
+      {
+        "label": "Identidade visual",
+        "aria": "Identidade visual",
+        "x": 31.1875,
+        "y": 1340.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Segurança",
+        "aria": "Segurança",
+        "x": 31.1875,
+        "y": 1392.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Auditoria",
+        "aria": "Auditoria",
+        "x": 31.1875,
+        "y": 1444.1875,
+        "width": 180.625,
+        "height": 44
+      }
+    ],
+    "navGaps": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "duplicateNavLabels": [],
+    "visibleActionGroups": 0
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "section": "contracts",
+    "horizontalOverflow": false,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "sidebar": {
+      "x": 12,
+      "y": 81.88,
+      "width": 220,
+      "height": 794.13
+    },
+    "main": {
+      "x": 280,
+      "y": 88,
+      "width": 1136,
+      "height": 1126.31
+    },
+    "breadcrumb": null,
+    "pageHeader": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "heading": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "firstCard": {
+      "x": 312,
+      "y": 213.59,
+      "width": 1072,
+      "height": 842.72
+    },
+    "inputHeights": [
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44
+    ],
+    "rowHeights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "navItems": [
+      {
+        "label": "Dashboard",
+        "aria": "Dashboard",
+        "x": 31.1875,
+        "y": 119.875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Leads",
+        "aria": "Leads",
+        "x": 31.1875,
+        "y": 217.0625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Clientes",
+        "aria": "Clientes",
+        "x": 31.1875,
+        "y": 314.25,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Contratos",
+        "aria": "Contratos",
+        "x": 31.1875,
+        "y": 366.25,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Catálogo e LPU",
+        "aria": "Catálogo e LPU",
+        "x": 31.1875,
+        "y": 463.4375,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Serviços contratados",
+        "aria": "Serviços contratados",
+        "x": 31.1875,
+        "y": 515.4375,
+        "width": 180.625,
+        "height": 54
+      },
+      {
+        "label": "Projetos e tarefas",
+        "aria": "Projetos e tarefas",
+        "x": 31.1875,
+        "y": 622.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Agenda e ritos",
+        "aria": "Agenda e ritos",
+        "x": 31.1875,
+        "y": 674.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Documentos ISO",
+        "aria": "Documentos ISO",
+        "x": 31.1875,
+        "y": 726.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Treinamentos",
+        "aria": "Treinamentos",
+        "x": 31.1875,
+        "y": 778.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Alocações",
+        "aria": "Alocações",
+        "x": 31.1875,
+        "y": 830.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Normas e modelos",
+        "aria": "Normas e modelos",
+        "x": 31.1875,
+        "y": 927.8125,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Implantações ISO",
+        "aria": "Implantações ISO",
+        "x": 31.1875,
+        "y": 979.8125,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Medições e BM",
+        "aria": "Medições e BM",
+        "x": 31.1875,
+        "y": 1077,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Organização",
+        "aria": "Organização",
+        "x": 31.1875,
+        "y": 1174.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Usuários",
+        "aria": "Usuários",
+        "x": 31.1875,
+        "y": 1226.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Perfis e permissões",
+        "aria": "Perfis e permissões",
+        "x": 31.1875,
+        "y": 1278.1875,
+        "width": 180.625,
+        "height": 54
+      },
+      {
+        "label": "Identidade visual",
+        "aria": "Identidade visual",
+        "x": 31.1875,
+        "y": 1340.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Segurança",
+        "aria": "Segurança",
+        "x": 31.1875,
+        "y": 1392.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Auditoria",
+        "aria": "Auditoria",
+        "x": 31.1875,
+        "y": 1444.1875,
+        "width": 180.625,
+        "height": 44
+      }
+    ],
+    "navGaps": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "duplicateNavLabels": [],
+    "visibleActionGroups": 0
+  },
+  {
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "section": "dashboard",
+    "horizontalOverflow": false,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "sidebar": {
+      "x": 12,
+      "y": 81.88,
+      "width": 220,
+      "height": 662.13
+    },
+    "main": {
+      "x": 248,
+      "y": 88,
+      "width": 760,
+      "height": 2183.91
+    },
+    "breadcrumb": null,
+    "pageHeader": {
+      "x": 280,
+      "y": 120,
+      "width": 696,
+      "height": 114.84
+    },
+    "heading": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "firstCard": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "inputHeights": [],
+    "rowHeights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "navItems": [
+      {
+        "label": "Dashboard",
+        "aria": "Dashboard",
+        "x": 31.1875,
+        "y": 119.875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Leads",
+        "aria": "Leads",
+        "x": 31.1875,
+        "y": 217.0625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Clientes",
+        "aria": "Clientes",
+        "x": 31.1875,
+        "y": 314.25,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Contratos",
+        "aria": "Contratos",
+        "x": 31.1875,
+        "y": 366.25,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Catálogo e LPU",
+        "aria": "Catálogo e LPU",
+        "x": 31.1875,
+        "y": 463.4375,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Serviços contratados",
+        "aria": "Serviços contratados",
+        "x": 31.1875,
+        "y": 515.4375,
+        "width": 180.625,
+        "height": 54
+      },
+      {
+        "label": "Projetos e tarefas",
+        "aria": "Projetos e tarefas",
+        "x": 31.1875,
+        "y": 622.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Agenda e ritos",
+        "aria": "Agenda e ritos",
+        "x": 31.1875,
+        "y": 674.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Documentos ISO",
+        "aria": "Documentos ISO",
+        "x": 31.1875,
+        "y": 726.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Treinamentos",
+        "aria": "Treinamentos",
+        "x": 31.1875,
+        "y": 778.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Alocações",
+        "aria": "Alocações",
+        "x": 31.1875,
+        "y": 830.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Normas e modelos",
+        "aria": "Normas e modelos",
+        "x": 31.1875,
+        "y": 927.8125,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Implantações ISO",
+        "aria": "Implantações ISO",
+        "x": 31.1875,
+        "y": 979.8125,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Medições e BM",
+        "aria": "Medições e BM",
+        "x": 31.1875,
+        "y": 1077,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Organização",
+        "aria": "Organização",
+        "x": 31.1875,
+        "y": 1174.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Usuários",
+        "aria": "Usuários",
+        "x": 31.1875,
+        "y": 1226.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Perfis e permissões",
+        "aria": "Perfis e permissões",
+        "x": 31.1875,
+        "y": 1278.1875,
+        "width": 180.625,
+        "height": 54
+      },
+      {
+        "label": "Identidade visual",
+        "aria": "Identidade visual",
+        "x": 31.1875,
+        "y": 1340.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Segurança",
+        "aria": "Segurança",
+        "x": 31.1875,
+        "y": 1392.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Auditoria",
+        "aria": "Auditoria",
+        "x": 31.1875,
+        "y": 1444.1875,
+        "width": 180.625,
+        "height": 44
+      }
+    ],
+    "navGaps": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "duplicateNavLabels": [],
+    "visibleActionGroups": 0
+  },
+  {
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "section": "leads",
+    "horizontalOverflow": false,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "sidebar": {
+      "x": 12,
+      "y": 81.88,
+      "width": 220,
+      "height": 662.13
+    },
+    "main": {
+      "x": 248,
+      "y": 88,
+      "width": 760,
+      "height": 1539.72
+    },
+    "breadcrumb": null,
+    "pageHeader": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "heading": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "firstCard": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "inputHeights": [
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44
+    ],
+    "rowHeights": [
+      119.45,
+      81.67,
+      100.56,
+      100.56,
+      100.56
+    ],
+    "navItems": [
+      {
+        "label": "Dashboard",
+        "aria": "Dashboard",
+        "x": 31.1875,
+        "y": 119.875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Leads",
+        "aria": "Leads",
+        "x": 31.1875,
+        "y": 217.0625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Clientes",
+        "aria": "Clientes",
+        "x": 31.1875,
+        "y": 314.25,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Contratos",
+        "aria": "Contratos",
+        "x": 31.1875,
+        "y": 366.25,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Catálogo e LPU",
+        "aria": "Catálogo e LPU",
+        "x": 31.1875,
+        "y": 463.4375,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Serviços contratados",
+        "aria": "Serviços contratados",
+        "x": 31.1875,
+        "y": 515.4375,
+        "width": 180.625,
+        "height": 54
+      },
+      {
+        "label": "Projetos e tarefas",
+        "aria": "Projetos e tarefas",
+        "x": 31.1875,
+        "y": 622.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Agenda e ritos",
+        "aria": "Agenda e ritos",
+        "x": 31.1875,
+        "y": 674.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Documentos ISO",
+        "aria": "Documentos ISO",
+        "x": 31.1875,
+        "y": 726.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Treinamentos",
+        "aria": "Treinamentos",
+        "x": 31.1875,
+        "y": 778.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Alocações",
+        "aria": "Alocações",
+        "x": 31.1875,
+        "y": 830.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Normas e modelos",
+        "aria": "Normas e modelos",
+        "x": 31.1875,
+        "y": 927.8125,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Implantações ISO",
+        "aria": "Implantações ISO",
+        "x": 31.1875,
+        "y": 979.8125,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Medições e BM",
+        "aria": "Medições e BM",
+        "x": 31.1875,
+        "y": 1077,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Organização",
+        "aria": "Organização",
+        "x": 31.1875,
+        "y": 1174.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Usuários",
+        "aria": "Usuários",
+        "x": 31.1875,
+        "y": 1226.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Perfis e permissões",
+        "aria": "Perfis e permissões",
+        "x": 31.1875,
+        "y": 1278.1875,
+        "width": 180.625,
+        "height": 54
+      },
+      {
+        "label": "Identidade visual",
+        "aria": "Identidade visual",
+        "x": 31.1875,
+        "y": 1340.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Segurança",
+        "aria": "Segurança",
+        "x": 31.1875,
+        "y": 1392.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Auditoria",
+        "aria": "Auditoria",
+        "x": 31.1875,
+        "y": 1444.1875,
+        "width": 180.625,
+        "height": 44
+      }
+    ],
+    "navGaps": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "duplicateNavLabels": [],
+    "visibleActionGroups": 39
+  },
+  {
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "section": "customers",
+    "horizontalOverflow": false,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "sidebar": {
+      "x": 12,
+      "y": 81.88,
+      "width": 220,
+      "height": 662.13
+    },
+    "main": {
+      "x": 248,
+      "y": 88,
+      "width": 760,
+      "height": 2427.45
+    },
+    "breadcrumb": null,
+    "pageHeader": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "heading": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "firstCard": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "inputHeights": [
+      44
+    ],
+    "rowHeights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "navItems": [
+      {
+        "label": "Dashboard",
+        "aria": "Dashboard",
+        "x": 31.1875,
+        "y": 119.875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Leads",
+        "aria": "Leads",
+        "x": 31.1875,
+        "y": 217.0625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Clientes",
+        "aria": "Clientes",
+        "x": 31.1875,
+        "y": 314.25,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Contratos",
+        "aria": "Contratos",
+        "x": 31.1875,
+        "y": 366.25,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Catálogo e LPU",
+        "aria": "Catálogo e LPU",
+        "x": 31.1875,
+        "y": 463.4375,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Serviços contratados",
+        "aria": "Serviços contratados",
+        "x": 31.1875,
+        "y": 515.4375,
+        "width": 180.625,
+        "height": 54
+      },
+      {
+        "label": "Projetos e tarefas",
+        "aria": "Projetos e tarefas",
+        "x": 31.1875,
+        "y": 622.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Agenda e ritos",
+        "aria": "Agenda e ritos",
+        "x": 31.1875,
+        "y": 674.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Documentos ISO",
+        "aria": "Documentos ISO",
+        "x": 31.1875,
+        "y": 726.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Treinamentos",
+        "aria": "Treinamentos",
+        "x": 31.1875,
+        "y": 778.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Alocações",
+        "aria": "Alocações",
+        "x": 31.1875,
+        "y": 830.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Normas e modelos",
+        "aria": "Normas e modelos",
+        "x": 31.1875,
+        "y": 927.8125,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Implantações ISO",
+        "aria": "Implantações ISO",
+        "x": 31.1875,
+        "y": 979.8125,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Medições e BM",
+        "aria": "Medições e BM",
+        "x": 31.1875,
+        "y": 1077,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Organização",
+        "aria": "Organização",
+        "x": 31.1875,
+        "y": 1174.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Usuários",
+        "aria": "Usuários",
+        "x": 31.1875,
+        "y": 1226.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Perfis e permissões",
+        "aria": "Perfis e permissões",
+        "x": 31.1875,
+        "y": 1278.1875,
+        "width": 180.625,
+        "height": 54
+      },
+      {
+        "label": "Identidade visual",
+        "aria": "Identidade visual",
+        "x": 31.1875,
+        "y": 1340.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Segurança",
+        "aria": "Segurança",
+        "x": 31.1875,
+        "y": 1392.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Auditoria",
+        "aria": "Auditoria",
+        "x": 31.1875,
+        "y": 1444.1875,
+        "width": 180.625,
+        "height": 44
+      }
+    ],
+    "navGaps": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "duplicateNavLabels": [],
+    "visibleActionGroups": 0
+  },
+  {
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "section": "contracts",
+    "horizontalOverflow": false,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "sidebar": {
+      "x": 12,
+      "y": 81.88,
+      "width": 220,
+      "height": 662.13
+    },
+    "main": {
+      "x": 248,
+      "y": 88,
+      "width": 760,
+      "height": 1108.41
+    },
+    "breadcrumb": null,
+    "pageHeader": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "heading": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "firstCard": {
+      "x": 280,
+      "y": 209.81,
+      "width": 696,
+      "height": 835.66
+    },
+    "inputHeights": [
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44
+    ],
+    "rowHeights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "navItems": [
+      {
+        "label": "Dashboard",
+        "aria": "Dashboard",
+        "x": 31.1875,
+        "y": 119.875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Leads",
+        "aria": "Leads",
+        "x": 31.1875,
+        "y": 217.0625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Clientes",
+        "aria": "Clientes",
+        "x": 31.1875,
+        "y": 314.25,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Contratos",
+        "aria": "Contratos",
+        "x": 31.1875,
+        "y": 366.25,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Catálogo e LPU",
+        "aria": "Catálogo e LPU",
+        "x": 31.1875,
+        "y": 463.4375,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Serviços contratados",
+        "aria": "Serviços contratados",
+        "x": 31.1875,
+        "y": 515.4375,
+        "width": 180.625,
+        "height": 54
+      },
+      {
+        "label": "Projetos e tarefas",
+        "aria": "Projetos e tarefas",
+        "x": 31.1875,
+        "y": 622.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Agenda e ritos",
+        "aria": "Agenda e ritos",
+        "x": 31.1875,
+        "y": 674.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Documentos ISO",
+        "aria": "Documentos ISO",
+        "x": 31.1875,
+        "y": 726.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Treinamentos",
+        "aria": "Treinamentos",
+        "x": 31.1875,
+        "y": 778.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Alocações",
+        "aria": "Alocações",
+        "x": 31.1875,
+        "y": 830.625,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Normas e modelos",
+        "aria": "Normas e modelos",
+        "x": 31.1875,
+        "y": 927.8125,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Implantações ISO",
+        "aria": "Implantações ISO",
+        "x": 31.1875,
+        "y": 979.8125,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Medições e BM",
+        "aria": "Medições e BM",
+        "x": 31.1875,
+        "y": 1077,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Organização",
+        "aria": "Organização",
+        "x": 31.1875,
+        "y": 1174.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Usuários",
+        "aria": "Usuários",
+        "x": 31.1875,
+        "y": 1226.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Perfis e permissões",
+        "aria": "Perfis e permissões",
+        "x": 31.1875,
+        "y": 1278.1875,
+        "width": 180.625,
+        "height": 54
+      },
+      {
+        "label": "Identidade visual",
+        "aria": "Identidade visual",
+        "x": 31.1875,
+        "y": 1340.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Segurança",
+        "aria": "Segurança",
+        "x": 31.1875,
+        "y": 1392.1875,
+        "width": 180.625,
+        "height": 44
+      },
+      {
+        "label": "Auditoria",
+        "aria": "Auditoria",
+        "x": 31.1875,
+        "y": 1444.1875,
+        "width": 180.625,
+        "height": 44
+      }
+    ],
+    "navGaps": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "duplicateNavLabels": [],
+    "visibleActionGroups": 0
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "section": "dashboard",
+    "horizontalOverflow": false,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "sidebar": {
+      "x": -300,
+      "y": 81.88,
+      "width": 232.98,
+      "height": 738.13
+    },
+    "main": {
+      "x": 12,
+      "y": 76,
+      "width": 366,
+      "height": 3637.73
+    },
+    "breadcrumb": null,
+    "pageHeader": {
+      "x": 28,
+      "y": 92,
+      "width": 334,
+      "height": 147.28
+    },
+    "heading": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "firstCard": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "inputHeights": [],
+    "rowHeights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "navItems": [],
+    "navGaps": [],
+    "duplicateNavLabels": [],
+    "visibleActionGroups": 0
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "section": "leads",
+    "horizontalOverflow": false,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "sidebar": {
+      "x": -300,
+      "y": 81.88,
+      "width": 232.98,
+      "height": 738.13
+    },
+    "main": {
+      "x": 12,
+      "y": 76,
+      "width": 366,
+      "height": 1596.16
+    },
+    "breadcrumb": null,
+    "pageHeader": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "heading": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "firstCard": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "inputHeights": [
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44
+    ],
+    "rowHeights": [
+      119.45,
+      81.67,
+      100.56,
+      100.56,
+      100.56
+    ],
+    "navItems": [],
+    "navGaps": [],
+    "duplicateNavLabels": [],
+    "visibleActionGroups": 39
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "section": "customers",
+    "horizontalOverflow": false,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "sidebar": {
+      "x": -300,
+      "y": 81.88,
+      "width": 232.98,
+      "height": 738.13
+    },
+    "main": {
+      "x": 12,
+      "y": 76,
+      "width": 366,
+      "height": 2456.38
+    },
+    "breadcrumb": null,
+    "pageHeader": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "heading": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "firstCard": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "inputHeights": [
+      44
+    ],
+    "rowHeights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "navItems": [],
+    "navGaps": [],
+    "duplicateNavLabels": [],
+    "visibleActionGroups": 0
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "section": "contracts",
+    "horizontalOverflow": false,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "sidebar": {
+      "x": -300,
+      "y": 81.88,
+      "width": 232.98,
+      "height": 738.13
+    },
+    "main": {
+      "x": 12,
+      "y": 76,
+      "width": 366,
+      "height": 1440.64
+    },
+    "breadcrumb": null,
+    "pageHeader": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "heading": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "firstCard": {
+      "x": 28,
+      "y": 198.89,
+      "width": 334,
+      "height": 1082.97
+    },
+    "inputHeights": [
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44
+    ],
+    "rowHeights": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "navItems": [],
+    "navGaps": [],
+    "duplicateNavLabels": [],
+    "visibleActionGroups": 0
+  }
+]

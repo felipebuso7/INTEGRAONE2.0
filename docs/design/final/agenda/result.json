@@ -1,0 +1,363 @@
+{
+  "views": [
+    {
+      "view": "day",
+      "width": 1440,
+      "screenshot": "docs/design/final/agenda/day-1440.png",
+      "horizontal": false,
+      "agenda": true,
+      "touchTargets": 44
+    },
+    {
+      "view": "week",
+      "width": 1440,
+      "screenshot": "docs/design/final/agenda/week-1440.png",
+      "horizontal": false,
+      "agenda": true,
+      "touchTargets": 322
+    },
+    {
+      "view": "month",
+      "width": 1440,
+      "screenshot": "docs/design/final/agenda/month-1440.png",
+      "horizontal": false,
+      "agenda": true,
+      "touchTargets": 44
+    },
+    {
+      "view": "year",
+      "width": 1440,
+      "screenshot": "docs/design/final/agenda/year-1440.png",
+      "horizontal": false,
+      "agenda": true,
+      "touchTargets": 409
+    },
+    {
+      "view": "list",
+      "width": 1440,
+      "screenshot": "docs/design/final/agenda/list-1440.png",
+      "horizontal": false,
+      "agenda": true,
+      "touchTargets": 44
+    },
+    {
+      "view": "day",
+      "width": 1024,
+      "screenshot": "docs/design/final/agenda/day-1024.png",
+      "horizontal": false,
+      "agenda": true,
+      "touchTargets": 104
+    },
+    {
+      "view": "week",
+      "width": 1024,
+      "screenshot": "docs/design/final/agenda/week-1024.png",
+      "horizontal": false,
+      "agenda": true,
+      "touchTargets": 322
+    },
+    {
+      "view": "month",
+      "width": 1024,
+      "screenshot": "docs/design/final/agenda/month-1024.png",
+      "horizontal": false,
+      "agenda": true,
+      "touchTargets": 44
+    },
+    {
+      "view": "year",
+      "width": 1024,
+      "screenshot": "docs/design/final/agenda/year-1024.png",
+      "horizontal": false,
+      "agenda": true,
+      "touchTargets": 409
+    },
+    {
+      "view": "list",
+      "width": 1024,
+      "screenshot": "docs/design/final/agenda/list-1024.png",
+      "horizontal": false,
+      "agenda": true,
+      "touchTargets": 44
+    },
+    {
+      "view": "day",
+      "width": 768,
+      "screenshot": "docs/design/final/agenda/day-768.png",
+      "horizontal": false,
+      "agenda": true,
+      "touchTargets": 71
+    },
+    {
+      "view": "week",
+      "width": 768,
+      "screenshot": "docs/design/final/agenda/week-768.png",
+      "horizontal": false,
+      "agenda": true,
+      "touchTargets": 11
+    },
+    {
+      "view": "month",
+      "width": 768,
+      "screenshot": "docs/design/final/agenda/month-768.png",
+      "horizontal": false,
+      "agenda": true,
+      "touchTargets": 11
+    },
+    {
+      "view": "year",
+      "width": 768,
+      "screenshot": "docs/design/final/agenda/year-768.png",
+      "horizontal": false,
+      "agenda": true,
+      "touchTargets": 376
+    },
+    {
+      "view": "list",
+      "width": 768,
+      "screenshot": "docs/design/final/agenda/list-768.png",
+      "horizontal": false,
+      "agenda": true,
+      "touchTargets": 11
+    },
+    {
+      "view": "day",
+      "width": 390,
+      "screenshot": "docs/design/final/agenda/day-390.png",
+      "horizontal": false,
+      "agenda": true,
+      "touchTargets": 71
+    },
+    {
+      "view": "week",
+      "width": 390,
+      "screenshot": "docs/design/final/agenda/week-390.png",
+      "horizontal": false,
+      "agenda": true,
+      "touchTargets": 289
+    },
+    {
+      "view": "month",
+      "width": 390,
+      "screenshot": "docs/design/final/agenda/month-390.png",
+      "horizontal": false,
+      "agenda": true,
+      "touchTargets": 41
+    },
+    {
+      "view": "year",
+      "width": 390,
+      "screenshot": "docs/design/final/agenda/year-390.png",
+      "horizontal": false,
+      "agenda": true,
+      "touchTargets": 376
+    },
+    {
+      "view": "list",
+      "width": 390,
+      "screenshot": "docs/design/final/agenda/list-390.png",
+      "horizontal": false,
+      "agenda": true,
+      "touchTargets": 11
+    },
+    {
+      "view": "three",
+      "width": 390,
+      "screenshot": "docs/design/final/agenda/three-390.png",
+      "horizontal": false,
+      "agenda": true,
+      "touchTargets": 11
+    }
+  ],
+  "widths": {},
+  "shortcuts": {
+    "help": true,
+    "searchFocused": true,
+    "settings": true,
+    "fab": true
+  },
+  "axe": [
+    {
+      "view": "day",
+      "width": 1440,
+      "violations": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "view": "week",
+      "width": 1440,
+      "violations": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "view": "month",
+      "width": 1440,
+      "violations": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "view": "year",
+      "width": 1440,
+      "violations": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "view": "list",
+      "width": 1440,
+      "violations": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "view": "day",
+      "width": 1024,
+      "violations": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "view": "week",
+      "width": 1024,
+      "violations": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "view": "month",
+      "width": 1024,
+      "violations": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "view": "year",
+      "width": 1024,
+      "violations": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "view": "list",
+      "width": 1024,
+      "violations": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "view": "day",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "view": "week",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "view": "month",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "view": "year",
+      "width": 768,
+      "violations": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "view": "list",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "view": "day",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "view": "week",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "view": "month",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "view": "year",
+      "width": 390,
+      "violations": [
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "view": "list",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "view": "three",
+      "width": 390,
+      "violations": []
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ],
+  "overflowFree": true
+}

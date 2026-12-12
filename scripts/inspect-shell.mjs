@@ -1,0 +1,11 @@
+import { chromium } from '@playwright/test';
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+await page.goto('http://localhost:3000/dashboard');
+await page.locator('#io-login-email').fill(process.env.E2E_USER_A_EMAIL);
+await page.locator('#io-login-password').fill(process.env.E2E_USER_A_PASSWORD);
+await page.locator('#login button[type="submit"]').click();
+await page.waitForTimeout(7000);
+console.log(await page.evaluate(() => { const button = document.querySelector('.io-phase1-nav button[data-section="leads"]'); const sidebar = document.querySelector('.io-phase1-sidebar'); const nav = document.querySelector('.io-phase1-nav'); return { body: document.body.className, auth: document.querySelector('#auth')?.style.cssText, authHidden: document.querySelector('#auth')?.hidden, button: button && { hidden: button.hidden, rect: button.getBoundingClientRect().toJSON(), display: getComputedStyle(button).display, visibility: getComputedStyle(button).visibility }, nav: nav && { rect: nav.getBoundingClientRect().toJSON(), display: getComputedStyle(nav).display, css: nav.getAttribute('style'), html: nav.innerHTML.slice(0,100) }, sidebar: sidebar && { rect: sidebar.getBoundingClientRect().toJSON(), transform: getComputedStyle(sidebar).transform }, phase: Boolean(document.querySelector('.io-phase1-sidebar')) }; }));
+await page.screenshot({ path: 'docs/design/after-fase2/inspect-shell.png', fullPage: true });
+await browser.close();

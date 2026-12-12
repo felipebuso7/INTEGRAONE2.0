@@ -1,0 +1,526 @@
+{
+  "capturedAt": "2026-11-19T13:53:50.516Z",
+  "sessionRole": "Operacional E2E — IntegraOne E2E A · Usuário",
+  "rows": [
+    {
+      "role": "comercial",
+      "task": "Leads",
+      "before": {
+        "clicks": 1,
+        "milliseconds": 414
+      },
+      "after": {
+        "clicks": 1,
+        "milliseconds": 950,
+        "available": true
+      }
+    },
+    {
+      "role": "comercial",
+      "task": "Novo lead",
+      "before": {
+        "clicks": 2,
+        "milliseconds": null
+      },
+      "after": {
+        "clicks": 1,
+        "milliseconds": 929,
+        "available": true
+      }
+    },
+    {
+      "role": "comercial",
+      "task": "Clientes",
+      "before": {
+        "clicks": 1,
+        "milliseconds": 7056
+      },
+      "after": {
+        "clicks": 1,
+        "milliseconds": 939,
+        "available": true
+      }
+    },
+    {
+      "role": "comercial",
+      "task": "Agenda",
+      "before": {
+        "clicks": 1,
+        "milliseconds": 301
+      },
+      "after": {
+        "clicks": 1,
+        "milliseconds": 938,
+        "available": true
+      }
+    },
+    {
+      "role": "comercial",
+      "task": "Contratos",
+      "before": {
+        "clicks": 1,
+        "milliseconds": 300
+      },
+      "after": {
+        "clicks": 1,
+        "milliseconds": 939,
+        "available": true
+      }
+    },
+    {
+      "role": "comercial",
+      "task": "Registrar atividade",
+      "before": {
+        "clicks": 2,
+        "milliseconds": null
+      },
+      "after": {
+        "clicks": 1,
+        "milliseconds": 913,
+        "available": true
+      }
+    },
+    {
+      "role": "comercial",
+      "task": "Follow-up",
+      "before": {
+        "clicks": 2,
+        "milliseconds": null
+      },
+      "after": {
+        "clicks": 1,
+        "milliseconds": 946,
+        "available": true
+      }
+    },
+    {
+      "role": "comercial",
+      "task": "Buscar cliente",
+      "before": {
+        "clicks": 2,
+        "milliseconds": null
+      },
+      "after": {
+        "clicks": 0,
+        "milliseconds": 928,
+        "available": false
+      }
+    },
+    {
+      "role": "comercial",
+      "task": "Editar lead",
+      "before": {
+        "clicks": 2,
+        "milliseconds": null
+      },
+      "after": {
+        "clicks": 0,
+        "milliseconds": 914,
+        "available": false
+      }
+    },
+    {
+      "role": "comercial",
+      "task": "Converter lead",
+      "before": {
+        "clicks": 2,
+        "milliseconds": null
+      },
+      "after": {
+        "clicks": 0,
+        "milliseconds": 911,
+        "available": false
+      }
+    },
+    {
+      "role": "operação",
+      "task": "Agenda",
+      "before": {
+        "clicks": 1,
+        "milliseconds": 296
+      },
+      "after": {
+        "clicks": 1,
+        "milliseconds": 915,
+        "available": true
+      }
+    },
+    {
+      "role": "operação",
+      "task": "Projetos e tarefas",
+      "before": {
+        "clicks": 1,
+        "milliseconds": 332
+      },
+      "after": {
+        "clicks": 0,
+        "milliseconds": 922,
+        "available": false
+      }
+    },
+    {
+      "role": "operação",
+      "task": "Criar evento",
+      "before": {
+        "clicks": 2,
+        "milliseconds": null
+      },
+      "after": {
+        "clicks": 1,
+        "milliseconds": 911,
+        "available": true
+      }
+    },
+    {
+      "role": "operação",
+      "task": "Tarefas atrasadas",
+      "before": {
+        "clicks": 2,
+        "milliseconds": null
+      },
+      "after": {
+        "clicks": 0,
+        "milliseconds": 898,
+        "available": false
+      }
+    },
+    {
+      "role": "operação",
+      "task": "Documentos e GED",
+      "before": {
+        "clicks": 1,
+        "milliseconds": 329
+      },
+      "after": {
+        "clicks": 0,
+        "milliseconds": 907,
+        "available": false
+      }
+    },
+    {
+      "role": "operação",
+      "task": "Nova tarefa",
+      "before": {
+        "clicks": 2,
+        "milliseconds": null
+      },
+      "after": {
+        "clicks": 0,
+        "milliseconds": 897,
+        "available": false
+      }
+    },
+    {
+      "role": "operação",
+      "task": "Reagendar atividade",
+      "before": {
+        "clicks": 2,
+        "milliseconds": null
+      },
+      "after": {
+        "clicks": 0,
+        "milliseconds": 895,
+        "available": false
+      }
+    },
+    {
+      "role": "operação",
+      "task": "Anexar documento",
+      "before": {
+        "clicks": 2,
+        "milliseconds": null
+      },
+      "after": {
+        "clicks": 1,
+        "milliseconds": 899,
+        "available": true
+      }
+    },
+    {
+      "role": "operação",
+      "task": "Ver projeto",
+      "before": {
+        "clicks": 2,
+        "milliseconds": null
+      },
+      "after": {
+        "clicks": 0,
+        "milliseconds": 909,
+        "available": false
+      }
+    },
+    {
+      "role": "operação",
+      "task": "Concluir tarefa",
+      "before": {
+        "clicks": 2,
+        "milliseconds": null
+      },
+      "after": {
+        "clicks": 0,
+        "milliseconds": 894,
+        "available": false
+      }
+    },
+    {
+      "role": "administração",
+      "task": "Dashboard",
+      "before": {
+        "clicks": 1,
+        "milliseconds": 300
+      },
+      "after": {
+        "clicks": 1,
+        "milliseconds": 926,
+        "available": true
+      }
+    },
+    {
+      "role": "administração",
+      "task": "Organização",
+      "before": {
+        "clicks": 1,
+        "milliseconds": 348
+      },
+      "after": {
+        "clicks": 1,
+        "milliseconds": 929,
+        "available": true
+      }
+    },
+    {
+      "role": "administração",
+      "task": "Usuários",
+      "before": {
+        "clicks": 1,
+        "milliseconds": 331
+      },
+      "after": {
+        "clicks": 1,
+        "milliseconds": 940,
+        "available": true
+      }
+    },
+    {
+      "role": "administração",
+      "task": "Perfis e permissões",
+      "before": {
+        "clicks": 1,
+        "milliseconds": 363
+      },
+      "after": {
+        "clicks": 0,
+        "milliseconds": 908,
+        "available": false
+      }
+    },
+    {
+      "role": "administração",
+      "task": "Segurança",
+      "before": {
+        "clicks": 1,
+        "milliseconds": 318
+      },
+      "after": {
+        "clicks": 0,
+        "milliseconds": 910,
+        "available": false
+      }
+    },
+    {
+      "role": "administração",
+      "task": "Identidade visual",
+      "before": {
+        "clicks": 1,
+        "milliseconds": 299
+      },
+      "after": {
+        "clicks": 0,
+        "milliseconds": 906,
+        "available": false
+      }
+    },
+    {
+      "role": "administração",
+      "task": "Auditoria",
+      "before": {
+        "clicks": 1,
+        "milliseconds": 299
+      },
+      "after": {
+        "clicks": 0,
+        "milliseconds": 904,
+        "available": false
+      }
+    },
+    {
+      "role": "administração",
+      "task": "Novo cliente",
+      "before": {
+        "clicks": 2,
+        "milliseconds": null
+      },
+      "after": {
+        "clicks": 1,
+        "milliseconds": 915,
+        "available": true
+      }
+    },
+    {
+      "role": "administração",
+      "task": "Novo contrato",
+      "before": {
+        "clicks": 2,
+        "milliseconds": null
+      },
+      "after": {
+        "clicks": 1,
+        "milliseconds": 936,
+        "available": true
+      }
+    },
+    {
+      "role": "administração",
+      "task": "Nova medição",
+      "before": {
+        "clicks": 2,
+        "milliseconds": null
+      },
+      "after": {
+        "clicks": 1,
+        "milliseconds": 938,
+        "available": true
+      }
+    },
+    {
+      "role": "gestão ISO",
+      "task": "Normas",
+      "before": {
+        "clicks": 1,
+        "milliseconds": 340
+      },
+      "after": {
+        "clicks": 1,
+        "milliseconds": 924,
+        "available": true
+      }
+    },
+    {
+      "role": "gestão ISO",
+      "task": "Implantações ISO",
+      "before": {
+        "clicks": 1,
+        "milliseconds": 309
+      },
+      "after": {
+        "clicks": 1,
+        "milliseconds": 919,
+        "available": true
+      }
+    },
+    {
+      "role": "gestão ISO",
+      "task": "Projetos e tarefas",
+      "before": {
+        "clicks": 1,
+        "milliseconds": 298
+      },
+      "after": {
+        "clicks": 1,
+        "milliseconds": 906,
+        "available": true
+      }
+    },
+    {
+      "role": "gestão ISO",
+      "task": "Documentos e GED",
+      "before": {
+        "clicks": 1,
+        "milliseconds": 329
+      },
+      "after": {
+        "clicks": 1,
+        "milliseconds": 922,
+        "available": true
+      }
+    },
+    {
+      "role": "gestão ISO",
+      "task": "Agenda",
+      "before": {
+        "clicks": 1,
+        "milliseconds": 314
+      },
+      "after": {
+        "clicks": 1,
+        "milliseconds": 955,
+        "available": true
+      }
+    },
+    {
+      "role": "gestão ISO",
+      "task": "Criar tarefa",
+      "before": {
+        "clicks": 2,
+        "milliseconds": null
+      },
+      "after": {
+        "clicks": 0,
+        "milliseconds": 909,
+        "available": false
+      }
+    },
+    {
+      "role": "gestão ISO",
+      "task": "Abrir evidências",
+      "before": {
+        "clicks": 2,
+        "milliseconds": null
+      },
+      "after": {
+        "clicks": 0,
+        "milliseconds": 903,
+        "available": false
+      }
+    },
+    {
+      "role": "gestão ISO",
+      "task": "Continuar implantação",
+      "before": {
+        "clicks": 2,
+        "milliseconds": null
+      },
+      "after": {
+        "clicks": 1,
+        "milliseconds": 914,
+        "available": true
+      }
+    },
+    {
+      "role": "gestão ISO",
+      "task": "Ver pendências",
+      "before": {
+        "clicks": 2,
+        "milliseconds": null
+      },
+      "after": {
+        "clicks": 0,
+        "milliseconds": 911,
+        "available": false
+      }
+    },
+    {
+      "role": "gestão ISO",
+      "task": "Kit de acompanhamento",
+      "before": {
+        "clicks": 2,
+        "milliseconds": null
+      },
+      "after": {
+        "clicks": 1,
+        "milliseconds": 900,
+        "available": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,3854 @@
+{
+  "screenshots": [
+    "login-1440.png",
+    "account-1440.png",
+    "leads-1440.png",
+    "customers-1440.png",
+    "contracts-1440.png",
+    "lpu-1440.png",
+    "serviceOperations-1440.png",
+    "projects-1440.png",
+    "agenda-1440.png",
+    "documents-1440.png",
+    "allocations-1440.png",
+    "measurements-1440.png",
+    "standards-1440.png",
+    "implementations-1440.png",
+    "organization-1440.png",
+    "members-1440.png",
+    "roles-1440.png",
+    "branding-1440.png",
+    "security-1440.png",
+    "auditAdmin-1440.png",
+    "login-1024.png",
+    "account-1024.png",
+    "leads-1024.png",
+    "customers-1024.png",
+    "contracts-1024.png",
+    "lpu-1024.png",
+    "serviceOperations-1024.png",
+    "projects-1024.png",
+    "agenda-1024.png",
+    "documents-1024.png",
+    "allocations-1024.png",
+    "measurements-1024.png",
+    "standards-1024.png",
+    "implementations-1024.png",
+    "organization-1024.png",
+    "members-1024.png",
+    "roles-1024.png",
+    "branding-1024.png",
+    "security-1024.png",
+    "auditAdmin-1024.png",
+    "login-768.png",
+    "account-768.png",
+    "leads-768.png",
+    "customers-768.png",
+    "contracts-768.png",
+    "lpu-768.png",
+    "serviceOperations-768.png",
+    "projects-768.png",
+    "agenda-768.png",
+    "documents-768.png",
+    "allocations-768.png",
+    "measurements-768.png",
+    "standards-768.png",
+    "implementations-768.png",
+    "organization-768.png",
+    "members-768.png",
+    "roles-768.png",
+    "branding-768.png",
+    "security-768.png",
+    "auditAdmin-768.png",
+    "login-390.png",
+    "account-390.png",
+    "leads-390.png",
+    "customers-390.png",
+    "contracts-390.png",
+    "lpu-390.png",
+    "serviceOperations-390.png",
+    "projects-390.png",
+    "agenda-390.png",
+    "documents-390.png",
+    "allocations-390.png",
+    "measurements-390.png",
+    "standards-390.png",
+    "implementations-390.png",
+    "organization-390.png",
+    "members-390.png",
+    "roles-390.png",
+    "branding-390.png",
+    "security-390.png",
+    "auditAdmin-390.png"
+  ],
+  "checks": [
+    {
+      "viewport": "1440x900",
+      "section": "account",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "account",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "account",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "leads",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "leads",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "leads",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "customers",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "customers",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "customers",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "contracts",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "contracts",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "contracts",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "lpu",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "lpu",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "lpu",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "serviceOperations",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "serviceOperations",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "serviceOperations",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "projects",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "projects",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "projects",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "agenda",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "agenda",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "agenda",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "documents",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "documents",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "documents",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "allocations",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "allocations",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "allocations",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "measurements",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "measurements",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "measurements",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "standards",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "standards",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "standards",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "implementations",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "implementations",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "implementations",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "organization",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "organization",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "organization",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "members",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "members",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "members",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "roles",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "roles",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "roles",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "branding",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "branding",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "branding",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "security",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "security",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "security",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "auditAdmin",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "auditAdmin",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "auditAdmin",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "account",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "account",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "account",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "leads",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "leads",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "leads",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "customers",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "customers",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "customers",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "contracts",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "contracts",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "contracts",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "lpu",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "lpu",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "lpu",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "serviceOperations",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "serviceOperations",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "serviceOperations",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "projects",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "projects",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "projects",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "agenda",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "agenda",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "agenda",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "documents",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "documents",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "documents",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "allocations",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "allocations",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "allocations",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "measurements",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "measurements",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "measurements",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "standards",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "standards",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "standards",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "implementations",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "implementations",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "implementations",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "organization",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "organization",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "organization",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "members",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "members",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "members",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "roles",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "roles",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "roles",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "branding",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "branding",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "branding",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "security",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "security",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "security",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "auditAdmin",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "auditAdmin",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "auditAdmin",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "shell",
+      "name": "sidebar mobile abre",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "account",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "account",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "account",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "leads",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "leads",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "leads",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "customers",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "customers",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "customers",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "contracts",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "contracts",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "contracts",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "lpu",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "lpu",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "lpu",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "serviceOperations",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "serviceOperations",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "serviceOperations",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "projects",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "projects",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "projects",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "agenda",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "agenda",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "agenda",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "documents",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "documents",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "documents",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "allocations",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "allocations",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "allocations",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "measurements",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "measurements",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "measurements",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "standards",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "standards",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "standards",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "implementations",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "implementations",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "implementations",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "organization",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "organization",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "organization",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "members",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "members",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "members",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "roles",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "roles",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "roles",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "branding",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "branding",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "branding",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "security",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "security",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "security",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "auditAdmin",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "auditAdmin",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "auditAdmin",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "shell",
+      "name": "sidebar mobile abre",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "account",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "account",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "account",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "leads",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "leads",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "leads",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "customers",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "customers",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "customers",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "contracts",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "contracts",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "contracts",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "lpu",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "lpu",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "lpu",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "serviceOperations",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "serviceOperations",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "serviceOperations",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "projects",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "projects",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "projects",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "agenda",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "agenda",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "agenda",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "documents",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "documents",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "documents",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "allocations",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "allocations",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "allocations",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "measurements",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "measurements",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "measurements",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "standards",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "standards",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "standards",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "implementations",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "implementations",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "implementations",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "organization",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "organization",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "organization",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "members",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "members",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "members",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "roles",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "roles",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "roles",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "branding",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "branding",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "branding",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "security",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "security",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "security",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "auditAdmin",
+      "name": "sem overflow horizontal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "auditAdmin",
+      "name": "sem clipping",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "auditAdmin",
+      "name": "alvos >= 44px",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "keyboard": [
+    {
+      "viewport": "1440x900",
+      "focusable": 26,
+      "focusWithoutStyle": [],
+      "outsideViewport": []
+    },
+    {
+      "viewport": "1024x768",
+      "focusable": 26,
+      "focusWithoutStyle": [],
+      "outsideViewport": []
+    },
+    {
+      "viewport": "768x1024",
+      "focusable": 26,
+      "focusWithoutStyle": [],
+      "outsideViewport": []
+    },
+    {
+      "viewport": "390x844",
+      "focusable": 27,
+      "focusWithoutStyle": [],
+      "outsideViewport": []
+    }
+  ],
+  "accessibility": [
+    {
+      "viewport": "1440x900",
+      "section": "account",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "account",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "account",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "leads",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "leads",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "leads",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "customers",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "customers",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "customers",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "contracts",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "contracts",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "contracts",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "lpu",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "lpu",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "lpu",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "serviceOperations",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "serviceOperations",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "serviceOperations",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "projects",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "projects",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "projects",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "agenda",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "agenda",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "agenda",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "documents",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "documents",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "documents",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "allocations",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "allocations",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "allocations",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "measurements",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "measurements",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "measurements",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "standards",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "standards",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "standards",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "implementations",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "implementations",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "implementations",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "organization",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "organization",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "organization",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "members",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "members",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "members",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "roles",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "roles",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "roles",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "branding",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "branding",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "branding",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "security",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "security",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "security",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "auditAdmin",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "auditAdmin",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1440x900",
+      "section": "auditAdmin",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "account",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "account",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "account",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "leads",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "leads",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "leads",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "customers",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "customers",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "customers",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "contracts",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "contracts",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "contracts",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "lpu",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "lpu",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "lpu",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "serviceOperations",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "serviceOperations",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "serviceOperations",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "projects",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "projects",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "projects",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "agenda",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "agenda",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "agenda",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "documents",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "documents",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "documents",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "allocations",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "allocations",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "allocations",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "measurements",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "measurements",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "measurements",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "standards",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "standards",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "standards",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "implementations",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "implementations",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "implementations",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "organization",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "organization",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "organization",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "members",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "members",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "members",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "roles",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "roles",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "roles",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "branding",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "branding",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "branding",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "security",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "security",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "security",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "auditAdmin",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "auditAdmin",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "1024x768",
+      "section": "auditAdmin",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "account",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "account",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "account",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "leads",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "leads",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "leads",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "customers",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "customers",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "customers",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "contracts",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "contracts",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "contracts",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "lpu",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "lpu",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "lpu",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "serviceOperations",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "serviceOperations",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "serviceOperations",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "projects",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "projects",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "projects",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "agenda",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "agenda",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "agenda",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "documents",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "documents",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "documents",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "allocations",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "allocations",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "allocations",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "measurements",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "measurements",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "measurements",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "standards",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "standards",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "standards",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "implementations",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "implementations",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "implementations",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "organization",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "organization",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "organization",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "members",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "members",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "members",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "roles",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "roles",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "roles",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "branding",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "branding",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "branding",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "security",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "security",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "security",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "auditAdmin",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "auditAdmin",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "768x1024",
+      "section": "auditAdmin",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "account",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "account",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "account",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "leads",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "leads",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "leads",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "customers",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "customers",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "customers",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "contracts",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "contracts",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "contracts",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "lpu",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "lpu",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "lpu",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "serviceOperations",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "serviceOperations",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "serviceOperations",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "projects",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "projects",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "projects",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "agenda",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "agenda",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "agenda",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "documents",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "documents",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "documents",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "allocations",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "allocations",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "allocations",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "measurements",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "measurements",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "measurements",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "standards",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "standards",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "standards",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "implementations",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "implementations",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "implementations",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "organization",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "organization",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "organization",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "members",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "members",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "members",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "roles",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "roles",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "roles",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "branding",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "branding",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "branding",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "security",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "security",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "security",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "auditAdmin",
+      "name": "campos rotulados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "auditAdmin",
+      "name": "controles nomeados",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "viewport": "390x844",
+      "section": "auditAdmin",
+      "name": "imagens com alt",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "contrast": [
+    {
+      "viewport": "1440x900",
+      "section": "account",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1440x900",
+      "section": "leads",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1440x900",
+      "section": "customers",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1440x900",
+      "section": "contracts",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1440x900",
+      "section": "lpu",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1440x900",
+      "section": "serviceOperations",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1440x900",
+      "section": "projects",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1440x900",
+      "section": "agenda",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1440x900",
+      "section": "documents",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1440x900",
+      "section": "allocations",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1440x900",
+      "section": "measurements",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1440x900",
+      "section": "standards",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1440x900",
+      "section": "implementations",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1440x900",
+      "section": "organization",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1440x900",
+      "section": "members",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1440x900",
+      "section": "roles",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1440x900",
+      "section": "branding",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1440x900",
+      "section": "security",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1440x900",
+      "section": "auditAdmin",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1024x768",
+      "section": "account",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1024x768",
+      "section": "leads",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1024x768",
+      "section": "customers",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1024x768",
+      "section": "contracts",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1024x768",
+      "section": "lpu",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1024x768",
+      "section": "serviceOperations",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1024x768",
+      "section": "projects",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1024x768",
+      "section": "agenda",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1024x768",
+      "section": "documents",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1024x768",
+      "section": "allocations",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1024x768",
+      "section": "measurements",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1024x768",
+      "section": "standards",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1024x768",
+      "section": "implementations",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1024x768",
+      "section": "organization",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1024x768",
+      "section": "members",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1024x768",
+      "section": "roles",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1024x768",
+      "section": "branding",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1024x768",
+      "section": "security",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "1024x768",
+      "section": "auditAdmin",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "768x1024",
+      "section": "account",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "768x1024",
+      "section": "leads",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "768x1024",
+      "section": "customers",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "768x1024",
+      "section": "contracts",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "768x1024",
+      "section": "lpu",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "768x1024",
+      "section": "serviceOperations",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "768x1024",
+      "section": "projects",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "768x1024",
+      "section": "agenda",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "768x1024",
+      "section": "documents",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "768x1024",
+      "section": "allocations",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "768x1024",
+      "section": "measurements",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "768x1024",
+      "section": "standards",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "768x1024",
+      "section": "implementations",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "768x1024",
+      "section": "organization",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "768x1024",
+      "section": "members",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "768x1024",
+      "section": "roles",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "768x1024",
+      "section": "branding",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "768x1024",
+      "section": "security",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "768x1024",
+      "section": "auditAdmin",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "390x844",
+      "section": "account",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "390x844",
+      "section": "leads",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "390x844",
+      "section": "customers",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "390x844",
+      "section": "contracts",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "390x844",
+      "section": "lpu",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "390x844",
+      "section": "serviceOperations",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "390x844",
+      "section": "projects",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "390x844",
+      "section": "agenda",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "390x844",
+      "section": "documents",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "390x844",
+      "section": "allocations",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "390x844",
+      "section": "measurements",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "390x844",
+      "section": "standards",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "390x844",
+      "section": "implementations",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "390x844",
+      "section": "organization",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "390x844",
+      "section": "members",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "390x844",
+      "section": "roles",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "390x844",
+      "section": "branding",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "390x844",
+      "section": "security",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "viewport": "390x844",
+      "section": "auditAdmin",
+      "name": "contraste texto >= 4.5:1",
+      "passed": true,
+      "detail": "[]"
+    }
+  ]
+}

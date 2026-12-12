@@ -1,0 +1,3795 @@
+[
+  {
+    "section": "account",
+    "viewport": "1920",
+    "active": true,
+    "activeBox": {
+      "x": 288,
+      "y": 156,
+      "width": 1180,
+      "height": 1284.234375
+    },
+    "main": {
+      "x": 0,
+      "y": 64,
+      "width": 1920,
+      "height": 1424.234375
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "INPUT",
+        "x": 342.59375,
+        "y": 1140.671875,
+        "width": 1070.8125,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 342.59375,
+        "y": 1258.453125,
+        "width": 1070.8125,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 342.59375,
+        "y": 1321.640625,
+        "width": 115.21875,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "leads",
+    "viewport": "1920",
+    "active": true,
+    "activeBox": {
+      "x": 368,
+      "y": 164,
+      "width": 1440,
+      "height": 436.984375
+    },
+    "main": {
+      "x": 368,
+      "y": 96,
+      "width": 1440,
+      "height": 1233.5
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "x": 1639.546875,
+        "y": 196,
+        "width": 136.453125,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 417,
+        "y": 325.984375,
+        "width": 766,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 1195,
+        "y": 325.984375,
+        "width": 180,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 1387,
+        "y": 325.984375,
+        "width": 180,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 1579,
+        "y": 325.984375,
+        "width": 180,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 1596.25,
+        "y": 505.984375,
+        "width": 136,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "x": 1596.25,
+        "y": 581.984375,
+        "width": 136,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "x": 1596.25,
+        "y": 625.984375,
+        "width": 136,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "x": 1589.96875,
+        "y": 524.984375,
+        "width": 89.234375,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 1687.203125,
+        "y": 524.984375,
+        "width": 88.796875,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 2412,
+        "y": 24,
+        "width": 44,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 1945,
+        "y": 201.78125,
+        "width": 247.5,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 2208.5,
+        "y": 201.78125,
+        "width": 247.5,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 1945,
+        "y": 308.671875,
+        "width": 247.5,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 2208.5,
+        "y": 308.671875,
+        "width": 247.5,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 1945,
+        "y": 477.5625,
+        "width": 247.5,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 2208.5,
+        "y": 477.5625,
+        "width": 247.5,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 1945,
+        "y": 662.046875,
+        "width": 247.5,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 2208.5,
+        "y": 662.046875,
+        "width": 247.5,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 1945,
+        "y": 744.9375,
+        "width": 511,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 1945,
+        "y": 889.828125,
+        "width": 511,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 2244.359375,
+        "y": 1020,
+        "width": 94.625,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 2346.984375,
+        "y": 1020,
+        "width": 109.015625,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "customers",
+    "viewport": "1920",
+    "active": true,
+    "activeBox": {
+      "x": 368,
+      "y": 164,
+      "width": 1440,
+      "height": 395.59375
+    },
+    "main": {
+      "x": 368,
+      "y": 96,
+      "width": 1440,
+      "height": 1010
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "INPUT",
+        "x": 526.078125,
+        "y": 314.59375,
+        "width": 1129.109375,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 1666.375,
+        "y": 314.59375,
+        "width": 84.625,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "contracts",
+    "viewport": "1920",
+    "active": true,
+    "activeBox": {
+      "x": 368,
+      "y": 96,
+      "width": 1440,
+      "height": 1232.4375
+    },
+    "main": {
+      "x": 368,
+      "y": 96,
+      "width": 1440,
+      "height": 1232.4375
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "x": 400,
+        "y": 128,
+        "width": 44,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 441,
+        "y": 403.578125,
+        "width": 639,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 741.640625,
+        "y": 459.578125,
+        "width": 115.734375,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 441,
+        "y": 511.578125,
+        "width": 639,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 1096,
+        "y": 457.578125,
+        "width": 639,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 441,
+        "y": 596.46875,
+        "width": 639,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 1096,
+        "y": 596.46875,
+        "width": 639,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 441,
+        "y": 681.359375,
+        "width": 639,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 441,
+        "y": 830.953125,
+        "width": 143.09375,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 441,
+        "y": 953.4375,
+        "width": 1294,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 1544.453125,
+        "y": 1101.4375,
+        "width": 127.515625,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 1679.96875,
+        "y": 1101.4375,
+        "width": 71.03125,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 544.03125,
+        "y": 1211.4375,
+        "width": 494,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 1161.1875,
+        "y": 1211.4375,
+        "width": 494,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 1666.375,
+        "y": 1211.4375,
+        "width": 84.625,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "serviceOperations",
+    "viewport": "1920",
+    "active": true,
+    "activeBox": {
+      "x": 368,
+      "y": 96,
+      "width": 1440,
+      "height": 1401.890625
+    },
+    "main": {
+      "x": 368,
+      "y": 96,
+      "width": 1440,
+      "height": 1401.890625
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "SELECT",
+        "x": 1096,
+        "y": 309.984375,
+        "width": 655,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 1096,
+        "y": 394.875,
+        "width": 655,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 1096,
+        "y": 479.765625,
+        "width": 655,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 1096,
+        "y": 564.65625,
+        "width": 655,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 1096,
+        "y": 649.546875,
+        "width": 655,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 1096,
+        "y": 734.4375,
+        "width": 655,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 1096,
+        "y": 819.328125,
+        "width": 655,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 1096,
+        "y": 904.21875,
+        "width": 655,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 1096,
+        "y": 989.109375,
+        "width": 655,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 1096,
+        "y": 1074,
+        "width": 655,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 1096,
+        "y": 1158.890625,
+        "width": 655,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 425,
+        "y": 1270.890625,
+        "width": 126.65625,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 481.125,
+        "y": 1380.890625,
+        "width": 218,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 830.09375,
+        "y": 1380.890625,
+        "width": 217,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 1058.28125,
+        "y": 1380.890625,
+        "width": 84.625,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "projects",
+    "viewport": "1920",
+    "active": true,
+    "activeBox": {
+      "x": 368,
+      "y": 96,
+      "width": 1440,
+      "height": 1058.4375
+    },
+    "main": {
+      "x": 368,
+      "y": 96,
+      "width": 1440,
+      "height": 1058.4375
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "SELECT",
+        "x": 425,
+        "y": 364.765625,
+        "width": 655,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 1096,
+        "y": 364.765625,
+        "width": 655,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 425,
+        "y": 449.65625,
+        "width": 655,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 1096,
+        "y": 449.65625,
+        "width": 655,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 1096,
+        "y": 534.546875,
+        "width": 655,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 425,
+        "y": 645.4375,
+        "width": 655,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 1096,
+        "y": 619.4375,
+        "width": 655,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 425,
+        "y": 731.4375,
+        "width": 108.921875,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 529.09375,
+        "y": 859.4375,
+        "width": 504.53125,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 1149.828125,
+        "y": 859.4375,
+        "width": 504.546875,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 1666.375,
+        "y": 859.4375,
+        "width": 84.625,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "agenda",
+    "viewport": "1920",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 368,
+      "y": 96,
+      "width": 1440,
+      "height": 1010
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "documents",
+    "viewport": "1920",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 368,
+      "y": 96,
+      "width": 1440,
+      "height": 1010
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "standards",
+    "viewport": "1920",
+    "active": true,
+    "activeBox": {
+      "x": 368,
+      "y": 96,
+      "width": 1440,
+      "height": 1010
+    },
+    "main": {
+      "x": 368,
+      "y": 96,
+      "width": 1440,
+      "height": 1010
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "INPUT",
+        "x": 1096,
+        "y": 364.765625,
+        "width": 655,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 1096,
+        "y": 449.65625,
+        "width": 655,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 1096,
+        "y": 534.546875,
+        "width": 655,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 425,
+        "y": 646.546875,
+        "width": 104.5625,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 609.46875,
+        "y": 756.546875,
+        "width": 217,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 837.65625,
+        "y": 756.546875,
+        "width": 84.625,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "implementations",
+    "viewport": "1920",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 368,
+      "y": 96,
+      "width": 1440,
+      "height": 1010
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "organization",
+    "viewport": "1920",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 368,
+      "y": 96,
+      "width": 1440,
+      "height": 1010
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "members",
+    "viewport": "1920",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 368,
+      "y": 96,
+      "width": 1440,
+      "height": 1010
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "account",
+    "viewport": "1440",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1136,
+      "height": 830
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "leads",
+    "viewport": "1440",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1136,
+      "height": 830
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "customers",
+    "viewport": "1440",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1136,
+      "height": 830
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "contracts",
+    "viewport": "1440",
+    "active": true,
+    "activeBox": {
+      "x": 280,
+      "y": 96,
+      "width": 1136,
+      "height": 1432.4375
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1136,
+      "height": 1432.4375
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "x": 312,
+        "y": 128,
+        "width": 44,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 320,
+        "y": 235.09375,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "x": 368,
+        "y": 235.09375,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "tag": "INPUT",
+        "x": 353,
+        "y": 443.578125,
+        "width": 487,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 653.640625,
+        "y": 499.578125,
+        "width": 115.734375,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 353,
+        "y": 551.578125,
+        "width": 487,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 856,
+        "y": 497.578125,
+        "width": 487,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 353,
+        "y": 636.46875,
+        "width": 487,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 856,
+        "y": 636.46875,
+        "width": 487,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 353,
+        "y": 721.359375,
+        "width": 487,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 353,
+        "y": 870.953125,
+        "width": 143.09375,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 353,
+        "y": 993.4375,
+        "width": 990,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 1152.453125,
+        "y": 1141.4375,
+        "width": 127.515625,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 1287.96875,
+        "y": 1141.4375,
+        "width": 71.03125,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 456.03125,
+        "y": 1251.4375,
+        "width": 342,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 921.1875,
+        "y": 1251.4375,
+        "width": 342,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 1274.375,
+        "y": 1251.4375,
+        "width": 84.625,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "serviceOperations",
+    "viewport": "1440",
+    "active": true,
+    "activeBox": {
+      "x": 280,
+      "y": 96,
+      "width": 1136,
+      "height": 1401.890625
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1136,
+      "height": 1401.890625
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "SELECT",
+        "x": 856,
+        "y": 309.984375,
+        "width": 503,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 856,
+        "y": 394.875,
+        "width": 503,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 856,
+        "y": 479.765625,
+        "width": 503,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 856,
+        "y": 564.65625,
+        "width": 503,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 856,
+        "y": 649.546875,
+        "width": 503,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 856,
+        "y": 734.4375,
+        "width": 503,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 856,
+        "y": 819.328125,
+        "width": 503,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 856,
+        "y": 904.21875,
+        "width": 503,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 856,
+        "y": 989.109375,
+        "width": 503,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 856,
+        "y": 1074,
+        "width": 503,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 856,
+        "y": 1158.890625,
+        "width": 503,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 337,
+        "y": 1270.890625,
+        "width": 126.65625,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 393.125,
+        "y": 1380.890625,
+        "width": 218,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 742.09375,
+        "y": 1380.890625,
+        "width": 217,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 970.28125,
+        "y": 1380.890625,
+        "width": 84.625,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "projects",
+    "viewport": "1440",
+    "active": true,
+    "activeBox": {
+      "x": 280,
+      "y": 96,
+      "width": 1136,
+      "height": 1098.4375
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1136,
+      "height": 1098.4375
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "x": 320,
+        "y": 167.09375,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "tag": "SELECT",
+        "x": 337,
+        "y": 404.765625,
+        "width": 503,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 856,
+        "y": 404.765625,
+        "width": 503,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 337,
+        "y": 489.65625,
+        "width": 503,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 856,
+        "y": 489.65625,
+        "width": 503,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 856,
+        "y": 574.546875,
+        "width": 503,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 337,
+        "y": 685.4375,
+        "width": 503,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 856,
+        "y": 659.4375,
+        "width": 503,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 337,
+        "y": 771.4375,
+        "width": 108.921875,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 441.09375,
+        "y": 899.4375,
+        "width": 352.53125,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 909.828125,
+        "y": 899.4375,
+        "width": 352.546875,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 1274.375,
+        "y": 899.4375,
+        "width": 84.625,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "agenda",
+    "viewport": "1440",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1136,
+      "height": 830
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "documents",
+    "viewport": "1440",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1136,
+      "height": 830
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "standards",
+    "viewport": "1440",
+    "active": true,
+    "activeBox": {
+      "x": 280,
+      "y": 96,
+      "width": 1136,
+      "height": 830
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1136,
+      "height": 830
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "INPUT",
+        "x": 856,
+        "y": 364.765625,
+        "width": 503,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 856,
+        "y": 449.65625,
+        "width": 503,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 856,
+        "y": 534.546875,
+        "width": 503,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 337,
+        "y": 646.546875,
+        "width": 104.5625,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 521.46875,
+        "y": 756.546875,
+        "width": 217,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 749.65625,
+        "y": 756.546875,
+        "width": 84.625,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "implementations",
+    "viewport": "1440",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1136,
+      "height": 830
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "organization",
+    "viewport": "1440",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1136,
+      "height": 830
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "members",
+    "viewport": "1440",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1136,
+      "height": 830
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "account",
+    "viewport": "1366",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1062,
+      "height": 698
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "leads",
+    "viewport": "1366",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1062,
+      "height": 698
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "customers",
+    "viewport": "1366",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1062,
+      "height": 698
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "contracts",
+    "viewport": "1366",
+    "active": true,
+    "activeBox": {
+      "x": 280,
+      "y": 96,
+      "width": 1062,
+      "height": 1432.4375
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1062,
+      "height": 1432.4375
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "x": 312,
+        "y": 128,
+        "width": 44,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 320,
+        "y": 235.09375,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "x": 368,
+        "y": 235.09375,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "tag": "INPUT",
+        "x": 353,
+        "y": 443.578125,
+        "width": 450,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 653.640625,
+        "y": 499.578125,
+        "width": 115.734375,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 353,
+        "y": 551.578125,
+        "width": 450,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 819,
+        "y": 497.578125,
+        "width": 450,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 353,
+        "y": 636.46875,
+        "width": 450,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 819,
+        "y": 636.46875,
+        "width": 450,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 353,
+        "y": 721.359375,
+        "width": 450,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 353,
+        "y": 870.953125,
+        "width": 143.09375,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 353,
+        "y": 993.4375,
+        "width": 916,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 1078.453125,
+        "y": 1141.4375,
+        "width": 127.515625,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 1213.96875,
+        "y": 1141.4375,
+        "width": 71.03125,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 456.03125,
+        "y": 1251.4375,
+        "width": 305,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 884.1875,
+        "y": 1251.4375,
+        "width": 305,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 1200.375,
+        "y": 1251.4375,
+        "width": 84.625,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "serviceOperations",
+    "viewport": "1366",
+    "active": true,
+    "activeBox": {
+      "x": 280,
+      "y": 96,
+      "width": 1062,
+      "height": 1401.890625
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1062,
+      "height": 1401.890625
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "SELECT",
+        "x": 819,
+        "y": 309.984375,
+        "width": 466,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 819,
+        "y": 394.875,
+        "width": 466,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 819,
+        "y": 479.765625,
+        "width": 466,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 819,
+        "y": 564.65625,
+        "width": 466,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 819,
+        "y": 649.546875,
+        "width": 466,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 819,
+        "y": 734.4375,
+        "width": 466,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 819,
+        "y": 819.328125,
+        "width": 466,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 819,
+        "y": 904.21875,
+        "width": 466,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 819,
+        "y": 989.109375,
+        "width": 466,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 819,
+        "y": 1074,
+        "width": 466,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 819,
+        "y": 1158.890625,
+        "width": 466,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 337,
+        "y": 1270.890625,
+        "width": 126.65625,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 393.125,
+        "y": 1380.890625,
+        "width": 218,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 742.09375,
+        "y": 1380.890625,
+        "width": 217,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 970.28125,
+        "y": 1380.890625,
+        "width": 84.625,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "projects",
+    "viewport": "1366",
+    "active": true,
+    "activeBox": {
+      "x": 280,
+      "y": 96,
+      "width": 1062,
+      "height": 1098.4375
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1062,
+      "height": 1098.4375
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "x": 320,
+        "y": 167.09375,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "tag": "SELECT",
+        "x": 337,
+        "y": 404.765625,
+        "width": 466,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 819,
+        "y": 404.765625,
+        "width": 466,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 337,
+        "y": 489.65625,
+        "width": 466,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 819,
+        "y": 489.65625,
+        "width": 466,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 819,
+        "y": 574.546875,
+        "width": 466,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 337,
+        "y": 685.4375,
+        "width": 466,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 819,
+        "y": 659.4375,
+        "width": 466,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 337,
+        "y": 771.4375,
+        "width": 108.921875,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 441.09375,
+        "y": 899.4375,
+        "width": 315.53125,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 872.828125,
+        "y": 899.4375,
+        "width": 315.546875,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 1200.375,
+        "y": 899.4375,
+        "width": 84.625,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "agenda",
+    "viewport": "1366",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1062,
+      "height": 698
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "documents",
+    "viewport": "1366",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1062,
+      "height": 698
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "standards",
+    "viewport": "1366",
+    "active": true,
+    "activeBox": {
+      "x": 280,
+      "y": 96,
+      "width": 1062,
+      "height": 800.046875
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1062,
+      "height": 800.046875
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "INPUT",
+        "x": 819,
+        "y": 387.265625,
+        "width": 466,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 819,
+        "y": 472.15625,
+        "width": 466,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 819,
+        "y": 557.046875,
+        "width": 466,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 337,
+        "y": 669.046875,
+        "width": 104.5625,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 521.46875,
+        "y": 779.046875,
+        "width": 217,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 749.65625,
+        "y": 779.046875,
+        "width": 84.625,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "implementations",
+    "viewport": "1366",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1062,
+      "height": 698
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "organization",
+    "viewport": "1366",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1062,
+      "height": 698
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "members",
+    "viewport": "1366",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 1062,
+      "height": 698
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "account",
+    "viewport": "1024",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 720,
+      "height": 698
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "leads",
+    "viewport": "1024",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 720,
+      "height": 698
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "customers",
+    "viewport": "1024",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 720,
+      "height": 698
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "contracts",
+    "viewport": "1024",
+    "active": true,
+    "activeBox": {
+      "x": 280,
+      "y": 96,
+      "width": 720,
+      "height": 1463.71875
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 720,
+      "height": 1463.71875
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "x": 312,
+        "y": 128,
+        "width": 44,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 320,
+        "y": 231.3125,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "x": 368,
+        "y": 231.3125,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "tag": "INPUT",
+        "x": 349.46875,
+        "y": 436.265625,
+        "width": 282.53125,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 349.46875,
+        "y": 518.265625,
+        "width": 282.53125,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 648,
+        "y": 477.265625,
+        "width": 282.53125,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 349.46875,
+        "y": 603.15625,
+        "width": 282.53125,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 648,
+        "y": 603.15625,
+        "width": 282.53125,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 349.46875,
+        "y": 688.046875,
+        "width": 282.53125,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 349.46875,
+        "y": 857.640625,
+        "width": 143.09375,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 349.46875,
+        "y": 980.125,
+        "width": 581.0625,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 739.984375,
+        "y": 1128.125,
+        "width": 127.515625,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 875.5,
+        "y": 1128.125,
+        "width": 71.03125,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 452.5,
+        "y": 1231.0625,
+        "width": 382.0625,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 333.46875,
+        "y": 1286.25,
+        "width": 517.25,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 861.90625,
+        "y": 1286.25,
+        "width": 84.625,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "serviceOperations",
+    "viewport": "1024",
+    "active": true,
+    "activeBox": {
+      "x": 280,
+      "y": 96,
+      "width": 720,
+      "height": 1461.671875
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 720,
+      "height": 1461.671875
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "SELECT",
+        "x": 648,
+        "y": 325.171875,
+        "width": 298.53125,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 648,
+        "y": 410.0625,
+        "width": 298.53125,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 648,
+        "y": 494.953125,
+        "width": 298.53125,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 648,
+        "y": 579.84375,
+        "width": 298.53125,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 648,
+        "y": 664.734375,
+        "width": 298.53125,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 648,
+        "y": 749.625,
+        "width": 298.53125,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 648,
+        "y": 834.515625,
+        "width": 298.53125,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 648,
+        "y": 919.40625,
+        "width": 298.53125,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 648,
+        "y": 1004.296875,
+        "width": 298.53125,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 648,
+        "y": 1089.1875,
+        "width": 298.53125,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 648,
+        "y": 1174.078125,
+        "width": 298.53125,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 333.46875,
+        "y": 1286.078125,
+        "width": 126.65625,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 389.59375,
+        "y": 1389.015625,
+        "width": 218,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 333.46875,
+        "y": 1444.203125,
+        "width": 217,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 561.65625,
+        "y": 1444.203125,
+        "width": 84.625,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "projects",
+    "viewport": "1024",
+    "active": true,
+    "activeBox": {
+      "x": 280,
+      "y": 96,
+      "width": 720,
+      "height": 1149.8125
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 720,
+      "height": 1149.8125
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "x": 320,
+        "y": 163.3125,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "tag": "SELECT",
+        "x": 333.46875,
+        "y": 466.734375,
+        "width": 298.53125,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 648,
+        "y": 466.734375,
+        "width": 298.53125,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 333.46875,
+        "y": 551.625,
+        "width": 298.53125,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 648,
+        "y": 551.625,
+        "width": 298.53125,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 648,
+        "y": 636.515625,
+        "width": 298.53125,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 333.46875,
+        "y": 747.40625,
+        "width": 298.53125,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 648,
+        "y": 721.40625,
+        "width": 298.53125,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 333.46875,
+        "y": 833.40625,
+        "width": 108.921875,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 437.5625,
+        "y": 954.34375,
+        "width": 148.0625,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 701.828125,
+        "y": 954.34375,
+        "width": 148.078125,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 861.90625,
+        "y": 954.34375,
+        "width": 84.625,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "agenda",
+    "viewport": "1024",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 720,
+      "height": 698
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "documents",
+    "viewport": "1024",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 720,
+      "height": 698
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "standards",
+    "viewport": "1024",
+    "active": true,
+    "activeBox": {
+      "x": 280,
+      "y": 96,
+      "width": 720,
+      "height": 828.921875
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 720,
+      "height": 828.921875
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "INPUT",
+        "x": 648,
+        "y": 426.734375,
+        "width": 298.53125,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 648,
+        "y": 511.625,
+        "width": 298.53125,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 648,
+        "y": 596.515625,
+        "width": 298.53125,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 333.46875,
+        "y": 708.515625,
+        "width": 104.5625,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 517.9375,
+        "y": 811.453125,
+        "width": 217,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 746.125,
+        "y": 811.453125,
+        "width": 84.625,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "implementations",
+    "viewport": "1024",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 720,
+      "height": 698
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "organization",
+    "viewport": "1024",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 720,
+      "height": 698
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "members",
+    "viewport": "1024",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 280,
+      "y": 96,
+      "width": 720,
+      "height": 698
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "account",
+    "viewport": "768",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 736,
+      "height": 954
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "leads",
+    "viewport": "768",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 736,
+      "height": 954
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "customers",
+    "viewport": "768",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 736,
+      "height": 954
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "contracts",
+    "viewport": "768",
+    "active": true,
+    "activeBox": {
+      "x": 16,
+      "y": 88,
+      "width": 736,
+      "height": 1610.203125
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 736,
+      "height": 1610.203125
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "x": 48,
+        "y": 120,
+        "width": 44,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 56,
+        "y": 217.890625,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "x": 104,
+        "y": 217.890625,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "tag": "INPUT",
+        "x": 81,
+        "y": 418.375,
+        "width": 606,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 81,
+        "y": 500.375,
+        "width": 606,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 81,
+        "y": 585.265625,
+        "width": 606,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 81,
+        "y": 670.15625,
+        "width": 606,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 81,
+        "y": 755.046875,
+        "width": 606,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 81,
+        "y": 839.9375,
+        "width": 606,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 81,
+        "y": 1009.53125,
+        "width": 143.09375,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 81,
+        "y": 1132.015625,
+        "width": 606,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 496.453125,
+        "y": 1280.015625,
+        "width": 127.515625,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 631.96875,
+        "y": 1280.015625,
+        "width": 71.03125,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 184.03125,
+        "y": 1374.015625,
+        "width": 407,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 65,
+        "y": 1429.203125,
+        "width": 542.1875,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 618.375,
+        "y": 1429.203125,
+        "width": 84.625,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "serviceOperations",
+    "viewport": "768",
+    "active": true,
+    "activeBox": {
+      "x": 16,
+      "y": 88,
+      "width": 736,
+      "height": 1800.171875
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 736,
+      "height": 1800.171875
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "SELECT",
+        "x": 65,
+        "y": 340.171875,
+        "width": 638,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 65,
+        "y": 457.953125,
+        "width": 638,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 65,
+        "y": 575.734375,
+        "width": 638,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 65,
+        "y": 693.515625,
+        "width": 638,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 65,
+        "y": 811.296875,
+        "width": 638,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 65,
+        "y": 929.078125,
+        "width": 638,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 65,
+        "y": 1046.859375,
+        "width": 638,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 65,
+        "y": 1164.640625,
+        "width": 638,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 65,
+        "y": 1282.421875,
+        "width": 638,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 65,
+        "y": 1400.203125,
+        "width": 638,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 65,
+        "y": 1517.984375,
+        "width": 638,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 65,
+        "y": 1629.984375,
+        "width": 126.65625,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 121.125,
+        "y": 1723.984375,
+        "width": 218,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 470.09375,
+        "y": 1723.984375,
+        "width": 217,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 65,
+        "y": 1779.171875,
+        "width": 84.625,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "projects",
+    "viewport": "768",
+    "active": true,
+    "activeBox": {
+      "x": 16,
+      "y": 88,
+      "width": 736,
+      "height": 1438.96875
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 736,
+      "height": 1438.96875
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "x": 56,
+        "y": 149.890625,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "tag": "SELECT",
+        "x": 65,
+        "y": 448.84375,
+        "width": 638,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 65,
+        "y": 533.734375,
+        "width": 638,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 65,
+        "y": 618.625,
+        "width": 638,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 65,
+        "y": 703.515625,
+        "width": 638,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 65,
+        "y": 846.1875,
+        "width": 638,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 65,
+        "y": 931.078125,
+        "width": 638,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 65,
+        "y": 1015.96875,
+        "width": 638,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 65,
+        "y": 1127.96875,
+        "width": 108.921875,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 169.09375,
+        "y": 1239.96875,
+        "width": 160.53125,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 445.828125,
+        "y": 1239.96875,
+        "width": 160.546875,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 618.375,
+        "y": 1239.96875,
+        "width": 84.625,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "agenda",
+    "viewport": "768",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 736,
+      "height": 954
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "documents",
+    "viewport": "768",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 736,
+      "height": 954
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "standards",
+    "viewport": "768",
+    "active": true,
+    "activeBox": {
+      "x": 16,
+      "y": 88,
+      "width": 736,
+      "height": 954
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 736,
+      "height": 954
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "INPUT",
+        "x": 65,
+        "y": 441.734375,
+        "width": 638,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 65,
+        "y": 559.515625,
+        "width": 638,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 65,
+        "y": 677.296875,
+        "width": 638,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 65,
+        "y": 789.296875,
+        "width": 104.5625,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 249.46875,
+        "y": 883.296875,
+        "width": 217,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 477.65625,
+        "y": 883.296875,
+        "width": 84.625,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "implementations",
+    "viewport": "768",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 736,
+      "height": 954
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "organization",
+    "viewport": "768",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 736,
+      "height": 954
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "members",
+    "viewport": "768",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 736,
+      "height": 954
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "account",
+    "viewport": "390",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 358,
+      "height": 774
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "leads",
+    "viewport": "390",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 358,
+      "height": 774
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "customers",
+    "viewport": "390",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 358,
+      "height": 774
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "contracts",
+    "viewport": "390",
+    "active": true,
+    "activeBox": {
+      "x": 16,
+      "y": 88,
+      "width": 358,
+      "height": 1780.859375
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 358,
+      "height": 1780.859375
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "x": 32,
+        "y": 104,
+        "width": 44,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 40,
+        "y": 201.890625,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "x": 88,
+        "y": 201.890625,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "tag": "INPUT",
+        "x": 63.390625,
+        "y": 423.265625,
+        "width": 263.21875,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 63.390625,
+        "y": 505.265625,
+        "width": 263.21875,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 63.390625,
+        "y": 590.15625,
+        "width": 263.21875,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 63.390625,
+        "y": 675.046875,
+        "width": 263.21875,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 63.390625,
+        "y": 759.9375,
+        "width": 263.21875,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 63.390625,
+        "y": 844.828125,
+        "width": 263.21875,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 63.390625,
+        "y": 1034.421875,
+        "width": 143.09375,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 63.390625,
+        "y": 1156.90625,
+        "width": 263.21875,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 47.390625,
+        "y": 1304.90625,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 47.390625,
+        "y": 1356.90625,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 47.390625,
+        "y": 1476.578125,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 47.390625,
+        "y": 1561.46875,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 47.390625,
+        "y": 1617.46875,
+        "width": 295.21875,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "serviceOperations",
+    "viewport": "390",
+    "active": true,
+    "activeBox": {
+      "x": 16,
+      "y": 88,
+      "width": 358,
+      "height": 1898.828125
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 358,
+      "height": 1898.828125
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "SELECT",
+        "x": 47.390625,
+        "y": 345.0625,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 47.390625,
+        "y": 462.84375,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 47.390625,
+        "y": 580.625,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 47.390625,
+        "y": 698.40625,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 47.390625,
+        "y": 816.1875,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 47.390625,
+        "y": 933.96875,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 47.390625,
+        "y": 1051.75,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 47.390625,
+        "y": 1169.53125,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 47.390625,
+        "y": 1287.3125,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 47.390625,
+        "y": 1405.09375,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 47.390625,
+        "y": 1522.875,
+        "width": 295.21875,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 47.390625,
+        "y": 1634.875,
+        "width": 126.65625,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 47.390625,
+        "y": 1754.546875,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 47.390625,
+        "y": 1839.4375,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 47.390625,
+        "y": 1895.4375,
+        "width": 295.21875,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "projects",
+    "viewport": "390",
+    "active": true,
+    "activeBox": {
+      "x": 16,
+      "y": 88,
+      "width": 358,
+      "height": 1525.8125
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 358,
+      "height": 1525.8125
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "x": 40,
+        "y": 133.890625,
+        "width": 40,
+        "height": 40
+      },
+      {
+        "tag": "SELECT",
+        "x": 47.390625,
+        "y": 500.515625,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 47.390625,
+        "y": 585.40625,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 47.390625,
+        "y": 670.296875,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 47.390625,
+        "y": 755.1875,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 47.390625,
+        "y": 897.859375,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 47.390625,
+        "y": 982.75,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 47.390625,
+        "y": 1067.640625,
+        "width": 295.21875,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 47.390625,
+        "y": 1179.640625,
+        "width": 108.921875,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 151.484375,
+        "y": 1288.421875,
+        "width": 86.921875,
+        "height": 44
+      },
+      {
+        "tag": "SELECT",
+        "x": 47.390625,
+        "y": 1344.421875,
+        "width": 198.59375,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 257.984375,
+        "y": 1344.421875,
+        "width": 84.625,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "agenda",
+    "viewport": "390",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 358,
+      "height": 774
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "documents",
+    "viewport": "390",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 358,
+      "height": 774
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "standards",
+    "viewport": "390",
+    "active": true,
+    "activeBox": {
+      "x": 16,
+      "y": 88,
+      "width": 358,
+      "height": 1042.53125
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 358,
+      "height": 1042.53125
+    },
+    "horizontalOverflow": false,
+    "controls": [
+      {
+        "tag": "INPUT",
+        "x": 47.390625,
+        "y": 515.90625,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 47.390625,
+        "y": 633.6875,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "TEXTAREA",
+        "x": 47.390625,
+        "y": 751.46875,
+        "width": 295.21875,
+        "height": 96
+      },
+      {
+        "tag": "BUTTON",
+        "x": 47.390625,
+        "y": 863.46875,
+        "width": 104.5625,
+        "height": 44
+      },
+      {
+        "tag": "INPUT",
+        "x": 47.390625,
+        "y": 983.140625,
+        "width": 295.21875,
+        "height": 44
+      },
+      {
+        "tag": "BUTTON",
+        "x": 47.390625,
+        "y": 1039.140625,
+        "width": 295.21875,
+        "height": 44
+      }
+    ],
+    "smallTargets": 0,
+    "navigationFallback": false
+  },
+  {
+    "section": "implementations",
+    "viewport": "390",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 358,
+      "height": 774
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "organization",
+    "viewport": "390",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 358,
+      "height": 774
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  },
+  {
+    "section": "members",
+    "viewport": "390",
+    "active": true,
+    "activeBox": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+    },
+    "main": {
+      "x": 16,
+      "y": 88,
+      "width": 358,
+      "height": 774
+    },
+    "horizontalOverflow": false,
+    "controls": [],
+    "smallTargets": 0,
+    "navigationFallback": true
+  }
+]

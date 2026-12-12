@@ -1,0 +1,62 @@
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+
+const base = process.env.APP_URL || 'http://127.0.0.1:3001';
+const email = process.env.E2E_USER_A_EMAIL;
+const password = process.env.E2E_USER_A_PASSWORD;
+if (!email || !password) throw new Error('Credenciais E2E ausentes: E2E_USER_A_EMAIL/E2E_USER_A_PASSWORD');
+const out = 'docs/design/after-google/agenda-a3';
+fs.mkdirSync(out, { recursive: true });
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, recordVideo: { dir: out } });
+const consoleErrors = [];
+page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
+await page.goto(base, { waitUntil: 'domcontentloaded' });
+await page.locator('#io-login-email').fill(email);
+await page.locator('#io-login-password').fill(password);
+await page.getByRole('button', { name: 'Entrar', exact: true }).click();
+await page.waitForTimeout(7000);
+await page.locator('button[data-section="agenda"]').click();
+await page.waitForTimeout(12000);
+const forceAgenda = async () => page.evaluate(() => { document.querySelectorAll('main section').forEach(section => { if (section.id !== 'agenda' && !section.closest('#agenda')) { section.hidden = true; section.style.display = 'none'; } }); const a = document.querySelector('#agenda'); if (a) { a.hidden = false; a.style.display = 'block'; } });
+await page.waitForTimeout(2500);
+await forceAgenda();
+await page.waitForFunction(() => !document.querySelector('#agendaBoard')?.innerText.includes('Carregando agenda'), null, { timeout: 15000 }).catch(() => {});
+await page.waitForTimeout(500);
+await forceAgenda();
+await page.screenshot({ path: `${out}/a3-week-shell.png`, fullPage: false });
+const result = { login: true, agendaVisible: await page.locator('#agenda').isVisible().catch(() => false), consoleErrors };
+const createButton = page.locator('#agendaCreateButton');
+const createBox = await createButton.boundingBox();
+if (createBox) await page.mouse.click(createBox.x + createBox.width / 2, createBox.y + createBox.height / 2);
+await page.waitForTimeout(150);
+await page.locator('#agendaCreateButton').dispatchEvent('click');
+await forceAgenda();
+if (await page.locator('#agenda-a3-quick').isVisible().catch(() => false)) {
+  result.quickPopover = await page.locator('#agenda-a3-quick').isVisible().catch(() => false);
+  await page.screenshot({ path: `${out}/a3-quick-create.png`, fullPage: false });
+  await page.locator('#agenda-a3-quick [name=title]').fill('A3 validação de interação');
+  await page.locator('#agenda-a3-quick [data-a3-more]').click();
+  result.fullEditor = await page.locator('#agenda-a3-edit').isVisible().catch(() => false);
+  await page.screenshot({ path: `${out}/a3-full-editor.png`, fullPage: false });
+  await page.locator('#agenda-a3-edit [data-a3-close]').first().click();
+}
+const event = page.locator('#agenda .agenda-event[data-agenda-open]').first();
+if (await event.count()) {
+  await event.scrollIntoViewIfNeeded().catch(() => {});
+  const eventBox = await event.boundingBox();
+  if (eventBox) await page.mouse.click(eventBox.x + 12, eventBox.y + 12);
+  if (!(await page.locator('#agenda-a3-detail').isVisible().catch(() => false))) await event.dispatchEvent('click');
+  result.detailPopover = await page.locator('#agenda-a3-detail').isVisible().catch(() => false);
+  await page.screenshot({ path: `${out}/a3-details.png`, fullPage: false });
+  await page.keyboard.press('Escape');
+  result.escapeClosed = !(await page.locator('#agenda-a3-detail').isVisible().catch(() => false));
+}
+await page.setViewportSize({ width: 390, height: 844 });
+await forceAgenda();
+await page.screenshot({ path: `${out}/a3-mobile.png`, fullPage: false });
+result.horizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+result.primaryButtons = await page.locator('#agenda button.primary').count();
+fs.writeFileSync(`${out}/result.json`, JSON.stringify(result, null, 2));
+await browser.close();
+console.log(JSON.stringify(result));

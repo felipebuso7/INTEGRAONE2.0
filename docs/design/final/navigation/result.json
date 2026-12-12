@@ -1,0 +1,75 @@
+{
+  "capturedAt": "2026-11-19T13:52:39.572Z",
+  "deepLink": "http://127.0.0.1:3001/dashboard?section=leads",
+  "shortcuts": {
+    "command": true,
+    "groupLeads": true
+  },
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ],
+  "results": [
+    {
+      "desktop": {
+        "width": 1440,
+        "screenshot": "docs/design/final/navigation/palette-1440.png",
+        "horizontal": false,
+        "touchTargets": 94,
+        "technicalRoleVisible": false,
+        "axe": [
+          {
+            "id": "heading-order",
+            "impact": "moderate",
+            "nodes": 1,
+            "details": [
+              {
+                "target": [
+                  ".agenda-calendars > h3"
+                ],
+                "summary": "Fix any of the following:\n  Heading order invalid"
+              }
+            ]
+          },
+          {
+            "id": "landmark-no-duplicate-banner",
+            "impact": "moderate",
+            "nodes": 1,
+            "details": [
+              {
+                "target": [
+                  ".io-phase1-topbar"
+                ],
+                "summary": "Fix any of the following:\n  Document has more than one banner landmark"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "mobile": {
+        "width": 390,
+        "screenshot": "docs/design/final/navigation/palette-mobile-390.png",
+        "horizontal": false,
+        "touchTargets": 83,
+        "technicalRoleVisible": false,
+        "axe": [
+          {
+            "id": "landmark-no-duplicate-banner",
+            "impact": "moderate",
+            "nodes": 1,
+            "details": [
+              {
+                "target": [
+                  ".io-phase1-topbar"
+                ],
+                "summary": "Fix any of the following:\n  Document has more than one banner landmark"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
