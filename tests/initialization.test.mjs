@@ -44,4 +44,6 @@ test('componentes assíncronos não mantêm polling nem atualizam após logout',
   assert.match(metrics, /integralone:logout-start/);
   assert.doesNotMatch(server, /window\.setInterval\(tryMount, 700\)/);
   assert.match(server, /dashboardProfileScriptStable/);
+  assert.match(server, /integral-login-recovery-link/);
+  assert.match(server, /auth-link-button\{display:flex!important;width:100%/);
 });
