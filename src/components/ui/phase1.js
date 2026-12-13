@@ -307,6 +307,31 @@ export const phase1AuthTransitionScript = `<script>
   window.addEventListener('integralone:bootstrap-error', () => setState('bootstrap-error'));
   if (document.body.dataset.authState === 'bootstrap-error') setState('bootstrap-error');
   window.addEventListener('integralone:logout-start', () => setState('checking-session'));
+  // Nunca deixe o formulário preso em "Entrando…" se o bootstrap pós-login
+  // falhar antes de emitir um estado terminal. A API mantém seus próprios
+  // timeouts; este watchdog trata somente a camada de interface.
+  let loginWatchdog;
+  const clearLoginWatchdog = () => { if (loginWatchdog) { clearTimeout(loginWatchdog); loginWatchdog = null; } };
+  const armLoginWatchdog = () => {
+    const button = document.querySelector('#login button[type="submit"]');
+    if (!button || !button.disabled || !String(button.textContent || '').includes('Entrando')) return;
+    clearLoginWatchdog();
+    loginWatchdog = setTimeout(() => {
+      if (window.__ioBootstrapReady || !button.disabled) return;
+      button.disabled = false;
+      button.textContent = 'Entrar';
+      const message = document.querySelector('#authMessage');
+      if (message && !message.textContent.trim()) {
+        message.textContent = 'O acesso demorou mais que o esperado. Tente novamente.';
+        message.className = 'auth-message notice error';
+        message.setAttribute('role', 'alert');
+      }
+    }, 15000);
+  };
+  document.querySelector('#login')?.addEventListener('submit', () => { armLoginWatchdog(); });
+  window.addEventListener('integralone:authenticated', clearLoginWatchdog);
+  window.addEventListener('integralone:bootstrap-error', clearLoginWatchdog);
+  window.addEventListener('integralone:unauthenticated', clearLoginWatchdog);
 })();
 </script>`;
 
