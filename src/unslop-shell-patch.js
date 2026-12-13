@@ -54,25 +54,6 @@ body:not(.auth-shell) .io-phase1-nav-group button.active,
 body:not(.auth-shell) .io-shell-nav-group .nav-group-buttons>button.active,
 body:not(.auth-shell) .iso-nav-group-items>button.active{background:rgba(255,255,255,.16)!important;box-shadow:inset 3px 0 0 var(--io-color-accent-500)!important}
 body:not(.auth-shell) .io-phase1-nav svg{width:18px;height:18px;flex:0 0 18px;stroke-width:1.8}
-body:not(.auth-shell) .io-phase1-collapse{
-  display:inline-grid;
-  width:44px;
-  height:44px;
-  flex:0 0 44px;
-  place-items:center;
-  padding:0;
-  border:1px solid rgba(255,255,255,.22);
-  border-radius:8px;
-  background:transparent;
-  color:#fff;
-  cursor:pointer;
-}
-body:not(.auth-shell) .io-phase1-collapse:hover{background:rgba(255,255,255,.12)}
-body:not(.auth-shell) .io-phase1-collapse:focus-visible{outline:3px solid var(--io-color-accent-500);outline-offset:2px}
-body:not(.auth-shell) .io-phase1-collapse svg{width:16px;height:16px;transition:transform .18s ease}
-body.nav-collapsed:not(.auth-shell) .io-phase1-sidebar .sidebar-logo{flex-direction:column;padding-inline:0}
-body.nav-collapsed:not(.auth-shell) .io-phase1-sidebar .sidebar-logo img{width:42px;max-height:42px}
-body.nav-collapsed:not(.auth-shell) .io-phase1-collapse svg{transform:rotate(180deg)}
 body:not(.auth-shell) .io-phase1-main{background:var(--io-color-surface-subtle)}
 body:not(.auth-shell) .io-phase1-topbar{background:var(--io-color-surface);backdrop-filter:none;box-shadow:0 1px 0 var(--io-color-border)}
 body:not(.auth-shell) .io-phase1-topbar{height:64px;padding:0 24px}
@@ -111,7 +92,6 @@ body:not(.auth-shell) .io-eyebrow{text-transform:none;letter-spacing:0;font-weig
 @media(max-width:1100px){body:not(.auth-shell) .io-account-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body:not(.auth-shell) .io-account-secondary-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){
   body:not(.auth-shell) .io-phase1-sidebar{width:min(86vw,320px);padding:16px 12px}
-  body:not(.auth-shell) .io-phase1-collapse{display:none}
   body:not(.auth-shell) .io-phase1-content{width:min(calc(100% - 32px),var(--io-content-max));padding-top:24px}
   body:not(.auth-shell) .io-phase1-topbar{padding:0 16px}
   body:not(.auth-shell) .io-topbar-context{display:none}
@@ -119,7 +99,6 @@ body:not(.auth-shell) .io-eyebrow{text-transform:none;letter-spacing:0;font-weig
   body:not(.auth-shell) .io-account-secondary-list{grid-template-columns:1fr}
 }
 </style><script id="integral-unslop-shell-runtime">(()=>{
-  const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l-7 7 7 7M7 12h14"></path></svg>';
   const menuIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>';
   const init=()=>{
     if(document.querySelector('#account .io-account-hero')){
@@ -128,13 +107,6 @@ body:not(.auth-shell) .io-eyebrow{text-transform:none;letter-spacing:0;font-weig
     const sidebar=document.querySelector('.io-phase1-sidebar');
     if(sidebar){
       sidebar.id='io-phase1-sidebar';
-      const logo=sidebar.querySelector('.sidebar-logo');
-      if(logo&&!logo.querySelector('.io-phase1-collapse')){
-        const button=document.createElement('button');
-        button.type='button';button.className='io-phase1-collapse';button.setAttribute('aria-label','Recolher menu');button.setAttribute('title','Recolher menu');button.setAttribute('aria-expanded',String(!document.body.classList.contains('nav-collapsed')));button.innerHTML=icon;
-        button.addEventListener('click',()=>{const collapsed=document.body.classList.toggle('nav-collapsed');button.setAttribute('aria-expanded',String(!collapsed));button.setAttribute('aria-label',collapsed?'Expandir menu':'Recolher menu');button.setAttribute('title',collapsed?'Expandir menu':'Recolher menu');});
-        logo.append(button);
-      }
     }
     const mobile=document.querySelector('.io-phase1-mobile-toggle');
     if(mobile&&!mobile.dataset.ioIconReady){mobile.dataset.ioIconReady='true';mobile.setAttribute('aria-controls','io-phase1-sidebar');mobile.innerHTML=menuIcon;}

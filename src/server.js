@@ -68,6 +68,8 @@ import { uxFoundationStyle, uxFoundationNavigation } from './ux-foundation.js';
 import { createDashboardRoutes } from './dashboard.js';
 import { dashboardMetricsUiScript } from './dashboard-metrics-ui.js';
 import { authDashboardRedirectScript } from './auth-dashboard-redirect.js';
+import { guidedConversionUiScript } from './guided-conversion-ui-v2.js';
+import { customerActionsUiScript } from './customer-actions-ui.js';
 
 const port = Number(process.env.PORT || 3000);
 const host = process.env.HOST || (process.env.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1');
@@ -363,6 +365,113 @@ const leadArchiveRoutes = {
   }
 };
 
+const guidedConversionRoutes = {
+  'GET /api/crm/leads/:id/conversion': async (req, res, params) => {
+    const current = await requirePermission(req, res, 'crm.leads.convert'); if (!current) return;
+    const organization = await requireOrganization(current, res); if (!organization) return;
+    try {
+      const lead = await leadInOrganization(current, params.id);
+      if (!lead) return error(res, 404, 'Lead não encontrado.', requestId());
+      const customer = (await supabase.table(`customers?organization_id=eq.${encodeURIComponent(organization.id)}&source_lead_id=eq.${encodeURIComponent(params.id)}&select=*`, { token: current.token }))[0] || null;
+      const contracts = customer ? await supabase.table(`contracts?organization_id=eq.${encodeURIComponent(organization.id)}&customer_id=eq.${encodeURIComponent(customer.id)}&status=neq.archived&select=*`, { token: current.token }) : [];
+      const contractIds = contracts.map(row => row.id);
+      const items = contractIds.length ? await supabase.table(`contract_items?organization_id=eq.${encodeURIComponent(organization.id)}&contract_id=in.(${contractIds.map(encodeURIComponent).join(',')})&status=eq.active&select=*`, { token: current.token }) : [];
+      const itemIds = items.map(row => row.id);
+      const executions = itemIds.length ? await supabase.table(`service_execution_instances?organization_id=eq.${encodeURIComponent(organization.id)}&contract_item_id=in.(${itemIds.map(encodeURIComponent).join(',')})&select=*`, { token: current.token }) : [];
+      return json(res, 200, { lead, customer, contracts, items, executions, completed: customer?.conversion_setup_status === 'complete' && lead.conversion_status === 'converted' });
+    } catch (cause) { return failure(res, cause); }
+  },
+  'POST /api/crm/leads/:id/conversion/start': async (req, res, params) => {
+    const current = await requirePermission(req, res, 'crm.leads.convert'); if (!current) return;
+    await requireOrganization(current, res); const body = await readBody(req);
+    if (!validateName(body.legalName)) return error(res, 400, 'Razão social/nome é obrigatória.', requestId());
+    if (body.email && !validateEmail(body.email)) return error(res, 400, 'E-mail inválido.', requestId());
+    const address = body.address && typeof body.address === 'object' && !Array.isArray(body.address) ? body.address : {};
+    try {
+      const lead = await leadInOrganization(current, params.id); if (!lead) return error(res, 404, 'Lead não encontrado.', requestId());
+      const result = await supabase.rpc('start_guided_lead_conversion', { p_lead_id: params.id, p_legal_name: body.legalName, p_trade_name: body.tradeName || null, p_tax_id: body.taxId || null, p_contact_name: body.contactName || null, p_email: body.email || null, p_phone: body.phone || null, p_address: address, p_responsible_user_id: body.responsibleUserId || current.user.id, p_status: body.status || 'active', p_notes: body.notes || null }, current.token);
+      return json(res, 200, result);
+    } catch (cause) {
+      const message = cause.details?.message || cause.message || '';
+      if (/já convertido|Já existe/i.test(message)) return error(res, 409, message, requestId());
+      if (/permissão insuficiente/i.test(message)) return error(res, 403, 'Você não tem permissão para iniciar a conversão.', requestId());
+      return failure(res, cause);
+    }
+  },
+  'POST /api/crm/leads/:id/conversion/contract': async (req, res, params) => {
+    const current = await requirePermission(req, res, 'contracts.manage'); if (!current) return;
+    const organization = await requireOrganization(current, res); if (!organization) return; const body = await readBody(req);
+    const customerId = body.customerId;
+    if (!customerId || !String(body.contractNumber || '').trim() || !body.startDate || !body.initialCompetence || !String(body.paymentMethod || '').trim()) return error(res, 400, 'Cliente, número, data inicial, competência e forma de pagamento são obrigatórios.', requestId());
+    try {
+      const lead = await leadInOrganization(current, params.id); if (!lead) return error(res, 404, 'Lead não encontrado.', requestId());
+      const customer = (await supabase.table(`customers?id=eq.${encodeURIComponent(customerId)}&organization_id=eq.${encodeURIComponent(organization.id)}&source_lead_id=eq.${encodeURIComponent(params.id)}&status=neq.archived&select=id,conversion_setup_status`, { token: current.token }))[0];
+      if (!customer) return error(res, 404, 'Cliente da conversão não encontrado.', requestId());
+      const existing = (await supabase.table(`contracts?organization_id=eq.${encodeURIComponent(organization.id)}&customer_id=eq.${encodeURIComponent(customerId)}&contract_number=eq.${encodeURIComponent(String(body.contractNumber).trim())}&status=neq.archived&select=*`, { token: current.token }))[0];
+      if (existing) {
+        return json(res, 200, { contract: existing, items: [], alreadyExists: true, serviceRequired: true });
+      }
+      const result = await supabase.rpc('create_guided_conversion_contract', {
+        p_lead_id: params.id,
+        p_customer_id: customerId,
+        p_contract_number: String(body.contractNumber).trim(),
+        p_description: body.description || null,
+        p_start_date: body.startDate,
+        p_end_date: body.endDate || null,
+        p_initial_competence: body.initialCompetence,
+        p_installment_count: Number(body.installmentCount || 1),
+        p_payment_periodicity: body.paymentPeriodicity || 'one_time',
+        p_payment_method: String(body.paymentMethod).trim(),
+        p_responsible_user_id: body.responsibleUserId || current.user.id,
+        p_notes: body.notes || null
+      }, current.token);
+      return json(res, 201, result);
+    } catch (cause) {
+      const message = String(cause.details?.message || cause.message || '');
+      if (/cliente|data|condições|obrigat|responsável|forma de pagamento|vigência/i.test(message)) return error(res, 400, message || 'Dados do contrato inválidos.', requestId());
+      if (/duplicate|já existe|unique/i.test(message)) return error(res, 409, 'Já existe um contrato com estes dados.', requestId());
+      if (/permission|permissão|not authorized/i.test(message)) return error(res, 403, 'Você não tem permissão para criar o contrato.', requestId());
+      return failure(res, cause);
+    }
+  },
+  'POST /api/crm/leads/:id/conversion/service': async (req, res, params) => {
+    const current = await requirePermission(req, res, 'contracts.manage'); if (!current) return;
+    await requireOrganization(current, res); const body = await readBody(req);
+    const customerId = body.customerId; const contractId = body.contractId; const serviceId = body.serviceId;
+    const quantity = Number(body.quantity || 0); const discountAmount = Number(body.discountAmount || 0);
+    const unitPrice = body.unitPrice === undefined || body.unitPrice === '' ? null : Number(body.unitPrice);
+    const lpuVersion = body.lpuVersion === undefined || body.lpuVersion === '' ? null : Number(body.lpuVersion);
+    const installmentCount = body.installmentCount === undefined || body.installmentCount === '' ? 1 : Number(body.installmentCount);
+    const measurementCount = body.measurementCount === undefined || body.measurementCount === '' ? 1 : Number(body.measurementCount);
+    if (!customerId || !contractId || !serviceId || !body.billingUnit || !Number.isFinite(quantity) || quantity <= 0 || !Number.isFinite(discountAmount) || discountAmount < 0 || (unitPrice !== null && (!Number.isFinite(unitPrice) || unitPrice < 0)) || (lpuVersion !== null && (!Number.isInteger(lpuVersion) || lpuVersion <= 0))) return error(res, 400, 'Serviço, unidade, quantidade e valores válidos são obrigatórios.', requestId());
+    try {
+      const lead = await leadInOrganization(current, params.id); if (!lead) return error(res, 404, 'Lead não encontrado.', requestId());
+      const result = await supabase.rpc('add_guided_conversion_service', { p_lead_id: params.id, p_customer_id: customerId, p_contract_id: contractId, p_service_id: serviceId, p_lpu_version: lpuVersion, p_quantity: quantity, p_billing_unit: String(body.billingUnit).trim(), p_unit_price: unitPrice, p_discount_amount: discountAmount, p_payment_periodicity: body.paymentPeriodicity || 'one_time', p_installment_count: installmentCount, p_measurement_count: measurementCount, p_notes: body.notes || null }, current.token);
+      return json(res, 201, result);
+    } catch (cause) {
+      const message = String(cause.details?.message || cause.message || '');
+      if (/serviço|contrato|cliente|quantidade|desconto|unidade|preço|periodicidade|parcelas|medições|LPU|obrigat/i.test(message)) return error(res, 400, message || 'Dados do serviço inválidos.', requestId());
+      if (/duplicate|já existe|unique/i.test(message)) return error(res, 409, 'Este serviço já está vinculado ao contrato.', requestId());
+      if (/permission|permissão|not authorized/i.test(message)) return error(res, 403, 'Você não tem permissão para vincular o serviço.', requestId());
+      return failure(res, cause);
+    }
+  },
+  'POST /api/crm/leads/:id/conversion/complete': async (req, res, params) => {
+    const current = await requirePermission(req, res, 'crm.leads.convert'); if (!current) return;
+    await requireOrganization(current, res); const body = await readBody(req);
+    if (!body.customerId) return error(res, 400, 'Cliente da conversão é obrigatório.', requestId());
+    try {
+      const result = await supabase.rpc('finalize_guided_lead_conversion', { p_lead_id: params.id, p_customer_id: body.customerId }, current.token);
+      return json(res, 200, result);
+    } catch (cause) {
+      const message = cause.details?.message || cause.message || '';
+      if (/Cadastre|execução operacional/i.test(message)) return error(res, 422, message, requestId());
+      if (/permissão insuficiente/i.test(message)) return error(res, 403, 'Você não tem permissão para concluir a conversão.', requestId());
+      return failure(res, cause);
+    }
+  }
+};
+
 const customerRoutes = {
   'GET /api/crm/customers': async (req, res) => {
     const current = await requirePermission(req, res, 'crm.customers.read'); if (!current) return; const organization = await requireOrganization(current, res); if (!organization) return;
@@ -373,7 +482,7 @@ const customerRoutes = {
   },
   'GET /api/crm/customers/:id': async (req, res, params) => {
     const current = await requirePermission(req, res, 'crm.customers.read'); if (!current) return; const organization = await requireOrganization(current, res); if (!organization) return;
-    try { const customer = await customerInOrganization(current, params.id); if (!customer) return error(res, 404, 'Cliente não encontrado.', requestId()); const contacts = await supabase.table(`customer_contacts?customer_id=eq.${encodeURIComponent(params.id)}&organization_id=eq.${encodeURIComponent(organization.id)}&status=eq.active&select=*&order=is_primary.desc,name.asc`, { token: current.token }); return json(res, 200, { customer, contacts }); } catch (cause) { return failure(res, cause); }
+    try { const customer = await customerInOrganization(current, params.id); if (!customer) return error(res, 404, 'Cliente não encontrado.', requestId()); const [contacts, contracts, projects] = await Promise.all([supabase.table(`customer_contacts?customer_id=eq.${encodeURIComponent(params.id)}&organization_id=eq.${encodeURIComponent(organization.id)}&status=eq.active&select=*&order=is_primary.desc,name.asc`, { token: current.token }), supabase.table(`contracts?customer_id=eq.${encodeURIComponent(params.id)}&organization_id=eq.${encodeURIComponent(organization.id)}&status=neq.archived&select=id,contract_number,status,total_amount,start_date,end_date&order=updated_at.desc`, { token: current.token }), supabase.table(`projects?client_id=eq.${encodeURIComponent(params.id)}&organization_id=eq.${encodeURIComponent(organization.id)}&status=neq.archived&select=id,name,status&order=updated_at.desc`, { token: current.token })]); const contractIds = contracts.map(row => row.id); const items = contractIds.length ? await supabase.table(`contract_items?contract_id=in.(${contractIds.map(encodeURIComponent).join(',')})&organization_id=eq.${encodeURIComponent(organization.id)}&status=eq.active&select=id,contract_id,service_id,quantity,final_unit_price,line_total`, { token: current.token }) : []; return json(res, 200, { customer, contacts, contracts, items, projects }); } catch (cause) { return failure(res, cause); }
   },
   'POST /api/crm/customers': async (req, res) => {
     const current = await requirePermission(req, res, 'crm.customers.create'); if (!current) return; const organization = await requireOrganization(current, res); if (!organization) return; const body = await readBody(req);
@@ -386,6 +495,21 @@ const customerRoutes = {
   'POST /api/crm/customers/:id/archive': async (req, res, params) => {
     const current = await requirePermission(req, res, 'crm.customers.archive'); if (!current) return; const organization = await requireOrganization(current, res); if (!organization) return;
     try { const updated = await supabase.table(`customers?id=eq.${encodeURIComponent(params.id)}&organization_id=eq.${encodeURIComponent(organization.id)}`, { method: 'PATCH', token: current.token, prefer: 'return=representation', body: { status: 'archived', updated_at: now() } }); if (!updated[0]) return error(res, 404, 'Cliente não encontrado.', requestId()); return json(res, 200, { customer: updated[0] }); } catch (cause) { return failure(res, cause); }
+  },
+  'POST /api/crm/customers/:id/delete': async (req, res, params) => {
+    const current = await requirePermission(req, res, 'crm.customers.delete'); if (!current) return; const organization = await requireOrganization(current, res); if (!organization) return; const body = await readBody(req);
+    try {
+      const customer = await customerInOrganization(current, params.id); if (!customer) return error(res, 404, 'Cliente não encontrado.', requestId());
+      if (body.confirm !== true || String(body.confirmName || '').trim().toLowerCase() !== String(customer.legal_name || '').trim().toLowerCase()) return error(res, 400, 'Confirme explicitamente o nome exato do cliente antes de excluir.', requestId());
+      if (customer.tax_id && String(body.confirmDocument || '').trim() !== String(customer.tax_id).trim()) return error(res, 400, 'Confirme o documento do cliente antes de excluir.', requestId());
+      const result = await supabase.rpc('delete_or_archive_customer', { p_customer_id: params.id }, current.token);
+      return json(res, 200, { ...result, message: result.action === 'deleted' ? 'Cliente excluído.' : 'Cliente arquivado para preservar o histórico.' });
+    } catch (cause) {
+      const message = cause.details?.message || cause.message || '';
+      if (/permissão insuficiente/i.test(message)) return error(res, 403, 'Você não tem permissão para excluir clientes.', requestId());
+      if (/não encontrado/i.test(message)) return error(res, 404, 'Cliente não encontrado.', requestId());
+      return failure(res, cause);
+    }
   },
   'GET /api/crm/customers/:id/contacts': async (req, res, params) => {
     const current = await requirePermission(req, res, 'crm.customers.read'); if (!current) return; const organization = await requireOrganization(current, res); if (!organization) return;
@@ -483,7 +607,12 @@ const catalogRoutes = {
     const current = await requirePermission(req, res, 'catalog.services.read'); if (!current) return; const organization = await requireOrganization(current, res); if (!organization) return; try { const service = await serviceInOrganization(current, params.id); if (!service) return error(res, 404, 'Serviço não encontrado.', requestId()); const history = await supabase.table(`service_price_history?service_id=eq.${encodeURIComponent(params.id)}&organization_id=eq.${encodeURIComponent(organization.id)}&select=*&order=effective_from.desc,changed_at.desc`, { token: current.token }); return json(res, 200, { history }); } catch (cause) { return failure(res, cause); }
   },
   'GET /api/catalog/services/:id': async (req, res, params) => {
-    const current = await requirePermission(req, res, 'catalog.services.read'); if (!current) return; const organization = await requireOrganization(current, res); if (!organization) return; try { const service = await serviceInOrganization(current, params.id); if (!service || service.status === 'archived') return error(res, 404, 'Serviço não encontrado.', requestId()); return json(res, 200, { service }); } catch (cause) { return failure(res, cause); }
+    const current = await requirePermission(req, res, 'catalog.services.read'); if (!current) return; const organization = await requireOrganization(current, res); if (!organization) return;
+    try {
+      const service = await serviceInOrganization(current, params.id); if (!service || service.status === 'archived') return error(res, 404, 'Serviço não encontrado.', requestId());
+      const standard = service.standard_id ? (await supabase.table(`standards?id=eq.${encodeURIComponent(service.standard_id)}&organization_id=eq.${encodeURIComponent(organization.id)}&status=eq.active&select=id,name,code`, { token: current.token }))[0] || null : null;
+      return json(res, 200, { service, standard });
+    } catch (cause) { return failure(res, cause); }
   },
   'PATCH /api/catalog/services/:id': async (req, res, params) => {
     const current = await requirePermission(req, res, 'catalog.services.update'); if (!current) return; const organization = await requireOrganization(current, res); if (!organization) return; const body = await readBody(req);
@@ -804,7 +933,7 @@ const phase2LeadsRuntimeScript = phase2LeadsScript
   .replace("; search.addEventListener('input'", "; status.addEventListener('change', () => { state.page=1; load(); }); search.addEventListener('input'")
   .replace("if (!window.confirm('Arquivar este lead?')) return;", "if (window.__integraloneArchiveDialog) return;");
  const phase2AppPage = phase1AppPage.replace('</head>', phase2Style + phase2LegacyStyle + phase2DrawerLayoutStyle + leadsArchiveStyle + globalNavigationStyle + globalNavigationResponsiveStyle + '<style id="integral-contract-customer-fix-style">#contractCustomerSearch{margin-bottom:4px}.contract-customer-state{display:block;min-height:18px;color:var(--io-color-text-muted);font-size:12px;font-weight:400}.contract-customer-state.error{color:var(--io-color-danger)}.contract-customer-state.empty{color:var(--io-color-warning)}.contract-customer-link{min-height:auto;margin-left:6px;padding:0;border:0;background:transparent;color:var(--io-color-brand-700);font:inherit;text-decoration:underline;cursor:pointer}.contract-form-breadcrumb,.customer-form-breadcrumb{margin:8px 0 16px;font-size:13px}</style>' + '</head>').replace(/<\/body>\s*$/, phase2NormalizationScript + phase2AccountScript + phase2LeadsRuntimeScript + leadsArchiveScript + membersWorkspaceScript + membersStatusFilterFix + leadsListFirstScript + leadsPhase2ListFirstScript + globalNavigationScript + globalNavigationPostScript + globalNavigationLabelScript + globalNavigationBreadcrumbScript + customerNavigationRepairScript + crmCustomersListFirstScript + contractsCustomerFixScript + '<script>(()=>{const fix=()=>{document.querySelectorAll(".agenda-sidebar > .table-wrap").forEach(element=>{element.tabIndex=0;element.setAttribute("aria-label","Calendário mensal");element.setAttribute("role","region")})};[0,250,750,1500,3000,6000,10000].forEach(delay=>window.setTimeout(fix,delay));window.addEventListener("integralone:authenticated",()=>[0,250,750,1500,3000].forEach(delay=>window.setTimeout(fix,delay)),{once:true})})()</script>' + '</body>');
- const phase2RuntimeScripts = phase2NormalizationScript + phase2AccountScript + phase2LeadsRuntimeScript + leadsArchiveScript + '<script>' + agendaUiScriptSafe + '</script>' + agendaInterfaceRebuildScript + membersWorkspaceScript + membersStatusFilterFix + leadsListFirstScript + leadsPhase2ListFirstScript + globalNavigationScript + globalNavigationBreadcrumbScript + customerNavigationRepairScript + crmCustomersListFirstScript + contractsCustomerFixScript + '<script>(()=>{const fix=()=>{document.querySelectorAll(".agenda-sidebar > .table-wrap").forEach(element=>{element.tabIndex=0;element.setAttribute("aria-label","Calendário mensal");element.setAttribute("role","region")})};[0,250,750,1500,3000,6000,10000].forEach(delay=>window.setTimeout(fix,delay));window.addEventListener("integralone:authenticated",()=>[0,250,750,1500,3000].forEach(delay=>window.setTimeout(fix,delay)),{once:true})})()</script>';
+ const phase2RuntimeScripts = phase2NormalizationScript + phase2AccountScript + phase2LeadsRuntimeScript + leadsArchiveScript + '<script>' + agendaUiScriptSafe + '</script>' + agendaInterfaceRebuildScript + membersWorkspaceScript + membersStatusFilterFix + leadsListFirstScript + leadsPhase2ListFirstScript + globalNavigationScript + globalNavigationBreadcrumbScript + customerNavigationRepairScript + crmCustomersListFirstScript + contractsCustomerFixScript + guidedConversionUiScript + customerActionsUiScript + '<script>(()=>{const fix=()=>{document.querySelectorAll(".agenda-sidebar > .table-wrap").forEach(element=>{element.tabIndex=0;element.setAttribute("aria-label","Calendário mensal");element.setAttribute("role","region")})};[0,250,750,1500,3000,6000,10000].forEach(delay=>window.setTimeout(fix,delay));window.addEventListener("integralone:authenticated",()=>[0,250,750,1500,3000].forEach(delay=>window.setTimeout(fix,delay)),{once:true})})()</script>';
  const phase2AppPageWithoutLegacyLabels = phase2AppPage.replace(globalNavigationPostScript, '').replace(globalNavigationLabelScript, '');
  const routeIsolationScript = '<script id="integral-route-isolation">(()=>{let current=location.pathname==="/catalogo-lpu"?"lpu":"account";const apply=()=>{const target=current==="lpu"?"catalogWorkspace":current;document.querySelectorAll("#app section[id]:not(section section[id])").forEach(section=>{const active=section.id===target;section.hidden=!active;section.classList.toggle("active",active)});document.querySelectorAll("nav button[data-section]").forEach(button=>{const active=button.dataset.section===current;button.classList.toggle("active",active);if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current")})};document.addEventListener("click",event=>{const button=event.target.closest?.("nav button[data-section]");if(button&&!button.hidden){current=button.dataset.section;apply()}},true);apply();const Observer=window.__integralNativeMutationObserver||window.MutationObserver;new Observer(apply).observe(document.body,{childList:true,subtree:true});window.addEventListener("integralone:authenticated",apply,{once:true})})();</script>';
  const routeIsolationScriptFixed = routeIsolationScript
@@ -1201,7 +1330,7 @@ const dashboardRoutes = createDashboardRoutes({ supabase, requireAuth, requireOr
 const oneItRoutes = createOneItRoutes({ supabase, requirePermission, requireOrganization, readBody, error, failure, requestId, now });
 const bulletinRoutes = createBulletinRoutes({ supabase, requirePermission, requireOrganization, readBody, error, failure, requestId, now });
 const helpRoute = { 'GET /ajuda': async (req, res) => { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(finalPhase2AppPageForIso); } };
-const allRoutes = { ...routes, ...helpRoute, ...crmRoutes, ...leadArchiveRoutes, ...customerRoutes, ...adminRoutes, ...customerCrudOverrides, ...catalogRoutes, ...standardsRoutes, ...projectRoutes, ...implementationRoutes, ...contractRoutes, ...executionModelRoutes, ...trainingRoutes, ...trainingMeasurementRoutes, ...allocationRoutes, ...serviceOperationRoutes, ...serviceExecutionInstanceRoutes, ...oneItRoutes, ...agendaRoutes, ...documentRoutes, ...portalRoutes, ...measurementRoutes, ...bulletinRoutes, ...brandingRoutes, ...dashboardRoutes };
+const allRoutes = { ...routes, ...helpRoute, ...crmRoutes, ...leadArchiveRoutes, ...guidedConversionRoutes, ...customerRoutes, ...adminRoutes, ...customerCrudOverrides, ...catalogRoutes, ...standardsRoutes, ...projectRoutes, ...implementationRoutes, ...contractRoutes, ...executionModelRoutes, ...trainingRoutes, ...trainingMeasurementRoutes, ...allocationRoutes, ...serviceOperationRoutes, ...serviceExecutionInstanceRoutes, ...oneItRoutes, ...agendaRoutes, ...documentRoutes, ...portalRoutes, ...measurementRoutes, ...bulletinRoutes, ...brandingRoutes, ...dashboardRoutes };
 allRoutes['GET /'] = async (req, res) => { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }); return res.end(finalPhase2AppPageForIso); };
 allRoutes['GET /api/health'] = async (req, res) => { return json(res, 200, { status: 'ok', service: 'integral-one', environment: process.env.NODE_ENV || 'development' }); };
 allRoutes['GET /dashboard'] = async (req, res) => { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(protectedPhase2AppPage); };
