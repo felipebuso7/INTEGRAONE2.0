@@ -60,6 +60,7 @@ import { uiStandardizationPatch } from './ui-standardization.js';
 import { unslopShellPatch } from './unslop-shell-patch.js';
 import { unslopInteractionsPatch } from './unslop-interactions-patch.js';
 import { unslopConsolidationPatch } from './unslop-consolidation.js';
+import { formListStandardizationStyle } from './form-list-standardization.js';
 import { selfExplanatoryStyle, selfExplanatoryScript } from './self-explanatory.js';
 import { selfExplanatoryFixScript } from './self-explanatory-fix.js';
 import { selfExplanatoryImmediateScript } from './self-explanatory-immediate.js';
@@ -1118,7 +1119,60 @@ body:not(.auth-shell) #measurements #measurementDetail form button:disabled{opac
 </style><script id="integral-unslop-login-copy">window.addEventListener('DOMContentLoaded',()=>{const apply=()=>{const copy=document.querySelector('#auth .auth-copy');if(copy){const eyebrow=copy.querySelector('.eyebrow');const heading=copy.querySelector('h1');const description=copy.querySelector('p:not(.eyebrow)');if(eyebrow)eyebrow.textContent='Gestão operacional';if(heading)heading.textContent='Gestão para serviços e implantação ISO.';if(description)description.textContent='Clientes, serviços, documentos e jornadas em um só lugar.'}const message=document.querySelector('#authMessage');if(message?.textContent.includes('Supabase indisponível'))message.textContent='Não foi possível conectar ao serviço de acesso. Tente novamente.'};apply();new MutationObserver(apply).observe(document.body,{childList:true,subtree:true,characterData:true})});</script>`;
  const unslopLoginFabPatch = '<style id="integral-unslop-login-fab">body.auth-shell #agenda-a4-fab{display:none!important}</style>';
 const unslopLoginRecoveryLinkPatch = String.raw`<style id="integral-login-recovery-link">body.auth-shell #auth>form#login .auth-link-button,body.auth-shell #auth>.auth-recovery-view .auth-link-button{display:flex!important;width:100%!important;align-items:center!important;justify-content:flex-start!important;margin:16px 0 0!important;padding:4px 0!important;border:0!important;background:transparent!important;text-align:left!important;color:#155e75!important;font-size:14px!important;font-weight:500!important;text-decoration:underline!important;text-underline-offset:3px!important;cursor:pointer!important}body.auth-shell #auth>form#login .auth-link-button:focus-visible,body.auth-shell #auth>.auth-recovery-view .auth-link-button:focus-visible{outline:2px solid #176b78!important;outline-offset:3px!important;border-radius:4px!important}body.auth-shell #auth>form#login .auth-link-button:hover,body.auth-shell #auth>.auth-recovery-view .auth-link-button:hover{color:#104b5d!important}@media(max-width:700px){body.auth-shell #auth>form#login .auth-link-button,body.auth-shell #auth>.auth-recovery-view .auth-link-button{margin-top:16px!important}}</style>`;
- const finalPhase2AppPage = phase2AppPageWithRuntime.replace('</head>', uxFoundationStyle + appShellConsolidationStyle + designSystemConsolidationStyle + uxReviewStyle + isoUxStyle + appShellAdminRouteVisibilityStyle + unslopLoginPatch + unslopLoginFabPatch + unslopLoginRecoveryLinkPatch + catalogVisualPatch + operationsVisualPatch + '</head>') + allocationMemberEndpointCompatibility + allocationsUiScriptSafe + allocationManagementUiScript + allocationAttendanceUiScript + trainingUiScript + trainingStructuredUiScript + trainingBmUiScript + serviceExecutionInstancesUiScript + globalNavigationFavoritesCleanupScript + catalogSectionMountBridge + globalNavigationCatalogBridge + globalNavigationMembersLabelFix + leadSubmissionGuardScript + leadSubmissionGuardObserverScript + allocationNavigationBridge + globalNavigationGeometryScript + geometryRuntimePatch + globalSearchRuntimePatch + spatialRuntimePatch + uiStandardizationPatch + unslopShellPatch + unslopInteractionsPatch + isoUxValidationPatch + isoStandardControlsPatch + isoStandardDetailUiPatch + unslopConsolidationPatch + unslopFinalStyle + isoOperationsVisualPatch + operationsVisualPatch + authDashboardRedirectScript;
+ const dashboardCompositionFixStyle = String.raw`<!-- unslop by @heydamir: dashboard composition pass -->
+<style id="integral-dashboard-composition-fix">
+body.auth-ready .io-phase1-content{padding-top:24px!important;min-height:0!important}
+body.auth-ready .io-phase1-content #account{min-height:0!important;padding:0!important}
+body.auth-ready .io-phase1-content #account .io-page-header{align-items:flex-start;gap:16px;margin:0 0 20px;padding:0}
+body.auth-ready .io-phase1-content #account .io-page-header .io-account-context{display:none!important}
+body.auth-ready .io-phase1-content #account .io-page-header .io-eyebrow{margin:0 0 4px}
+body.auth-ready .io-phase1-content #account .io-page-header h1{margin:0;color:var(--io-color-brand-900);font-size:clamp(28px,3vw,36px);line-height:1.12}
+body.auth-ready .io-phase1-content #account .io-page-header p:not(.io-eyebrow){margin:8px 0 0;max-width:64ch;line-height:1.45}
+body.auth-ready .io-phase1-content #account .io-help-button{display:none!important}
+body.auth-ready .io-phase1-content #account .io-account-hero{grid-template-columns:minmax(0,1fr) auto;gap:16px;margin:0 0 20px;padding:16px 20px;border-radius:10px}
+body.auth-ready .io-phase1-content #account .io-account-hero h2{margin:0 0 4px;font-size:20px;line-height:1.2}
+body.auth-ready .io-phase1-content #account .io-account-hero p{max-width:68ch;font-size:14px;line-height:1.45}
+body.auth-ready .io-phase1-content #account .io-account-hero .io-eyebrow{margin:0 0 4px}
+body.auth-ready .io-phase1-content #account .io-account-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 20px;padding:0}
+body.auth-ready .io-phase1-content #account .io-account-card{min-height:96px;padding:16px;border-radius:10px;box-shadow:none}
+body.auth-ready .io-phase1-content #account .io-account-card strong{font-size:24px;line-height:1.1}
+body.auth-ready .io-phase1-content #account .io-account-secondary,body.auth-ready .io-phase1-content #account .io-account-panel{padding:20px;margin:0 0 20px}
+@media (max-width:1100px){body.auth-ready .io-phase1-content #account .io-account-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:800px){body.auth-ready .io-phase1-content{padding-top:16px!important}body.auth-ready .io-phase1-content #account .io-account-hero{grid-template-columns:1fr;padding:16px}body.auth-ready .io-phase1-content #account .io-account-hero .io-button{width:100%}}
+@media (max-width:620px){body.auth-ready .io-phase1-content #account .io-account-grid{grid-template-columns:1fr;gap:12px}body.auth-ready .io-phase1-content #account .io-account-card{min-height:88px}body.auth-ready .io-phase1-content #account .io-account-secondary,body.auth-ready .io-phase1-content #account .io-account-panel{padding:16px}}
+</style>`;
+ const globalScaleConsolidationStyle = String.raw`<!-- unslop by @heydamir: global scale and density pass -->
+<style id="integral-global-scale-consolidation">
+:root{--io-sidebar-width:240px;--io-topbar-height:56px;--io-control-height:40px;--io-control-height-sm:36px;--io-control-height-lg:44px;--io-font-size-xl:32px}
+body.auth-ready .io-phase1-sidebar{width:var(--io-sidebar-width)!important;padding:16px 12px!important}
+body.auth-ready .io-phase1-sidebar .sidebar-logo{padding:4px 8px 16px!important}
+body.auth-ready .io-phase1-sidebar .sidebar-logo img{width:160px!important;max-height:40px!important}
+body.auth-ready .io-phase1-topbar{height:var(--io-topbar-height)!important;min-height:var(--io-topbar-height)!important;padding:0 20px!important}
+body.auth-ready .io-phase1-main{width:calc(100% - var(--io-sidebar-width))!important;margin-left:var(--io-sidebar-width)!important}
+body.nav-collapsed.auth-ready .io-phase1-sidebar{width:76px!important}
+body.nav-collapsed.auth-ready .io-phase1-sidebar .sidebar-logo img{width:42px!important;max-height:40px!important;object-position:left!important}
+body.nav-collapsed.auth-ready .io-phase1-nav-group h3,body.nav-collapsed.auth-ready .io-phase1-nav-group .nav-group-buttons span{display:none!important}
+body.nav-collapsed.auth-ready .io-phase1-nav-group button{justify-content:center!important}
+body.nav-collapsed.auth-ready .io-phase1-main{width:calc(100% - 76px)!important;margin-left:76px!important}
+body.auth-ready .io-phase1-nav-group{margin:0 0 16px!important}
+body.auth-ready .io-phase1-nav-group h3,body.auth-ready .io-shell-nav-group-title,body.auth-ready .iso-nav-group-title{margin:0 8px 4px!important;font-size:11px!important;font-weight:600!important;letter-spacing:.02em!important;text-transform:none!important}
+body.auth-ready .io-phase1-nav-group button{min-height:36px!important;gap:8px!important;padding:8px 10px!important;font-size:14px!important}
+body.auth-ready .io-phase1-nav-group button svg{width:16px!important;height:16px!important;flex-basis:16px!important}
+body.auth-ready .io-phase1-content{width:min(calc(100% - 40px),var(--io-content-max))!important;padding:24px 0 40px!important}
+body.auth-ready .io-phase1-content h1{font-size:clamp(28px,2.5vw,36px)!important}
+body.auth-ready .io-phase1-content h2{font-size:20px!important}
+body.auth-ready .io-phase1-content button,body.auth-ready .io-phase1-content a{min-height:var(--io-control-height)}
+body.auth-ready .io-phase1-content input:not([type=checkbox]):not([type=radio]),body.auth-ready .io-phase1-content select{min-height:var(--io-control-height)!important}
+body.auth-ready .io-phase1-content textarea{min-height:88px!important}
+body.auth-ready .io-phase1-content .card,body.auth-ready .io-phase1-content .io-card{padding:20px!important}
+body.auth-ready .io-phase1-content th{padding:10px 12px!important}
+body.auth-ready .io-phase1-content td{padding:10px 12px!important}
+body.auth-ready .io-phase1-user-trigger{min-height:40px!important;padding:4px 8px!important}
+body.auth-ready .io-tenant-trigger{min-height:40px!important;padding:6px 12px!important}
+@media (min-width:801px) and (max-width:1100px){body.auth-ready .io-phase1-sidebar{width:224px!important}body.auth-ready .io-phase1-main{width:calc(100% - 224px)!important;margin-left:224px!important}body.nav-collapsed.auth-ready .io-phase1-main{width:calc(100% - 76px)!important;margin-left:76px!important}body.auth-ready .io-phase1-content{width:min(calc(100% - 32px),var(--io-content-max))!important}}
+@media (max-width:800px){body.auth-ready .io-phase1-topbar{height:56px!important;min-height:56px!important;padding:0 16px!important}body.auth-ready .io-phase1-sidebar{width:min(86vw,304px)!important;top:56px!important}body.auth-ready .io-phase1-main,body.nav-collapsed.auth-ready .io-phase1-main{width:100%!important;margin-left:0!important}body.auth-ready .io-phase1-content{width:calc(100% - 32px)!important;padding:16px 0 32px!important}}
+</style>`;
+const finalPhase2AppPage = phase2AppPageWithRuntime.replace('</head>', uxFoundationStyle + appShellConsolidationStyle + designSystemConsolidationStyle + uxReviewStyle + isoUxStyle + appShellAdminRouteVisibilityStyle + unslopLoginPatch + unslopLoginFabPatch + unslopLoginRecoveryLinkPatch + catalogVisualPatch + operationsVisualPatch + dashboardCompositionFixStyle + globalScaleConsolidationStyle + '</head>') + allocationMemberEndpointCompatibility + allocationsUiScriptSafe + allocationManagementUiScript + allocationAttendanceUiScript + trainingUiScript + trainingStructuredUiScript + trainingBmUiScript + serviceExecutionInstancesUiScript + globalNavigationFavoritesCleanupScript + catalogSectionMountBridge + globalNavigationCatalogBridge + globalNavigationMembersLabelFix + leadSubmissionGuardScript + leadSubmissionGuardObserverScript + allocationNavigationBridge + globalNavigationGeometryScript + geometryRuntimePatch + globalSearchRuntimePatch + spatialRuntimePatch + uiStandardizationPatch + unslopShellPatch + unslopInteractionsPatch + isoUxValidationPatch + isoStandardControlsPatch + isoStandardDetailUiPatch + unslopConsolidationPatch + formListStandardizationStyle + unslopFinalStyle + isoOperationsVisualPatch + operationsVisualPatch + authDashboardRedirectScript;
 const isoNavigationTitlePatch = String.raw`<script id="integral-iso-navigation-titles">(()=>{const titles={standards:'Normas e modelos',implementations:'Implantações ISO',projects:'Projetos e tarefas',agenda:'Agenda e ritos',documents:'Documentos ISO'};const apply=()=>Object.entries(titles).forEach(([id,title])=>{const section=document.querySelector('#'+id),heading=section?.querySelector(':scope > h1');if(heading&&heading.textContent!==title)heading.textContent=title});apply();new MutationObserver(apply).observe(document.body,{childList:true,subtree:true});window.addEventListener('integralone:authenticated',apply)})();</script>`;
  const finalPhase2AppPageForIso = finalPhase2AppPage
   .replace(globalNavigationPostScript, '')
