@@ -16,6 +16,7 @@ const progressUi = await new Promise((resolve, reject) => readFile(new URL('../s
 const agendaUi = await new Promise((resolve, reject) => readFile(new URL('../src/implementation-agenda-ui.js', import.meta.url), 'utf8', (e, d) => e ? reject(e) : resolve(d)));
 const agendaRoutes = await new Promise((resolve, reject) => readFile(new URL('../src/agenda.js', import.meta.url), 'utf8', (e, d) => e ? reject(e) : resolve(d)));
 const deleteConsistencyMigration = await new Promise((resolve, reject) => readFile(new URL('../migrations/postgres/064_implementation_progress_delete_consistency.sql', import.meta.url), 'utf8', (e, d) => e ? reject(e) : resolve(d)));
+const sanitizedPage = await import('../src/implementations-page-sanitized.js');
 
 test('implantação ISO copia hierarquia, mantém tenant e calcula tarefas persistidas', () => {
   for (const table of ['implementations', 'implementation_phases', 'implementation_clauses', 'implementation_requirements', 'implementation_items', 'implementation_tasks', 'implementation_documents']) assert.match(migrationText, new RegExp(`create table if not exists public\\.${table}`));
@@ -37,6 +38,11 @@ test('implantação possui filtro de status sem combinação contraditória', ()
 
 test('interface possui criação, status, progresso, tarefas e documentos esperados', () => {
   for (const marker of ['Implantação ISO', 'Nova implantação', 'implementationStatus', 'Progresso', 'Tarefas', 'Documentos esperados']) assert.match(uiText, new RegExp(marker));
+});
+
+test('HTML da implantação não injeta script no meio do JavaScript', () => {
+  assert.doesNotMatch(sanitizedPage.implementationsPage, /const\s*<script/i);
+  assert.doesNotMatch(sanitizedPage.implementationsPage, /<script\s+id=["']integral-implementation-team-ui["']/i);
 });
 
 test('central de acompanhamento orienta a próxima ação e organiza a jornada', () => {

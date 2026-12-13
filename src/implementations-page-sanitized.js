@@ -3,11 +3,6 @@ import { implementationsPage as rawImplementationsPage } from './implementations
 // The team enhancement was appended as an inline script and had a syntax error.
 // Remove only that optional enhancement from the rendered page so the persisted
 // implementation UI and its API-backed workflow remain available.
-const teamScriptMarker = "(()=>{let implementationId=null;const q=s=>document.querySelector(s);";
-const teamScriptStart = rawImplementationsPage.indexOf(teamScriptMarker);
-const teamScriptTagStart = teamScriptStart >= 0 ? rawImplementationsPage.lastIndexOf('<script', teamScriptStart) : -1;
-const teamScriptEnd = teamScriptStart >= 0 ? rawImplementationsPage.indexOf('</script>', teamScriptStart) : -1;
-
 // Mount the implementation section against the stable application root. The
 // previous version depended on #leads being present at script evaluation time,
 // which made the menu item exist without its destination section in some boot
@@ -17,6 +12,8 @@ const normalizedImplementationsPage = rawImplementationsPage
   .replace('anchor.parentElement.insertAdjacentHTML', 'main.insertAdjacentHTML')
   .replace("window.addEventListener('integralone:authenticated',boot,{once:true});", '');
 
-export const implementationsPage = teamScriptTagStart >= 0 && teamScriptEnd > teamScriptTagStart
-  ? normalizedImplementationsPage.slice(0, teamScriptTagStart) + normalizedImplementationsPage.slice(teamScriptEnd + '</script>'.length)
-  : normalizedImplementationsPage;
+// Locate the optional team enhancement after all normalization.  Slicing with
+// offsets from rawImplementationsPage corrupts the script when a replacement
+// changes the string length, producing invalid HTML such as `const<script>`.
+const teamScriptPattern = /<script\s+id=["']integral-implementation-team-ui["'][^>]*>[\s\S]*?<\/script>/i;
+export const implementationsPage = normalizedImplementationsPage.replace(teamScriptPattern, '');
