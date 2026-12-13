@@ -11,6 +11,10 @@
   ],
   "routes": [
     {
+      "src": "/assets/brand/(.*)",
+      "dest": "/brand/$1"
+    },
+    {
       "src": "/(.*)",
       "dest": "/api/index.js"
     }
