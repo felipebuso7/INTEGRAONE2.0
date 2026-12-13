@@ -30,3 +30,7 @@ artifacts/
 .crm-snippet.txt
 current.html
 .integral-one-presentation-validation*.json
+
+# Brand assets are required by the published login and app shell.
+!public/brand/
+!public/brand/*.png
