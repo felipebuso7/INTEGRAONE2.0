@@ -8,6 +8,29 @@ const migrationRoot = resolve(projectRoot, 'migrations/postgres');
 const destructivePattern = /\b(drop\s+(?:table|schema|database)|truncate\b|delete\s+from)\b/i;
 const versionPattern = /^(\d{3})_(.+)\.sql$/;
 
+// Triagem conservadora, inclusive para DDL em blocos DO e funções.
+export function reviewOperations(sql) {
+  return [...new Set([...sql.matchAll(/\b(?:drop\s+(?:policy|constraint|trigger|function|table|column|index|schema|database|view|type|sequence|rule)|truncate|delete\s+from|disable\s+row\s+level\s+security)\b/gi)]
+    .map(match => match[0].toUpperCase().replace(/\s+/g, ' ')))];
+}
+
+export function checkMigrationPlan(migrations, known) {
+  const applied = new Map(known.map(row => [row.version, row]));
+  const issues = [];
+  for (const item of migrations) {
+    const record = applied.get(item.version);
+    if (record) {
+      if (record.filename !== item.filename || record.checksum !== item.checksum || record.status !== 'applied')
+        issues.push(item.version + ' histórico divergente ou incompleto');
+      applied.delete(item.version);
+    } else if (item.review.length) {
+      issues.push(item.version + ' requer revisão de ' + item.review.join(', '));
+    }
+  }
+  for (const version of applied.keys()) issues.push(version + ' sem arquivo local');
+  return issues;
+}
+
 function referencedObjects(sql) {
   return [...new Set([
     ...[...sql.matchAll(/public\.([a-z_][a-z0-9_]*)/gi)].map((match) => match[1]),
@@ -29,7 +52,7 @@ export async function loadMigrationInventory() {
     const row = {
       version: match[1], filename: name, checksum: createHash('sha256').update(sql).digest('hex'),
       bytes: Buffer.byteLength(sql), destructive: destructivePattern.test(sql),
-      objects: referencedObjects(sql), functions: functions(sql), sql
+      objects: referencedObjects(sql), functions: functions(sql), review: reviewOperations(sql), sql
     };
     rows.push(row);
     if (!byVersion.has(row.version)) byVersion.set(row.version, []);
@@ -53,6 +76,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   console.log(`DUPLICIDADES=${inventory.duplicates.length}`);
   console.log(`FUNCOES_REDEFINIDAS=${inventory.functionConflicts.length}`);
   const unsafe = inventory.migrations.filter((item) => item.destructive);
+  console.log('REVISAO_DDL=' + inventory.migrations.filter(m => m.review.length).map(m => m.version).join(','));
   console.log(`OPERACOES_DESTRUTIVAS=${unsafe.length ? unsafe.map((item) => item.filename).join(',') : 'nenhuma'}`);
   for (const item of inventory.duplicates) console.log(`DUPLICADA ${item.version}: ${item.files.join(', ')}`);
   for (const item of inventory.functionConflicts) console.log(`REDEFINICAO ${item.name}: ${item.versions.join(' -> ')}`);

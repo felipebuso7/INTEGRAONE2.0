@@ -40,7 +40,7 @@ Usar Inter se já disponível; fallback ui-sans-serif, system-ui, sans-serif.
 ## Layout
 
 - Grid base de 8px, com exceções de 4px para micro-gap.
-- Sidebar desktop: 256px; recolhida: 72px; drawer mobile: 288px, sobreposta.
+- Sidebar desktop/notebook: largura fixa e expandida; drawer mobile: sobreposta e acessível.
 - Topbar: 64px; PageHeader: padding vertical 24px.
 - Conteúdo: max-width 1440px, padding horizontal 32px em desktop, 24px em tablet, 16px em mobile.
 - Formulário: 640px de leitura; formulário complexo em duas colunas somente a partir de 1024px.

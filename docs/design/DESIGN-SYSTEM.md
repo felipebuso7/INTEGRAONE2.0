@@ -26,7 +26,7 @@ Fonte de verdade futura: um bloco de tokens global, não CSS por tela. Os tokens
 | Skeleton | text, card, table | loading | não parecer dado real |
 | PageHeader | title, description, primary action | loading/no-action | uma ação principal |
 | Breadcrumbs | root + path | current, focus | não duplicar o título |
-| Sidebar | expanded, collapsed, drawer | active, hover, focus | um inventário de rotas |
+| Sidebar | expandida no desktop/notebook, drawer no mobile | active, hover, focus | um inventário de rotas |
 | Topbar | tenant, user, actions | loading, menu open | perfil amigável, logout visível |
 | UserMenu | profile, settings, logout | open, focus | Minha conta fica aqui, não no Dashboard |
 

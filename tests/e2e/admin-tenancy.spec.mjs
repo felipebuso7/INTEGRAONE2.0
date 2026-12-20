@@ -19,8 +19,10 @@ test.describe('isolamento administrativo real', () => {
     await login(pageA, process.env.E2E_USER_A_EMAIL, process.env.E2E_USER_A_PASSWORD);
     await login(pageB, process.env.E2E_USER_B_EMAIL, process.env.E2E_USER_B_PASSWORD);
 
-    await expect(pageA.getByRole('link', { name: 'Integral One' }).first()).toBeVisible();
-    await expect(pageB.getByRole('link', { name: 'Integral One' }).first()).toBeVisible();
+    for (const page of [pageA, pageB]) {
+      await expect(page.getByRole('navigation').getByRole('button', { name: 'Dashboard' })).toBeVisible();
+      await expect(page.locator('#io-phase1-sidebar').getByRole('img', { name: 'Integral One' })).toBeVisible();
+    }
 
     const sessionA = await pageA.request.get('/api/auth/session');
     const sessionB = await pageB.request.get('/api/auth/session');
@@ -136,11 +138,11 @@ test.describe('isolamento administrativo real', () => {
 
 async function login(page, email, password) {
   await page.goto('/');
-  await page.getByRole('textbox').nth(0).fill(email);
-  await page.getByRole('textbox').nth(1).fill(password);
+  await page.locator('#io-login-email').fill(email);
+  await page.locator('#io-login-password').fill(password);
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
   await expect(page.locator('body')).toHaveAttribute('data-app-state', 'ready', { timeout: 15000 });
   await expect(page.locator('#app')).toBeVisible();
-  await expect(page.locator('main h1:visible').first()).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Acesso', exact: true })).toBeHidden();
+  await expect(page.locator('#account').getByRole('heading', { name: 'Dashboard', exact: true })).toBeVisible();
+  await expect(page.locator('#login')).toBeHidden();
 }

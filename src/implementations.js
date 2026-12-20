@@ -72,7 +72,7 @@ function createImplementationRoutes({ supabase, requirePermission, requireOrgani
       const ownTasks = tasks.filter((x) => x.implementation_id === row.id);
       const phases = ownItems.reduce((acc, item) => { const key = item.phase_id || 'sem_fase'; const phaseItems = acc[key] || { total: 0, completed: 0 }; phaseItems.total += 1; const response = responses.find((x) => x.implementation_id === row.id && x.item_id === item.id); const itemTasks = tasks.filter((task) => task.implementation_id === row.id && task.item_id === item.id); const itemDocuments = documents.filter((doc) => doc.implementation_id === row.id && doc.item_id === item.id); const isCompleted = ['approved', 'completed'].includes(item.execution_status) || ['approved', 'completed'].includes(response?.status) || (itemTasks.length > 0 && itemTasks.every((task) => task.status === 'done')) || (itemDocuments.length > 0 && itemDocuments.every((doc) => doc.status === 'approved')); if (isCompleted) phaseItems.completed += 1; acc[key] = phaseItems; return acc; }, {});
       const phaseProgress = Object.fromEntries(Object.entries(phases).map(([key, value]) => [key, { ...value, progress: value.total ? Math.round(value.completed * 100 / value.total * 100) / 100 : 0 }]));
-      return { ...row, item_count: ownItems.length, completed_item_count: completed, task_count: ownTasks.length, completed_task_count: ownTasks.filter((x) => x.status === 'done').length, progress: ownItems.length ? Math.round(completed * 100 / ownItems.length * 100) / 100 : 0, phase_progress: phaseProgress };
+      return { ...row, item_count: ownItems.length, completed_item_count: completed, task_count: ownTasks.length, completed_task_count: ownTasks.filter((x) => x.status === 'done').length, progress: Number.isFinite(Number(row.progress)) ? Number(row.progress) : (ownItems.length ? Math.round(completed * 100 / ownItems.length * 100) / 100 : 0), phase_progress: row.phase_progress && Object.keys(row.phase_progress).length ? row.phase_progress : phaseProgress, progress_metrics: row.progress_metrics || {} };
     });
   }
   async function item(current, implementationId, itemId) {
@@ -114,6 +114,41 @@ function createImplementationRoutes({ supabase, requirePermission, requireOrgani
     const result = await supabase.rpc('recalculate_implementation_progress', { p_implementation_id: implementationId }, current.token);
     return Array.isArray(result) ? result[0] : result;
   }
+  async function preAuditKit(current, implementationId, filters = {}) {
+    const organization = current.organization;
+    const implementation = await getImplementation(current, implementationId);
+    if (!implementation) return null;
+    const [phases, clauses, requirements, items, responses, documents, evidence, events, minutes, historyRows, nonconformities, customerRows, standardRows] = await Promise.all([
+      supabase.table(`implementation_phases?implementation_id=eq.${q(implementationId)}&organization_id=eq.${q(organization.id)}&status=neq.archived&select=id,name,sort_order,status`, { token: current.token }),
+      supabase.table(`implementation_clauses?implementation_id=eq.${q(implementationId)}&organization_id=eq.${q(organization.id)}&status=neq.archived&select=id,phase_id,code,title,sort_order`, { token: current.token }),
+      supabase.table(`implementation_requirements?implementation_id=eq.${q(implementationId)}&organization_id=eq.${q(organization.id)}&status=neq.archived&select=id,clause_id,code,title,sort_order,status`, { token: current.token }),
+      supabase.table(`implementation_items?implementation_id=eq.${q(implementationId)}&organization_id=eq.${q(organization.id)}&status=neq.archived&execution_status=neq.archived&select=*`, { token: current.token }),
+      supabase.table(`implementation_item_responses?implementation_id=eq.${q(implementationId)}&organization_id=eq.${q(organization.id)}&select=item_id,status,response,review_comment,answered_by,answered_at,reviewed_by,reviewed_at`, { token: current.token }),
+      supabase.table(`implementation_documents?implementation_id=eq.${q(implementationId)}&organization_id=eq.${q(organization.id)}&status=not.in.(cancelled,archived)&select=id,item_id,title,status,due_date,responsible_user_id,version,updated_at`, { token: current.token }),
+      supabase.table(`implementation_evidence?implementation_id=eq.${q(implementationId)}&organization_id=eq.${q(organization.id)}&status=neq.archived&select=id,item_id,file_name,version,status,uploaded_by,uploaded_at,reviewed_by,reviewed_at,review_comment`, { token: current.token }),
+      supabase.table(`implementation_events?implementation_id=eq.${q(implementationId)}&organization_id=eq.${q(organization.id)}&status=neq.cancelled&select=id,event_type,title,starts_at,ends_at,status,minutes_status,agenda_event_id`, { token: current.token }),
+      supabase.table(`implementation_event_minutes?implementation_id=eq.${q(implementationId)}&organization_id=eq.${q(organization.id)}&select=id,event_id,version,status,approved_by,approved_at,created_at`, { token: current.token }),
+      supabase.table(`implementation_history?implementation_id=eq.${q(implementationId)}&organization_id=eq.${q(organization.id)}&select=*&order=changed_at.desc`, { token: current.token }),
+      supabase.table(`implementation_nonconformities?implementation_id=eq.${q(implementationId)}&organization_id=eq.${q(organization.id)}&status=neq.cancelled&select=*`, { token: current.token }),
+      supabase.table(`customers?id=eq.${q(implementation.customer_id)}&organization_id=eq.${q(organization.id)}&select=id,legal_name,trade_name`, { token: current.token }),
+      supabase.table(`standards?id=eq.${q(implementation.source_standard_id)}&organization_id=eq.${q(organization.id)}&select=id,name,code,version`, { token: current.token })
+    ]);
+    const clauseById = new Map(clauses.map(row => [row.id, row]));
+    const requirementById = new Map(requirements.map(row => [row.id, row]));
+    const phaseById = new Map(phases.map(row => [row.id, row]));
+    const responseByItem = new Map(responses.map(row => [row.item_id, row]));
+    const completed = item => {
+      if (['approved', 'completed'].includes(item.execution_status)) return true;
+      const response = responseByItem.get(item.id)?.status;
+      return ['approved', 'completed'].includes(response);
+    };
+    const enriched = items.map(item => { const requirement = requirementById.get(item.requirement_id); const clause = requirement && clauseById.get(requirement.clause_id); const phase = clause && phaseById.get(clause.phase_id); const itemDocuments = documents.filter(row => row.item_id === item.id); const itemEvidence = evidence.filter(row => row.item_id === item.id); const response = responseByItem.get(item.id) || null; const isComplete = completed(item) || itemDocuments.length > 0 && itemDocuments.every(row => row.status === 'approved') || itemEvidence.some(row => row.status === 'approved'); return { ...item, response, phase_id: phase?.id || null, phase_name: phase?.name || 'Sem fase', clause_id: clause?.id || null, clause_title: clause?.title || null, requirement_title: requirement?.title || null, documents: itemDocuments, evidence: itemEvidence, is_complete: isComplete }; });
+    const filtered = enriched.filter(item => (!filters.phaseId || item.phase_id === filters.phaseId) && (!filters.clauseId || item.clause_id === filters.clauseId) && (!filters.status || item.execution_status === filters.status) && (!filters.responsibleUserId || item.responsible_user_id === filters.responsibleUserId));
+    const counts = filtered.reduce((acc, item) => { const key = item.execution_status || 'not_started'; acc[key] = (acc[key] || 0) + 1; if (item.due_date && item.due_date < new Date().toISOString().slice(0, 10) && !item.is_complete) acc.overdue += 1; if (item.is_complete) acc.completed += 1; return acc; }, { overdue: 0, completed: 0 });
+    const mandatoryPending = enriched.filter(item => item.is_required && !item.is_complete && item.execution_status !== 'archived');
+    const nextSteps = enriched.filter(item => !item.is_complete && item.execution_status !== 'archived').sort((a, b) => String(a.due_date || '9999-12-31').localeCompare(String(b.due_date || '9999-12-31'))).slice(0, 10);
+    return { implementation: { ...implementation, customer: customerRows[0] || null, standard: standardRows[0] || null }, scope: { customerId: implementation.customer_id, organizationId: organization.id, projectId: implementation.project_id || null }, phases, clauses, requirements, items: filtered, allItems: enriched, documents, approvedDocuments: documents.filter(row => row.status === 'approved'), pendingDocuments: documents.filter(row => row.status !== 'approved'), evidence, events, minutes, history: historyRows, risks: nonconformities.filter(row => row.severity === 'major' || row.severity === 'critical'), pendingIssues: nonconformities.filter(row => row.status !== 'closed'), counts, mandatoryPending, nextSteps, readyForAudit: implementation.pre_audit_ready === true, canMarkReady: mandatoryPending.length === 0 };
+  }
   function filePayload(body) {
     if (!body.fileContentBase64 || !text(body.fileName, 180)) return null;
     const content = Buffer.from(body.fileContentBase64, 'base64');
@@ -140,6 +175,17 @@ function createImplementationRoutes({ supabase, requirePermission, requireOrgani
     }
   }
   return {
+    'GET /api/implementations/:implementationId/pre-audit-kit': async (req, res, params) => {
+      const current = await requirePermission(req, res, 'implementations.read'); if (!current) return;
+      const organization = await requireOrganization(current, res); if (!organization) return;
+      const url = new URL(req.url, 'http://localhost');
+      try { const kit = await preAuditKit(current, params.implementationId, { phaseId: url.searchParams.get('phaseId'), clauseId: url.searchParams.get('clauseId'), status: url.searchParams.get('status'), responsibleUserId: url.searchParams.get('responsibleUserId') }); if (!kit) return error(res, 404, 'Implantação não encontrada.', requestId()); return json(res, 200, { kit }); } catch (cause) { return failure(res, cause); }
+    },
+    'POST /api/implementations/:implementationId/pre-audit-kit/ready': async (req, res, params) => {
+      const current = await requirePermission(req, res, 'implementations.manage'); if (!current) return;
+      const organization = await requireOrganization(current, res); if (!organization) return;
+      try { const result = await supabase.rpc('mark_implementation_pre_audit_ready', { p_implementation_id: params.implementationId }, current.token); const updated = Array.isArray(result) ? result[0] : result; await history(current, params.implementationId, 'implementation', params.implementationId, null, updated, 'pre_audit_ready'); return json(res, 200, { implementation: updated, readyForAudit: true }); } catch (cause) { return failure(res, cause); }
+    },
     'GET /api/implementations/:id/operational': async (req, res, params) => {
       const current = await requirePermission(req, res, 'implementations.read'); if (!current) return;
       const organization = await requireOrganization(current, res); if (!organization) return;
@@ -226,17 +272,35 @@ function createImplementationRoutes({ supabase, requirePermission, requireOrgani
       const organization = await requireOrganization(current, res); if (!organization) return;
       const body = await readBody(req); const responseStatus = body.status || 'submitted';
       if (!responseStatuses.has(responseStatus) || !body.response || typeof body.response !== 'object' || Array.isArray(body.response)) return error(res, 400, 'Resposta e status válidos são obrigatórios.', requestId());
+      if (responseStatus === 'rejected' && !text(body.reviewComment || body.rejectionReason, 1000)) return error(res, 400, 'A justificativa da correção é obrigatória.', requestId());
       try {
         const existingItem = await item(current, params.implementationId, params.itemId); if (!existingItem) return error(res, 404, 'Item da implantação não encontrado.', requestId());
         if (!responseTypes.has(existingItem.response_type)) return error(res, 400, 'Tipo de resposta não suportado.', requestId());
         const hasValue = Object.values(body.response).some((value) => String(value ?? '').trim().length > 0);
         if (existingItem.is_required && responseStatus !== 'draft' && !hasValue) return error(res, 400, 'A resposta obrigatória não pode ficar vazia.', requestId());
         const before = (await supabase.table(`implementation_item_responses?implementation_id=eq.${q(params.implementationId)}&item_id=eq.${q(params.itemId)}&organization_id=eq.${q(organization.id)}&select=*`, { token: current.token }))[0] || null;
-        const rows = await supabase.table(`implementation_item_responses?on_conflict=implementation_id,item_id`, { method: 'POST', token: current.token, prefer: 'resolution=merge-duplicates,return=representation', body: { implementation_id: params.implementationId, organization_id: organization.id, item_id: params.itemId, response: body.response, status: responseStatus, answered_by: current.user.id, answered_at: responseStatus === 'draft' ? null : now(), updated_by: current.user.id, updated_at: now(), review_comment: body.reviewComment || null, rejection_reason: null } });
+        const rows = await supabase.table(`implementation_item_responses?on_conflict=implementation_id,item_id`, { method: 'POST', token: current.token, prefer: 'resolution=merge-duplicates,return=representation', body: { implementation_id: params.implementationId, organization_id: organization.id, item_id: params.itemId, response: body.response, status: responseStatus, answered_by: current.user.id, answered_at: responseStatus === 'draft' ? null : now(), updated_by: current.user.id, updated_at: now(), review_comment: body.reviewComment || null, rejection_reason: responseStatus === 'rejected' ? String(body.reviewComment || body.rejectionReason).trim() : null } });
         const updated = rows[0];
         const nextItemStatus = responseStatus === 'completed' ? 'completed' : responseStatus === 'submitted' ? 'submitted' : responseStatus === 'rejected' ? 'needs_correction' : 'in_progress';
         await supabase.table(`implementation_items?id=eq.${q(params.itemId)}&implementation_id=eq.${q(params.implementationId)}&organization_id=eq.${q(organization.id)}`, { method: 'PATCH', token: current.token, prefer: 'return=minimal', body: { execution_status: nextItemStatus, updated_by: current.user.id, updated_at: now() } });
         await history(current, params.implementationId, 'response', params.itemId, before, updated, 'response_saved');
+        return json(res, 200, { response: updated, implementation: await recalculate(current, params.implementationId) });
+      } catch (cause) { return failure(res, cause); }
+    },
+    'POST /api/implementations/:implementationId/items/:itemId/response/review': async (req, res, params) => {
+      const current = await requirePermission(req, res, 'implementations.manage'); if (!current) return;
+      const organization = await requireOrganization(current, res); if (!organization) return;
+      const body = await readBody(req); const decision = body.status;
+      if (!['approved', 'rejected'].includes(decision) || (decision === 'rejected' && !text(body.reason, 1000))) return error(res, 400, 'A decisão válida e justificativa de rejeição são obrigatórias.', requestId());
+      try {
+        const existingItem = await item(current, params.implementationId, params.itemId); if (!existingItem) return error(res, 404, 'Item da implantação não encontrado.', requestId());
+        const response = (await supabase.table(`implementation_item_responses?implementation_id=eq.${q(params.implementationId)}&item_id=eq.${q(params.itemId)}&organization_id=eq.${q(organization.id)}&select=*`, { token: current.token }))[0];
+        if (!response) return error(res, 404, 'Resposta do requisito não encontrada.', requestId());
+        const updated = (await supabase.table(`implementation_item_responses?id=eq.${q(response.id)}&implementation_id=eq.${q(params.implementationId)}&item_id=eq.${q(params.itemId)}&organization_id=eq.${q(organization.id)}`, { method: 'PATCH', token: current.token, prefer: 'return=representation', body: { status: decision==='under_review'?'in_review':decision, reviewed_by: current.user.id, reviewed_at: now(), review_comment: decision === 'rejected' ? body.reason.trim() : body.comment || null, rejection_reason: decision === 'rejected' ? body.reason.trim() : null, updated_by: current.user.id, updated_at: now() } }))[0];
+        const itemStatus = decision === 'approved' ? 'approved' : 'needs_correction';
+        await supabase.table(`implementation_items?id=eq.${q(params.itemId)}&implementation_id=eq.${q(params.implementationId)}&organization_id=eq.${q(organization.id)}`, { method: 'PATCH', token: current.token, prefer: 'return=minimal', body: { execution_status: itemStatus, updated_by: current.user.id, updated_at: now() } });
+        await history(current, params.implementationId, 'response', params.itemId, response, updated, `response_${decision}`);
+        await supabase.table('implementation_approvals', { method: 'POST', token: current.token, prefer: 'return=minimal', body: { implementation_id: params.implementationId, organization_id: organization.id, entity_type: 'response', entity_id: response.id, status: decision === 'approved' ? 'approved' : 'rejected', comment: decision === 'rejected' ? body.reason.trim() : body.comment || null, decided_by: current.user.id, decided_at: now(), created_by: current.user.id } });
         return json(res, 200, { response: updated, implementation: await recalculate(current, params.implementationId) });
       } catch (cause) { return failure(res, cause); }
     },
@@ -257,7 +321,7 @@ function createImplementationRoutes({ supabase, requirePermission, requireOrgani
         const path = `${organization.id}/implementations/${implementation.id}/documents/${document.id}/v${version}-${file.fileName}`;
         await supabase.storageUpload(EVIDENCE_BUCKET, path, file.content, file.contentType, current.token);
         const uploaded = (await supabase.table('implementation_document_versions', { method: 'POST', token: current.token, prefer: 'return=representation', body: { implementation_document_id: document.id, implementation_id: implementation.id, organization_id: organization.id, version, file_name: file.fileName, content_type: file.contentType, file_size: file.size, storage_path: path, status: 'sent', comment: body.comment || null, uploaded_by: current.user.id, uploaded_at: now() } }))[0];
-        const updated = (await supabase.table(`implementation_documents?id=eq.${q(document.id)}&implementation_id=eq.${q(implementation.id)}&organization_id=eq.${q(organization.id)}`, { method: 'PATCH', token: current.token, prefer: 'return=representation', body: { version, status: 'sent', storage_path: path, file_name: file.fileName, file_size: file.size, mime_type: file.contentType, uploaded_by: current.user.id, uploaded_at: now(), author_user_id: document.author_user_id || current.user.id, updated_at: now() } }))[0];
+        const updated = (await supabase.table(`implementation_documents?id=eq.${q(document.id)}&implementation_id=eq.${q(implementation.id)}&organization_id=eq.${q(organization.id)}`, { method: 'PATCH', token: current.token, prefer: 'return=representation', body: { version, status: 'received', review_state:'sent', storage_path: path, file_name: file.fileName, file_size: file.size, mime_type: file.contentType, uploaded_by: current.user.id, uploaded_at: now(), author_user_id: document.author_user_id || current.user.id, updated_at: now() } }))[0];
         await documentHistory(current, document, 'version_uploaded', document, updated, version); const reviewEvent = await scheduleDocumentReview(current, implementation, updated); return json(res, 201, { document: updated, version: uploaded, reviewEvent });
       } catch (cause) { return failure(res, cause); }
     },
@@ -270,7 +334,7 @@ function createImplementationRoutes({ supabase, requirePermission, requireOrgani
         const before = { ...document }; const versionRows = await supabase.table(`implementation_document_versions?implementation_document_id=eq.${q(document.id)}&organization_id=eq.${q(organization.id)}&version=eq.${q(document.version)}&select=*`, { token: current.token }); const version = versionRows[0];
         if (!version) return error(res, 409, 'A versão atual do documento não foi encontrada.', requestId());
         const updatedVersion = (await supabase.table(`implementation_document_versions?id=eq.${q(version.id)}&implementation_document_id=eq.${q(document.id)}&organization_id=eq.${q(organization.id)}`, { method: 'PATCH', token: current.token, prefer: 'return=representation', body: { status: decision, reviewed_by: current.user.id, reviewed_at: now(), review_comment: body.comment || null } }))[0];
-        const updated = (await supabase.table(`implementation_documents?id=eq.${q(document.id)}&implementation_id=eq.${q(params.implementationId)}&organization_id=eq.${q(organization.id)}`, { method: 'PATCH', token: current.token, prefer: 'return=representation', body: { status: decision, approver_user_id: current.user.id, approved_at: decision === 'approved' ? now() : null, review_comment: body.comment || null, updated_at: now() } }))[0];
+        const updated = (await supabase.table(`implementation_documents?id=eq.${q(document.id)}&implementation_id=eq.${q(params.implementationId)}&organization_id=eq.${q(organization.id)}`, { method: 'PATCH', token: current.token, prefer: 'return=representation', body: { status: decision==='approved'?'approved':decision==='under_review'?'received':'rejected', review_state:decision, approver_user_id: current.user.id, approved_at: decision === 'approved' ? now() : null, review_comment: body.comment || null, updated_at: now() } }))[0];
         await documentHistory(current, document, `document_${decision}`, before, updated, document.version); await supabase.table('implementation_approvals', { method: 'POST', token: current.token, prefer: 'return=minimal', body: { implementation_id: params.implementationId, organization_id: organization.id, entity_type: 'document', entity_id: document.id, status: decision === 'approved' ? 'approved' : decision === 'needs_correction' ? 'rejected' : 'pending', comment: body.comment || null, decided_by: current.user.id, decided_at: now(), created_by: current.user.id } }); return json(res, 200, { document: updated, version: updatedVersion });
       } catch (cause) { return failure(res, cause); }
     },
@@ -453,7 +517,7 @@ function createImplementationRoutes({ supabase, requirePermission, requireOrgani
         if (body.responsibleUserId && !await member(current, body.responsibleUserId)) return error(res, 400, 'Responsável inválido para a organização ativa.', requestId());
         const status = body.status || existing.status;
         const taskBody = {
-          ...(body.status === undefined ? {} : { status, completed_at: status === 'done' ? (existing.completed_at || now()) : null, completed_by: status === 'done' ? current.user.id : null }),
+          ...(body.status === undefined ? {} : { status:status==='archived'?'cancelled':status, archived_at:status==='archived'?now():null, completed_at: status === 'done' ? (existing.completed_at || now()) : null, completed_by: status === 'done' ? current.user.id : null }),
           ...(body.responsibleUserId === undefined ? {} : { responsible_user_id: body.responsibleUserId || null }),
           ...(body.dueDate === undefined ? {} : { due_date: body.dueDate || null }),
           ...(body.priority === undefined ? {} : { priority: body.priority }),
@@ -462,17 +526,7 @@ function createImplementationRoutes({ supabase, requirePermission, requireOrgani
           ...(body.sortOrder === undefined ? {} : { sort_order: Number(body.sortOrder) }),
           updated_at: now()
         };
-        let updated;
-        for (let attempt = 0; attempt < 3; attempt += 1) {
-          try {
-            updated = (await supabase.table(`implementation_tasks?id=eq.${q(params.taskId)}&implementation_id=eq.${q(params.implementationId)}&organization_id=eq.${q(organization.id)}`, { method: 'PATCH', token: current.token, prefer: 'return=representation', body: taskBody }))[0];
-            break;
-          } catch (cause) {
-            const missingColumn = cause.status === 400 ? String(cause.message || '').match(/Could not find the '([^']+)' column of 'implementation_tasks'/i)?.[1] : null;
-            if (!missingColumn || !Object.prototype.hasOwnProperty.call(taskBody, missingColumn)) throw cause;
-            delete taskBody[missingColumn];
-          }
-        }
+        const updated = (await supabase.table(`implementation_tasks?id=eq.${q(params.taskId)}&implementation_id=eq.${q(params.implementationId)}&organization_id=eq.${q(organization.id)}`, { method: 'PATCH', token: current.token, prefer: 'return=representation', body: taskBody }))[0];
         if (!updated) throw Object.assign(new Error('A tarefa não foi persistida. Aplique as migrations de rastreabilidade da implantação.'), { status: 503 });
         await history(current, params.implementationId, 'task', params.taskId, existing, updated, 'task_updated');
         return json(res, 200, { task: updated, implementation: await recalculate(current, params.implementationId) });

@@ -40,7 +40,7 @@ export const spatialRuntimePatch = `<script>
       text = document.createElement('span');
       button.append(text);
     }
-    text.textContent = label;
+    if (text.textContent !== label) text.textContent = label;
     button.setAttribute('aria-label', label);
     if (button.dataset.spatialObserver !== 'true') {
       button.dataset.spatialObserver = 'true';
@@ -63,21 +63,18 @@ export const spatialRuntimePatch = `<script>
       });
     }
   };
-  const normalizeNav = () => document.querySelectorAll('nav button[data-section]').forEach(normalizeButton);
+  const normalizeNav = () => document.querySelectorAll('nav:not(.io-phase1-nav) button[data-section]').forEach(normalizeButton);
 
   const normalizeLayout = () => {
     const main = document.querySelector('main');
     if (!main) return;
     const legacyWrapper = [...main.children].find((child) => child.matches('div') && child.querySelector('#account'));
-    const active = [...main.querySelectorAll(':scope > section.active')][0];
-    if (!legacyWrapper || !active) return;
-    const breadcrumb = legacyWrapper.querySelector('#global-breadcrumb');
-    if (active.id === 'account') {
-      legacyWrapper.style.display = '';
-      return;
-    }
-    legacyWrapper.style.display = 'none';
-    if (breadcrumb && breadcrumb.parentElement !== active) active.prepend(breadcrumb);
+    if (!legacyWrapper) return;
+    const active = main.querySelector(':scope > section.active:not([hidden])');
+    const container = active || legacyWrapper;
+    legacyWrapper.style.display = active ? 'none' : '';
+    const breadcrumb = main.querySelector('#global-breadcrumb');
+    if (breadcrumb && breadcrumb.parentElement !== container) container.prepend(breadcrumb);
   };
 
   const run = () => {
@@ -85,15 +82,7 @@ export const spatialRuntimePatch = `<script>
     normalizeLayout();
   };
   run();
-  const observer = new MutationObserver(run);
-  observer.observe(document.body, { childList: true, subtree: true });
-  // Alguns módulos legados reescrevem os rótulos de navegação depois do boot.
-  // A reconciliação curta mantém um único contrato visual sem depender da ordem
-  // de carregamento desses módulos.
-  const timer = window.setInterval(run, 50);
-  window.setTimeout(() => {
-    observer.disconnect();
-    window.clearInterval(timer);
-  }, 15000);
+  window.addEventListener('integralone:shell-ready', run);
+  window.addEventListener('integralone:section-open', normalizeLayout);
 })();
 </script>`;

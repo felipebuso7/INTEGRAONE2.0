@@ -108,8 +108,8 @@ test('medições reais: competência, lançamentos, revisão, contestação e is
 
 async function login(page, email, password) {
   await page.goto('/');
-  await page.getByRole('textbox').nth(0).fill(email);
-  await page.getByRole('textbox').nth(1).fill(password);
+  await page.locator('#io-login-email').fill(email);
+  await page.locator('#io-login-password').fill(password);
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
   await expect(page.locator('body')).toHaveAttribute('data-app-state', 'ready', { timeout: 45000 });
   await expect(page.locator('#app')).toBeVisible();

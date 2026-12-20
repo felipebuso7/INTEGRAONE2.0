@@ -16,6 +16,9 @@ const progressUi = await new Promise((resolve, reject) => readFile(new URL('../s
 const agendaUi = await new Promise((resolve, reject) => readFile(new URL('../src/implementation-agenda-ui.js', import.meta.url), 'utf8', (e, d) => e ? reject(e) : resolve(d)));
 const agendaRoutes = await new Promise((resolve, reject) => readFile(new URL('../src/agenda.js', import.meta.url), 'utf8', (e, d) => e ? reject(e) : resolve(d)));
 const deleteConsistencyMigration = await new Promise((resolve, reject) => readFile(new URL('../migrations/postgres/064_implementation_progress_delete_consistency.sql', import.meta.url), 'utf8', (e, d) => e ? reject(e) : resolve(d)));
+const evidenceLifecycleMigration = await new Promise((resolve, reject) => readFile(new URL('../migrations/postgres/093_iso_evidence_lifecycle.sql', import.meta.url), 'utf8', (e, d) => e ? reject(e) : resolve(d)));
+const progressMetricsMigration = await new Promise((resolve, reject) => readFile(new URL('../migrations/postgres/094_iso_persisted_progress_metrics.sql', import.meta.url), 'utf8', (e, d) => e ? reject(e) : resolve(d)));
+const preAuditMigration = await new Promise((resolve, reject) => readFile(new URL('../migrations/postgres/095_iso_pre_audit_kit.sql', import.meta.url), 'utf8', (e, d) => e ? reject(e) : resolve(d)));
 const sanitizedPage = await import('../src/implementations-page-sanitized.js');
 
 test('implantação ISO copia hierarquia, mantém tenant e calcula tarefas persistidas', () => {
@@ -62,6 +65,12 @@ test('execução persiste respostas, evidências, estados e progresso por fase',
   for (const marker of ['progress', 'phase_progress', 'execution_status', 'recalculate_implementation_progress', 'implementation_items_progress_after_change', 'implementation_evidence_progress_after_change', 'needs_correction', 'awaiting_customer']) assert.match(executionMigration, new RegExp(marker.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&')));
   for (const marker of ['/operational', '/response', '/evidence', 'review_comment', 'storageUpload', 'A resposta obrigatória não pode ficar vazia']) assert.match(routesText + operationUi, new RegExp(marker.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&')));
   assert.doesNotMatch(executionMigration, /drop table|truncate table|delete from/i);
+});
+
+test('ciclo de evidências exige justificativa, preserva versões e restringe o portal ao cliente', () => {
+  for (const marker of ['response/review', 'A justificativa da correção é obrigatória', 'reviewed_by', 'rejection_reason', 'version', 'storageSignedUrl']) assert.match(routesText, new RegExp(marker.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&')));
+  for (const marker of ['implementation_responses_portal_customer_insert', 'implementation_responses_portal_customer_update', 'implementation_evidence_portal_customer_insert', 'integralone_iso_evidence_storage_read', 'status in']) assert.match(evidenceLifecycleMigration, new RegExp(marker.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&')));
+  assert.doesNotMatch(evidenceLifecycleMigration, /drop\s+table|truncate\s+table|delete\s+from/i);
 });
 
 test('tarefas da implantação possuem rastreabilidade, decisões e planos de ação persistidos', () => {
@@ -116,4 +125,16 @@ test('listagem de implantações recompõe progresso e progresso por fase dos it
   assert.match(routesText, /phaseProgress/);
   assert.match(routesText, /completed_item_count/);
   assert.match(routesText, /ownItems\.length \? Math\.round/);
+});
+
+test('progresso ISO persistido cobre pesos, fases, cláusulas, requisitos e contadores operacionais', () => {
+  for (const marker of ['progress_metrics', 'default_weight', 'total_weight', 'completed_weight', 'awaiting_customer', 'awaiting_consultant', 'needs_correction', 'overdue', 'jsonb_object_agg', 'implementation_clauses', 'implementation_requirements']) assert.match(progressMetricsMigration, new RegExp(marker.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&')));
+  assert.match(routesText, /progress_metrics/);
+  assert.doesNotMatch(progressMetricsMigration, /drop\s+table|truncate\s+table|delete\s+from/i);
+});
+
+test('kit pré-auditoria consolida trilha e bloqueia prontidão com requisito obrigatório pendente', () => {
+  for (const marker of ['pre_audit_ready', 'mark_implementation_pre_audit_ready', 'is_required', 'v_pending > 0', 'implementation_items', 'implementation_documents']) assert.match(preAuditMigration, new RegExp(marker.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&')));
+  for (const marker of ['/pre-audit-kit', 'readyForAudit', 'mandatoryPending', 'approvedDocuments', 'pendingDocuments', 'nextSteps', 'risks', 'minutes']) assert.match(routesText, new RegExp(marker.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&')));
+  assert.doesNotMatch(preAuditMigration, /drop\s+table|truncate\s+table|delete\s+from/i);
 });

@@ -12,7 +12,7 @@ test('cadastro público removido e associação administrativa protegida', async
   const pageB = await contextB.newPage();
   try {
     await pageA.goto('/');
-    await expect(pageA.getByRole('heading', { name: 'Acesso', exact: true })).toBeVisible();
+    await expect(pageA.getByRole('heading', { name: 'Entrar no Integral One', exact: true })).toBeVisible();
     await expect(pageA.locator('#register')).toHaveCount(0);
     await expect(pageA.locator('#passwordReset')).toHaveCount(1);
     expect((await pageA.request.post('/api/auth/register', { data: { name: 'Não permitido', email: 'blocked@example.invalid', password: 'invalid-password' } })).status()).toBe(404);
@@ -31,8 +31,8 @@ test('cadastro público removido e associação administrativa protegida', async
 
 async function login(page, email, password) {
   await page.goto('/');
-  await page.getByRole('textbox').nth(0).fill(email);
-  await page.getByRole('textbox').nth(1).fill(password);
+  await page.locator('#io-login-email').fill(email);
+  await page.locator('#io-login-password').fill(password);
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
   await expect(page.getByRole('heading', { name: /^(Dashboard|Minha conta)$/ })).toBeVisible();
 }

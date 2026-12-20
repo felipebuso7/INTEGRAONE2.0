@@ -80,8 +80,8 @@ test('Agenda real: CRUD, vínculos, recorrência, histórico e isolamento', asyn
 async function json(page, path) { const response = await page.request.get(path); expect(response.ok()).toBeTruthy(); return response.json(); }
 async function login(page, email, password) {
   await page.goto('/');
-  await page.getByRole('textbox').nth(0).fill(email);
-  await page.getByRole('textbox').nth(1).fill(password);
+  await page.locator('#io-login-email').fill(email);
+  await page.locator('#io-login-password').fill(password);
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
   await expect(page).toHaveURL(/\/dashboard$/, { timeout: 15000 });
   await expect(page.locator('#app')).toBeVisible({ timeout: 15000 });

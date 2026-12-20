@@ -6,6 +6,7 @@ const migration = await readFile(new URL('../migrations/postgres/024_customer_po
 const storageMigration = await readFile(new URL('../migrations/postgres/026_customer_portal_storage_versions.sql', import.meta.url), 'utf8');
 const routes = await readFile(new URL('../src/portal.js', import.meta.url), 'utf8');
 const page = await readFile(new URL('../src/portal-ui.js', import.meta.url), 'utf8');
+const isoUi = await readFile(new URL('../src/portal-iso-unslop.js', import.meta.url), 'utf8');
 test('portal possui membros externos, acesso por projeto, comentários, evidências, auditoria e RLS', () => {
   for (const table of ['customer_portal_members', 'customer_portal_project_access', 'customer_portal_comments', 'customer_portal_evidence', 'customer_portal_audit']) assert.match(migration, new RegExp(`create table if not exists public\\.${table}`));
   for (const marker of ['portal_member_for_org', 'portal_has_project', 'enable row level security', 'projects_portal_read', 'project_tasks_portal_read', 'calendar_events_portal_read', 'documents_portal_read']) assert.match(migration, new RegExp(marker.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&')));
@@ -26,4 +27,11 @@ test('portal expõe a jornada de implantação somente para o cliente autenticad
   assert.match(routes, /GET \/api\/portal\/implementations/);
   assert.match(routes, /customer_id=eq/);
   assert.match(page, /Implantações e jornadas/);
+});
+
+test('portal ISO organiza norma contratada, fases, requisitos e próxima ação', () => {
+  for (const marker of ['/api/portal/implementations', 'Normas ISO', 'Buscar requisito', 'Filtrar status', 'Próximo passo', 'Aguardando você', 'Requer correção', 'unslop by @heydamir']) assert.match(isoUi, new RegExp(marker.replace(/[.*+?^${}()|[\\]\\]/g, '\\\\$&')));
+  assert.match(isoUi, /impl\.phases/);
+  assert.match(isoUi, /clause\.requirements/);
+  assert.match(isoUi, /req\.items/);
 });

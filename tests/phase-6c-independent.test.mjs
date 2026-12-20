@@ -62,6 +62,9 @@ test('FASE 6C independente — isolamento, alteração cruzada, logout e perfis'
   assert.equal(tenantB.status, 200);
   assert.equal(tenantA.payload?.[0]?.id, orgA);
   assert.equal(tenantB.payload?.[0]?.id, orgB);
+  for (const tenant of [tenantA, tenantB]) {
+    assert.ok(/\bE2E\b/i.test(tenant.payload[0].name), 'Gravação recusada fora de organização E2E');
+  }
 
   const testLead = await supabase('/rest/v1/leads', {
     token: a.access_token,
@@ -98,7 +101,7 @@ test('FASE 6C independente — isolamento, alteração cruzada, logout e perfis'
     assert.ok([200, 204].includes(cleanup.status), `limpeza do lead de teste falhou: HTTP ${cleanup.status}`);
   }
 
-  const logoutA = await supabase('/auth/v1/logout', { token: a.access_token, method: 'POST' });
+  const logoutA = await supabase('/auth/v1/logout?scope=local', { token: a.access_token, method: 'POST' });
   assert.equal(logoutA.status, 204);
   const protectedAfterLogout = await supabase('/auth/v1/user', { token: a.access_token });
   assert.ok([401, 403].includes(protectedAfterLogout.status), `sessão permaneceu válida após logout: HTTP ${protectedAfterLogout.status}`);

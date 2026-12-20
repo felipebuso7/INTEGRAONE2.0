@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-const files = readdirSync('src').filter((file) => file.endsWith('.js'));
+const files = readdirSync('src', { recursive: true }).filter((file) => file.endsWith('.js'));
 for (const file of files) {
   const source = readFileSync(join('src', file), 'utf8');
   if (/catch\s*\{\s*\}/.test(source)) throw new Error(`empty catch in ${file}`);

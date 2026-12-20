@@ -1,5 +1,6 @@
 .env
 .env.local
+supabase/.temp/
 .env.*.local
 .env.production
 .env.development

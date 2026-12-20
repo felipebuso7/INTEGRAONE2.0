@@ -1,9 +1,8 @@
 export const phase1FontLinks = `
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 `;
 
 export const phase1TokensStyle = `<style id="io-phase1-tokens">
@@ -150,10 +149,10 @@ body:not(.auth-shell) .io-tenant-menu input { width: 100%; box-sizing: border-bo
 body:not(.auth-shell) .io-tenant-option { display: grid; gap: 2px; width: 100%; padding: 10px; border: 1px solid transparent; border-radius: var(--io-radius-sm); background: transparent; color: var(--io-color-text); text-align: left; cursor: pointer; }
 body:not(.auth-shell) .io-tenant-option:hover, body:not(.auth-shell) .io-tenant-option[data-active="true"] { border-color: var(--io-color-brand-600); background: var(--io-color-surface-muted); }
 body:not(.auth-shell) .io-tenant-option small { color: var(--io-color-text-muted); }
-body:not(.auth-shell) [data-tenant-switching="true"] .io-phase1-main, body:not(.auth-shell) [data-tenant-switching="true"] .io-phase1-sidebar { pointer-events: none; user-select: none; }
-body:not(.auth-shell) [data-tenant-switching="true"] .io-phase1-content { opacity: .55; }
-body:not(.auth-shell) .io-phase1-sidebar { position: fixed; inset: 0 auto 0 0; z-index: var(--io-z-sidebar); display: flex; width: var(--io-sidebar-width); flex-direction: column; padding: var(--io-space-5) var(--io-space-3); border-right: 1px solid rgba(255,255,255,.12); background: var(--io-color-brand-900); color: #fff; transition: width .2s ease, transform .2s ease; }
-body:not(.auth-shell) .io-phase1-sidebar .sidebar-logo { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px 20px; }
+body:not(.auth-shell)[data-tenant-switching="true"] .io-phase1-main, body:not(.auth-shell)[data-tenant-switching="true"] .io-phase1-sidebar { pointer-events: none; user-select: none; }
+body:not(.auth-shell)[data-tenant-switching="true"] .io-phase1-content { opacity: .55; }
+body:not(.auth-shell) .io-phase1-sidebar { position: fixed; inset: 0 auto 0 0; z-index: var(--io-z-sidebar); display: flex; width: var(--io-sidebar-width); flex-direction: column; padding: var(--io-space-5) var(--io-space-3); border-right: 1px solid rgba(255,255,255,.12); background: var(--io-color-brand-900); color: #fff; }
+body:not(.auth-shell) .io-phase1-sidebar .sidebar-logo { display: flex; align-items: center; justify-content: center; padding: 4px 8px 20px; }
 body:not(.auth-shell) .io-phase1-sidebar .sidebar-logo img { width: 176px; max-height: 46px; object-fit: contain; }
 body:not(.auth-shell) .io-phase1-nav { flex: 1; overflow-y: auto; scrollbar-width: thin; background: transparent !important; color: inherit !important; }
 body:not(.auth-shell) .io-phase1-nav .nav-group-label { display: none !important; }
@@ -163,17 +162,14 @@ body:not(.auth-shell) .io-phase1-nav-group button { display: flex; width: 100%; 
 body:not(.auth-shell) .io-phase1-nav-group button:hover { background: rgba(255,255,255,.10); color: #fff; }
 body:not(.auth-shell) .io-phase1-nav-group button.active { background: rgba(255,255,255,.16); color: #fff; box-shadow: inset 3px 0 0 var(--io-color-accent-500); }
 body:not(.auth-shell) .io-phase1-nav-group button svg { flex: 0 0 18px; width: 18px; height: 18px; }
-body.nav-collapsed:not(.auth-shell) .io-phase1-sidebar { width: 76px; }
-body.nav-collapsed:not(.auth-shell) .io-phase1-sidebar .sidebar-logo img { width: 42px; object-position: left; }
-body.nav-collapsed:not(.auth-shell) .io-phase1-nav-group h3, body.nav-collapsed:not(.auth-shell) .io-phase1-nav-group button span { display: none; }
-body.nav-collapsed:not(.auth-shell) .io-phase1-nav-group button { justify-content: center; }
+body:not(.auth-shell) .io-phase1-mobile-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 body:not(.auth-shell) .io-phase1-main { min-height: 100dvh; min-width: 0; width: calc(100% - var(--io-sidebar-width)); margin-left: var(--io-sidebar-width); transition: margin-left .2s ease; }
-body.nav-collapsed:not(.auth-shell) .io-phase1-main { margin-left: 76px; }
+body:not(.auth-shell) .io-phase1-main { transition: none; }
 body:not(.auth-shell) .io-phase1-content { width: min(100% - 48px, var(--io-content-max)); margin: 0 auto; padding: var(--io-space-8) 0 var(--io-space-16); }
 body:not(.auth-shell) .io-phase1-content main > div { min-width: 0; width: 0; flex: 1 1 auto; }
 body:not(.auth-shell) .io-phase1-mobile-toggle, body:not(.auth-shell) .io-phase1-backdrop { display: none; }
 body:not(.auth-shell) .io-phase1-breadcrumbs { display: flex; gap: 8px; margin: 0 0 12px; color: var(--io-color-text-muted); font-size: 13px; }
-@media (max-width: 800px) { body:not(.auth-shell) .io-phase1-topbar { padding: 0 16px; } body:not(.auth-shell) .io-phase1-mobile-toggle { display: inline-grid; width: 44px; height: 44px; margin-right: 8px; place-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--io-color-brand-900); cursor: pointer; } body:not(.auth-shell) .io-phase1-sidebar { transform: translateX(-100%); box-shadow: var(--io-shadow-lg); } body:not(.auth-shell) .io-phase1-sidebar[data-open="true"] { transform: translateX(0); } body:not(.auth-shell) .io-phase1-backdrop { position: fixed; inset: 0; z-index: calc(var(--io-z-sidebar) - 1); background: rgba(15,52,66,.42); } body:not(.auth-shell) .io-phase1-backdrop[data-open="true"] { display: block; } body:not(.auth-shell) .io-phase1-main, body.nav-collapsed:not(.auth-shell) .io-phase1-main { width: 100%; margin-left: 0; } body:not(.auth-shell) .io-phase1-content { width: min(100% - 32px, var(--io-content-max)); padding-top: 24px; } body:not(.auth-shell) .io-phase1-content main > div { width: 100%; } body:not(.auth-shell) .io-phase1-user-meta { display: none; } }
+@media (max-width: 800px) { body:not(.auth-shell) .io-phase1-topbar { padding: 0 16px; } body:not(.auth-shell) .io-phase1-mobile-toggle { display: inline-grid; width: 44px; height: 44px; margin-right: 8px; place-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--io-color-brand-900); cursor: pointer; } body:not(.auth-shell) .io-phase1-sidebar { transform: translateX(-100%); box-shadow: var(--io-shadow-lg); } body:not(.auth-shell) .io-phase1-sidebar[data-open="true"] { transform: translateX(0); } body:not(.auth-shell) .io-phase1-backdrop { position: fixed; inset: 0; z-index: calc(var(--io-z-sidebar) - 1); background: rgba(15,52,66,.42); } body:not(.auth-shell) .io-phase1-backdrop[data-open="true"] { display: block; } body:not(.auth-shell) .io-phase1-main { width: 100%; margin-left: 0; } body:not(.auth-shell) .io-phase1-content { width: min(100% - 32px, var(--io-content-max)); padding-top: 24px; } body:not(.auth-shell) .io-phase1-content main > div { width: 100%; } body:not(.auth-shell) .io-phase1-user-meta { display: none; } }
 </style>`;
 
 const iconPaths = {
@@ -188,7 +184,7 @@ export const phase1LoginScript = `<script>
     form.insertAdjacentHTML('afterbegin', '<h1 class="phase1-auth-heading">Entrar no Integral One</h1><p class="phase1-auth-description">Acesse sua organização e acompanhe suas operações em um só lugar.</p>');
   }
   const toggle = form.querySelector('.auth-password-toggle');
-  if (toggle) { toggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>'; toggle.setAttribute('aria-label', 'Mostrar ou ocultar senha'); toggle.setAttribute('title', 'Mostrar ou ocultar senha'); }
+  if (toggle) { toggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>'; toggle.setAttribute('aria-label', 'Mostrar senha'); toggle.setAttribute('title', 'Mostrar senha'); }
   window.addEventListener('integralone:authenticated', () => { const auth = document.querySelector('#auth'); if (auth) { auth.hidden = true; auth.style.setProperty('display', 'none', 'important'); } });
 })();
 </script>`;
@@ -213,7 +209,8 @@ body.auth-shell #auth.auth-screen{grid-template-rows:1fr!important}
 body.auth-shell #auth .auth-brand{grid-row:1!important}
 body.auth-shell #auth .auth-copy{grid-row:1!important;align-self:end!important}
 body.auth-shell #auth>.auth-invite{display:none!important}
-body.auth-shell #auth>form#login{display:flex!important;flex-direction:column!important;gap:0!important;box-sizing:border-box!important;min-width:0!important;}
+body.auth-shell #auth>form#login:not([hidden]){display:flex!important;flex-direction:column!important;gap:0!important;box-sizing:border-box!important;min-width:0!important;}
+body.auth-shell #auth>form#login[hidden],body.auth-shell #auth>#passwordResetView[hidden]{display:none!important}
 body.auth-shell #auth>form#login .auth-field{display:grid!important;width:100%!important;grid-template-columns:1fr!important;}
 body.auth-shell #auth>form#login .auth-field input{display:block!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;}
 body.auth-shell #auth>form#login .auth-password{display:flex!important;width:100%!important;}
@@ -301,6 +298,13 @@ export const phase1AuthTransitionScript = `<script>
     }
   };
   setState(isProtectedRoute ? 'checking-session' : 'unauthenticated');
+  if (document.documentElement.hasAttribute('data-public-login')) {
+    window.addEventListener('DOMContentLoaded', () => {
+      if (document.activeElement === document.body && window.matchMedia('(pointer:fine)').matches) {
+        document.querySelector('#io-login-email')?.focus({ preventScroll: true });
+      }
+    }, { once: true });
+  }
   window.addEventListener('integralone:bootstrap-start', () => setState('checking-session'));
   window.addEventListener('integralone:authenticated', () => setState('authenticated'));
   window.addEventListener('integralone:unauthenticated', () => setState('unauthenticated'));
@@ -343,20 +347,25 @@ export const phase1ShellScript = `<script>
     ['Visão geral', [['Minha conta', 'account', 'grid']]],
     ['Comercial', [['Leads', 'leads', 'funnel']]],
     ['Clientes e contratos', [['Clientes', 'customers', 'building'], ['Contratos', 'contracts', 'file'], ['Portal do cliente', 'portal', 'shield']]],
-    ['Serviços', [['Catálogo e LPU', 'lpu', 'box'], ['Serviços contratados', 'serviceOperations', 'layers']]],
-    ['Operação', [['Projetos e tarefas', 'projects', 'folder'], ['Agenda e ritos', 'agenda', 'calendar'], ['Documentos ISO', 'documents', 'folder'], ['Treinamentos', 'trainings', 'book'], ['Alocações', 'allocations', 'users']]],
+    ['Serviços e catálogo', [['Catálogo e LPU', 'lpu', 'box'], ['Serviços contratados', 'serviceOperations', 'layers']]],
+    ['Operação', [['Projetos e tarefas', 'projects', 'folder'], ['Agenda e ritos', 'agenda', 'calendar'], ['Documentos/GED', 'documents', 'folder'], ['Treinamentos', 'trainings', 'book'], ['Alocações', 'allocations', 'users']]],
     ['Gestão ISO', [['Normas e modelos', 'standards', 'book'], ['Implantações ISO', 'implementations', 'layers']]],
     ['Financeiro', [['Medições e BM', 'measurements', 'chart']]],
     ['Administração', [['Organização', 'organization', 'building'], ['Usuários', 'members', 'users'], ['Perfis e permissões', 'roles', 'lock'], ['Identidade visual', 'branding', 'palette'], ['Segurança', 'security', 'shield'], ['Auditoria', 'auditAdmin', 'history']]]
   ];
   const icon = (name) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (paths[name] || paths.grid) + '"></path></svg>';
-  const label = (key, fallback) => ({ account: 'Dashboard', leads: 'Leads', customers: 'Clientes', contracts: 'Contratos', lpu: 'Catálogo e LPU', serviceOperations: 'Serviços contratados', projects: 'Projetos e tarefas', agenda: 'Agenda e ritos', documents: 'Documentos ISO', training: 'Treinamentos', trainings: 'Treinamentos', allocations: 'Alocações', measurements: 'Medições e BM', standards: 'Normas e modelos', implementations: 'Implantações ISO', portal: 'Portal do cliente', organization: 'Organização', members: 'Usuários', roles: 'Perfis e permissões', branding: 'Identidade visual', security: 'Segurança', auditAdmin: 'Auditoria' }[key] || fallback);
+  const label = (key, fallback) => ({ account: 'Dashboard', leads: 'Leads', customers: 'Clientes', contracts: 'Contratos', lpu: 'Catálogo e LPU', serviceOperations: 'Serviços contratados', projects: 'Projetos e tarefas', agenda: 'Agenda e ritos', documents: 'Documentos/GED', training: 'Treinamentos', trainings: 'Treinamentos', allocations: 'Alocações', measurements: 'Medições e BM', standards: 'Normas e modelos', implementations: 'Implantações ISO', portal: 'Portal do cliente', organization: 'Organização', members: 'Usuários e acesso', roles: 'Perfis e permissões', branding: 'Identidade visual', security: 'Segurança', auditAdmin: 'Auditoria' }[key] || fallback);
   const boot = async () => {
     const app = document.querySelector('#app');
     const nav = document.querySelector('#nav, nav');
     if (!app || !nav || !window.__ioBootstrapReady || window.__ioShellReady || (document.body.classList.contains('auth-shell') && !window.__ioBootstrapReady)) return;
     window.__ioShellBuilding = true;
     const auth = document.querySelector('#auth'); if (auth) { auth.hidden = true; auth.style.setProperty('display', 'none', 'important'); }
+    // O shell atual não possui recolhimento desktop. Limpe resíduos de versões
+    // antigas para que o controle não permaneça no DOM nem altere o layout.
+    document.querySelectorAll('.shell-menu-toggle').forEach(element => element.remove());
+    document.body.classList.remove('nav-collapsed');
+    try { localStorage.removeItem('integralone.navCollapsed'); } catch (error) { void error; }
     // The bootstrap coordinator already loaded and authorized this session. Reusing it
     // keeps shell construction synchronous and prevents a second session race.
     const session = window.__ioSession || null;
@@ -390,13 +399,23 @@ export const phase1ShellScript = `<script>
     };
     const roleText = roleLabels[role] || 'Usuário';
     nav.innerHTML = groups.map(([heading, items]) => { const allowed = items.filter(([, key]) => key === 'account' || (key === 'portal' && ['client_viewer', 'viewer', 'client'].includes(role)) || (sectionPermissions[key] && permissions.has(sectionPermissions[key]))); return allowed.length ? '<div class="io-phase1-nav-group"><h3>' + heading + '</h3><div class="nav-group-buttons">' + allowed.map(([text, key, glyph]) => { const visibleLabel = label(key, text); return '<button type="button" data-section="' + key + '" aria-label="' + visibleLabel + '">' + icon(glyph) + '<span>' + visibleLabel + '</span></button>'; }).join('') + '</div></div>' : ''; }).join('');
-    nav.addEventListener('click', event => { const button = event.target.closest?.('[data-section="members"]'); if (button) window.setTimeout(loadMemberSection, 0); }, { once: true });
     nav.classList.add('io-phase1-nav');
     nav.querySelectorAll('.nav-group-label').forEach(labelNode => labelNode.remove());
     nav.querySelectorAll('[data-section]').forEach(button => { button.hidden = false; button.setAttribute('aria-hidden', 'false'); });
     const current = new URL(window.location.href).pathname;
-    window.ioShowSection = (id) => { const normalized = id === 'training' ? 'training' : id; const targetId = normalized === 'lpu' ? 'catalogWorkspace' : (normalized === 'training' ? 'trainings' : normalized); window.__ioPhaseSection = normalized; document.querySelectorAll('#app section[id]:not(section section[id])').forEach(section => { const active = section.id === targetId; section.hidden = !active; section.classList.toggle('active', active); }); document.querySelectorAll('.io-phase1-nav [data-section]').forEach(item => item.classList.toggle('active', item.dataset.section === normalized || (normalized === 'lpu' && item.dataset.section === 'lpu') || (normalized === 'training' && ['training', 'trainings'].includes(item.dataset.section)))); };
-    nav.querySelectorAll('[data-section]').forEach(button => { if (button.dataset.section === 'account' && (current === '/dashboard' || current === '/')) button.classList.add('active'); button.addEventListener('click', () => { window.ioShowSection(button.dataset.section); if (button.dataset.section === 'members') loadMemberSection(); if (button.dataset.section === 'roles') window.loadPermissions?.(); if (button.dataset.section === 'security') { window.loadSessions?.(); window.loadAudit?.(); } }); });
+    const sectionKey = id => id === 'catalogWorkspace' ? 'lpu' : id === 'training' ? 'trainings' : id;
+    const allowedSections = new Set([...nav.querySelectorAll('button[data-section]')].map(item => item.dataset.section));
+    let closeDrawer = () => {};
+    let navigationGeneration = 0;
+    window.ioShowSection = id => {
+      const key = sectionKey(id);
+      if (!allowedSections.has(key)) return;
+      if (key === 'portal') { location.assign('/portal'); return; }
+      window.activeSection(key);
+      window.dispatchEvent(new CustomEvent('integralone:section-open', { detail: key }));
+      if (key === 'account' && window.__ioShellReady) window.dispatchEvent(new Event('integralone:dashboard-open'));
+      if (key === 'security') void window.loadSecurity();
+    };
     // The shell owns menu navigation. Other module scripts may decorate the same
     // buttons, but they must not compete with section activation or reselect a
     // previous section after the user's click.
@@ -405,6 +424,13 @@ export const phase1ShellScript = `<script>
       if (!button || button.hidden) return;
       event.preventDefault();
       const requested = button.dataset.section;
+      const generation = ++navigationGeneration;
+      closeDrawer();
+      if (requested === 'portal') {
+        event.stopImmediatePropagation();
+        window.ioShowSection(requested);
+        return;
+      }
     // Catálogo, treinamentos e alocações são montados por scripts de domínio
     // depois do shell. Deixe os bridges desses módulos receberem o clique
     // quando ainda não houver uma seção montada; bloquear aqui causava
@@ -418,10 +444,9 @@ export const phase1ShellScript = `<script>
       // The domain script may still be mounting the section. Do not activate a
       // nonexistent section, but complete the navigation as soon as it exists.
       [0, 100, 300, 700].forEach(delay => window.setTimeout(() => {
-        if (window.__ioPhaseSection !== requested && document.querySelector(sectionSelector)) {
+        if (generation === navigationGeneration && window.__ioPhaseSection !== requested && document.querySelector(sectionSelector)) {
           const mountedTarget = requested === 'lpu' ? 'catalogWorkspace' : (['training', 'trainings'].includes(requested) ? 'trainings' : requested);
           window.ioShowSection(mountedTarget);
-          window.activeSection?.(mountedTarget);
         }
       }, delay));
       return;
@@ -431,38 +456,85 @@ export const phase1ShellScript = `<script>
         ? 'catalogWorkspace'
         : (['training', 'trainings'].includes(requested) && document.querySelector('#trainings') ? 'trainings' : requested);
       window.ioShowSection(target);
-      window.activeSection?.(target);
       if (requested === 'members') loadMemberSection();
       if (requested === 'roles') window.loadPermissions?.();
-      if (requested === 'security') { window.loadSessions?.(); window.loadAudit?.(); }
-      if (window.innerWidth <= 800) { sidebarRef?.setAttribute('data-open', 'false'); backdrop?.setAttribute('data-open', 'false'); }
     }, true);
     const oldSidebar = document.querySelector('.io-phase1-sidebar');
     if (!oldSidebar) {
       const sidebar = document.createElement('aside'); sidebar.className = 'io-phase1-sidebar'; sidebar.innerHTML = '<div class="sidebar-logo"><img src="/assets/brand/integral-one-logo.png" alt="Integral One"></div>' + nav.outerHTML; const sidebarNav = sidebar.querySelector('.io-phase1-nav'); if (sidebarNav) sidebarNav.id = 'io-phase1-nav'; document.body.prepend(sidebar); nav.remove();
       const main = document.createElement('div'); main.className = 'io-phase1-main'; while (app.firstChild) main.appendChild(app.firstChild); app.appendChild(main);
       const content = document.createElement('div'); content.className = 'io-phase1-content'; while (main.firstChild) content.appendChild(main.firstChild); main.appendChild(content);
-      const topbar = document.createElement('header'); topbar.className = 'io-phase1-topbar'; topbar.innerHTML = '<button class="io-phase1-mobile-toggle" type="button" aria-label="Abrir menu">☰</button><span class="topbar-spacer"></span><div class="io-tenant-switcher"><button class="io-tenant-trigger" type="button" aria-haspopup="dialog" aria-expanded="false"><small>Ambiente ativo</small><strong data-tenant-active>Carregando…</strong></button><div class="io-tenant-menu" data-open="false" role="dialog" aria-label="Trocar ambiente"><input type="search" data-tenant-search placeholder="Pesquisar ambiente" aria-label="Pesquisar ambiente"><div data-tenant-options></div><p class="muted" data-tenant-status role="status"></p></div></div><div class="io-phase1-user"><button class="io-phase1-user-trigger" type="button" aria-expanded="false"><span class="io-phase1-avatar">U</span><span class="io-phase1-user-meta"><strong>Usuário</strong><span>' + roleText + '</span></span><span aria-hidden="true">⌄</span></button><div class="io-phase1-user-menu" data-open="false"><a href="#" data-user-account>Minha conta</a><a href="#" data-user-organization>Organização</a><button type="button" data-user-logout>Sair</button></div></div>';
+      const topbar = document.createElement('header'); topbar.className = 'io-phase1-topbar'; topbar.innerHTML = '<button class="io-phase1-mobile-toggle" type="button" aria-label="Abrir menu" aria-controls="io-phase1-sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button><span class="topbar-spacer"></span><div class="io-tenant-switcher"><button class="io-tenant-trigger" type="button" aria-haspopup="dialog" aria-expanded="false"><small>Ambiente ativo</small><strong data-tenant-active>Carregando…</strong></button><div class="io-tenant-menu" data-open="false" role="dialog" aria-label="Trocar ambiente"><input type="search" data-tenant-search placeholder="Pesquisar ambiente" aria-label="Pesquisar ambiente"><div data-tenant-options></div><p class="muted" data-tenant-status role="status"></p></div></div><div class="io-phase1-user"><button class="io-phase1-user-trigger" type="button" aria-expanded="false"><span class="io-phase1-avatar">U</span><span class="io-phase1-user-meta"><strong>Usuário</strong><span>' + roleText + '</span></span><span aria-hidden="true">⌄</span></button><div class="io-phase1-user-menu" data-open="false"><a href="#" data-user-account>Minha conta</a><a href="#" data-user-organization>Organização</a><button type="button" data-user-logout>Sair</button></div></div>';
       main.prepend(topbar);
       const backdrop = document.createElement('div'); backdrop.className = 'io-phase1-backdrop'; backdrop.dataset.open = 'false'; document.body.appendChild(backdrop);
-      const sidebarRef = document.querySelector('.io-phase1-sidebar'); const toggle = topbar.querySelector('.io-phase1-mobile-toggle'); const closeMobile = () => { sidebarRef.dataset.open = 'false'; sidebarRef.setAttribute('aria-hidden', 'true'); backdrop.dataset.open = 'false'; toggle.setAttribute('aria-expanded', 'false'); }; sidebarRef.setAttribute('aria-hidden', 'true'); toggle.setAttribute('aria-expanded', 'false'); toggle.addEventListener('click', () => { const open = sidebarRef.dataset.open !== 'true'; sidebarRef.dataset.open = String(open); sidebarRef.setAttribute('aria-hidden', String(!open)); backdrop.dataset.open = String(open); toggle.setAttribute('aria-expanded', String(open)); }); backdrop.addEventListener('click', closeMobile); document.addEventListener('keydown', event => { if (event.key === 'Escape' && window.innerWidth <= 800) closeMobile(); });
-      sidebarNav?.addEventListener('click', event => { const button = event.target.closest?.('[data-section]'); if (!button) return; const section = button.dataset.section; const target = section === 'training' && document.querySelector('#trainings') ? 'trainings' : section; window.ioShowSection(target); window.activeSection?.(target); if (section === 'members') loadMemberSection(); if (section === 'roles') window.loadPermissions?.(); if (section === 'security') { window.loadSessions?.(); window.loadAudit?.(); } }, { capture: true });
+      const sidebarRef = sidebar;
+      sidebarRef.id = 'io-phase1-sidebar';
+      const toggle = topbar.querySelector('.io-phase1-mobile-toggle');
+      const mobile = window.matchMedia('(max-width: 800px)');
+      let lastFocusedBeforeMenu = null;
+      const setDrawer = open => {
+        const hidden = mobile.matches && !open;
+        sidebarRef.inert = hidden;
+        sidebarRef.setAttribute('aria-hidden', String(hidden));
+        sidebarRef.dataset.open = String(open);
+        backdrop.dataset.open = String(open);
+        toggle.setAttribute('aria-expanded', String(open));
+        app.inert = open;
+      };
+      closeDrawer = () => {
+        const restore = sidebarRef.dataset.open === 'true' || sidebarRef.contains(document.activeElement);
+        app.inert = false;
+        if (mobile.matches && restore) (lastFocusedBeforeMenu || toggle).focus();
+        setDrawer(false);
+        lastFocusedBeforeMenu = null;
+      };
+      setDrawer(false);
+      mobile.addEventListener('change', closeDrawer);
+      toggle.addEventListener('click', () => {
+        if (!mobile.matches) return;
+        lastFocusedBeforeMenu = toggle;
+        setDrawer(true);
+        sidebarRef.querySelector('button[data-section]:not([hidden])')?.focus();
+      });
+      backdrop.addEventListener('click', closeDrawer);
+      sidebarRef.addEventListener('keydown', event => {
+        if (sidebarRef.dataset.open !== 'true') return;
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          closeDrawer();
+        } else if (event.key === 'Tab') {
+          const buttons = [...sidebarRef.querySelectorAll('button[data-section]:not([hidden]):enabled')];
+          const first = buttons[0], last = buttons.at(-1);
+          if (event.target === (event.shiftKey ? first : last)) {
+            event.preventDefault();
+            (event.shiftKey ? last : first)?.focus();
+          }
+        }
+      });
       const trigger = topbar.querySelector('.io-phase1-user-trigger'); const menu = topbar.querySelector('.io-phase1-user-menu'); trigger.addEventListener('click', () => { const open = menu.dataset.open !== 'true'; menu.dataset.open = String(open); trigger.setAttribute('aria-expanded', String(open)); });
+      const closeUser = () => { menu.dataset.open = 'false'; trigger.setAttribute('aria-expanded', 'false'); };
+      document.addEventListener('click', event => { if (!event.target.closest?.('.io-phase1-user')) closeUser(); });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.dataset.open === 'true') { closeUser(); trigger.focus(); }
+      });
+      topbar.querySelector('[data-user-organization]').hidden = !allowedSections.has('organization');
       const tenantTrigger = topbar.querySelector('.io-tenant-trigger'); const tenantMenu = topbar.querySelector('.io-tenant-menu'); const tenantSearch = topbar.querySelector('[data-tenant-search]'); const tenantOptions = topbar.querySelector('[data-tenant-options]'); const tenantStatus = topbar.querySelector('[data-tenant-status]'); let tenantBusy = false;
       const closeTenantMenu = () => { tenantMenu.dataset.open = 'false'; tenantTrigger.setAttribute('aria-expanded', 'false'); };
-      const renderTenants = () => { const organizations = Array.isArray(window.__ioOrganizations) ? window.__ioOrganizations : []; const activeId = window.__ioActiveOrganizationId || window.__ioSession?.organization?.id; const term = String(tenantSearch.value || '').trim().toLowerCase(); const activeName = organizations.find(org => org.id === activeId)?.name || window.__ioSession?.organization?.name || 'Ambiente não selecionado'; const filtered = organizations.filter(org => !term || String(org.name || '').toLowerCase().includes(term) || String(org.slug || '').toLowerCase().includes(term)); topbar.querySelector('[data-tenant-active]').textContent = activeName; tenantOptions.innerHTML = filtered.map(org => '<button type="button" class="io-tenant-option" data-tenant-option="' + org.id + '" data-active="' + String(org.id === activeId) + '"><strong>' + String(org.name || 'Organização') + '</strong><small>' + String(org.role || 'Usuário autorizado') + (org.id === activeId ? ' · ativo' : '') + '</small></button>').join('') || '<p class="muted">Nenhum ambiente autorizado encontrado.</p>'; tenantOptions.querySelectorAll('[data-tenant-option]').forEach(option => option.disabled = tenantBusy); };
+      const renderTenants = () => { const organizations = Array.isArray(window.__ioOrganizations) ? window.__ioOrganizations : []; const activeId = window.__ioActiveOrganizationId || window.__ioSession?.organization?.id; const term = String(tenantSearch.value || '').trim().toLowerCase(); const activeName = organizations.find(org => org.id === activeId)?.name || window.__ioSession?.organization?.name || 'Ambiente não selecionado'; const filtered = organizations.filter(org => !term || escapeHtml(org.name || '').toLowerCase().includes(term) || String(org.slug || '').toLowerCase().includes(term)); topbar.querySelector('[data-tenant-active]').textContent = activeName; tenantOptions.innerHTML = filtered.map(org => '<button type="button" class="io-tenant-option" data-tenant-option="' + escapeHtml(org.id) + '" data-active="' + String(org.id === activeId) + '"><strong>' + String(org.name || 'Organização') + '</strong><small>' + escapeHtml(org.role || 'Usuário autorizado') + (org.id === activeId ? ' · ativo' : '') + '</small></button>').join('') || '<p class="muted">Nenhum ambiente autorizado encontrado.</p>'; tenantOptions.querySelectorAll('[data-tenant-option]').forEach(option => option.disabled = tenantBusy); };
       tenantTrigger.addEventListener('click', () => { const open = tenantMenu.dataset.open !== 'true'; tenantMenu.dataset.open = String(open); tenantTrigger.setAttribute('aria-expanded', String(open)); if (open) { renderTenants(); tenantSearch.focus(); } }); tenantSearch.addEventListener('input', renderTenants);
-      tenantOptions.addEventListener('click', async event => { const option = event.target.closest?.('[data-tenant-option]'); if (!option || tenantBusy || option.dataset.active === 'true') return; const targetId = option.dataset.tenantOption; const previousId = window.__ioActiveOrganizationId || window.__ioSession?.organization?.id; const target = (window.__ioOrganizations || []).find(org => org.id === targetId); if (!target) return; if (document.querySelector('form[data-tenant-dirty="true"]') && !window.confirm('Há uma edição em andamento. Trocar de ambiente e descartá-la?')) return; tenantBusy = true; document.body.dataset.tenantSwitching = 'true'; tenantStatus.textContent = 'Trocando de ambiente…'; renderTenants(); try { const response = await fetch('/api/organizations/active', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ organizationId: targetId }) }); const body = await response.json().catch(() => ({})); if (!response.ok) throw new Error(body.error?.message || 'Não foi possível trocar de ambiente.'); window.__ioActiveOrganizationId = targetId; window.__ioTenantCache = new Map(); closeTenantMenu(); window.__ioReloadTenant?.(); } catch (error) { tenantStatus.textContent = error.message || 'Não foi possível trocar de ambiente.'; try { if (previousId && previousId !== targetId) await fetch('/api/organizations/active', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ organizationId: previousId }) }); } catch (rollbackError) { void rollbackError } } finally { tenantBusy = false; document.body.dataset.tenantSwitching = 'false'; renderTenants(); } });
-      document.addEventListener('input', event => { const form = event.target.closest?.('form'); if (form && !form.dataset.tenantDirty) form.dataset.tenantDirty = 'true'; }); document.addEventListener('submit', event => { event.target?.removeAttribute?.('data-tenant-dirty'); }); document.addEventListener('click', event => { if (!event.target.closest?.('.io-tenant-switcher') && tenantMenu.dataset.open === 'true') closeTenantMenu(); }); document.addEventListener('keydown', event => { if (event.key === 'Escape' && tenantMenu.dataset.open === 'true') closeTenantMenu(); }); window.__ioTenantSelectorRefresh = renderTenants;
-      topbar.querySelector('[data-user-account]').addEventListener('click', e => { e.preventDefault(); window.ioShowSection('account'); menu.dataset.open = 'false'; });
-      topbar.querySelector('[data-user-organization]').addEventListener('click', e => { e.preventDefault(); window.ioShowSection('organization'); menu.dataset.open = 'false'; });
+      tenantOptions.addEventListener('click', async event => { const option = event.target.closest?.('[data-tenant-option]'); if (!option || tenantBusy || option.dataset.active === 'true') return; const targetId = option.dataset.tenantOption; const target = (window.__ioOrganizations || []).find(org => org.id === targetId); if (!target) return; if (document.querySelector('form[data-tenant-dirty="true"]') && !window.confirm('Há uma edição em andamento. Trocar de ambiente e descartá-la?')) return; tenantBusy = true; document.body.dataset.tenantSwitching = 'true'; tenantStatus.textContent = 'Trocando de ambiente…'; renderTenants(); try { const response = await fetch('/api/organizations/active', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ organizationId: targetId }) }); const body = await response.json().catch(() => ({})); if (!response.ok || body.ok !== true || body.organizationId !== targetId) throw new Error(body.error?.message || 'Não foi possível confirmar a troca de ambiente.'); window.__ioActiveOrganizationId = targetId; window.__ioTenantCache = new Map(); closeTenantMenu(); window.__ioReloadTenant(); return; } catch (error) { tenantStatus.textContent = error.message || 'Não foi possível trocar de ambiente.'; tenantBusy = false; document.body.dataset.tenantSwitching = 'false'; renderTenants(); } });
+      document.addEventListener('click', event => { if (!event.target.closest?.('.io-tenant-switcher') && tenantMenu.dataset.open === 'true') closeTenantMenu(); }); document.addEventListener('keydown', event => { if (event.key === 'Escape' && tenantMenu.dataset.open === 'true') { closeTenantMenu(); tenantTrigger.focus(); } }); window.__ioTenantSelectorRefresh = renderTenants;
+      topbar.querySelector('[data-user-account]').addEventListener('click', e => { e.preventDefault(); window.ioShowSection('account'); closeUser(); });
+      topbar.querySelector('[data-user-organization]').addEventListener('click', e => { e.preventDefault(); window.ioShowSection('organization'); closeUser(); });
       topbar.querySelector('[data-user-logout]').addEventListener('click', () => { document.querySelector('#logout')?.click(); });
       const looksLikeUuid = value => /^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(String(value || '').trim()); const rawName = String(user.name || '').trim(); const name = rawName && !looksLikeUuid(rawName) ? rawName : (String(user.email || '').split('@')[0] || 'Usuário'); topbar.querySelector('.io-phase1-user-meta strong').textContent = name; topbar.querySelector('.io-phase1-user-meta span').textContent = roleText; topbar.querySelector('.io-phase1-avatar').textContent = name.trim().charAt(0).toUpperCase();
     }
     window.__ioTenantSelectorRefresh?.();
     const routeSections = {'/':'account','/dashboard':'account','/catalogo-lpu':'lpu','/leads':'leads','/clientes':'customers','/contratos':'contracts','/servicos':'lpu','/servicos-contratados':'serviceOperations','/projetos':'projects','/tarefas':'projects','/agenda':'agenda','/documentos':'documents','/treinamentos':'training','/alocacoes':'allocations','/normas':'standards','/implantacoes':'implementations','/medicoes':'measurements','/boletins':'measurements','/usuarios':'members','/perfis':'roles','/identidade-visual':'branding','/seguranca':'security','/auditoria':'auditAdmin'};
-    const initialSection = routeSections[current] || window.__ioPhaseSection || 'account';
+    const requestedSection = sectionKey(routeSections[current] || window.__ioPhaseSection);
+    const initialSection = allowedSections.has(requestedSection) ? requestedSection : 'account';
     window.ioShowSection(initialSection);
+    if (initialSection === 'members') void loadMemberSection();
     const tidyNavigation = () => document.querySelectorAll('.io-phase1-nav .nav-group-label').forEach(labelNode => labelNode.remove());
     tidyNavigation();
     document.querySelectorAll('.io-phase1-nav [data-section]').forEach(button => { button.classList.toggle('active', button.dataset.section === initialSection); });

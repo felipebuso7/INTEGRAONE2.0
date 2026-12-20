@@ -13,8 +13,11 @@ function createProjectRoutes({ supabase, requirePermission, requireOrganization,
   async function progress(current, projects) {
     if (!projects.length) return [];
     const ids = projects.map((x) => x.id).join(',');
-    const tasks = await supabase.table(`project_tasks?organization_id=eq.${q(current.organization.id)}&project_id=in.(${ids})&status=not.in.(cancelled,archived)&select=project_id,status`, { token: current.token });
-    return projects.map((p) => { const own = tasks.filter((t) => t.project_id === p.id); const done = own.filter((t) => t.status === 'done').length; return { ...p, task_count: own.length, completed_task_count: done, progress: own.length ? Math.round(done / own.length * 100) : 0 }; });
+    const [tasks, implementations] = await Promise.all([
+      supabase.table(`project_tasks?organization_id=eq.${q(current.organization.id)}&project_id=in.(${ids})&status=not.in.(cancelled,archived)&select=project_id,status`, { token: current.token }),
+      supabase.table(`implementations?organization_id=eq.${q(current.organization.id)}&project_id=in.(${ids})&status=neq.cancelled&select=id,project_id,progress`, { token: current.token })
+    ]);
+    return projects.map((p) => { const own = tasks.filter((t) => t.project_id === p.id); const done = own.filter((t) => t.status === 'done').length; const iso = implementations.filter((i) => i.project_id === p.id); return { ...p, task_count: own.length, completed_task_count: done, progress: own.length ? Math.round(done / own.length * 100) : 0, iso_progress: iso.length ? Math.round(iso.reduce((sum, item) => sum + Number(item.progress || 0), 0) / iso.length * 100) / 100 : null, iso_implementations: iso }; });
   }
   async function allowedProjects(current, params = []) {
     if (current.role !== 'operational') return params;

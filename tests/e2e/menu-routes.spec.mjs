@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 
+test.use({trace:'off',video:'off',screenshot:'off'});
 test.setTimeout(300000);
 
 const email = process.env.E2E_USER_A_EMAIL;
@@ -7,7 +8,7 @@ const password = process.env.E2E_USER_A_PASSWORD;
 if (!email || !password) throw new Error('Credenciais E2E reais ausentes.');
 
 const routes = [
-  ['account', '#account', 'Olá,'],
+  ['account', '#account', 'Dashboard'],
   ['leads', '#leads', 'Leads'],
   ['customers', '#customers', 'Clientes'],
   ['contracts', '#contracts', 'Contratos'],
@@ -21,7 +22,7 @@ const routes = [
   ['standards', '#standards', 'Normas e modelos'],
   ['implementations', '#implementations', 'Implantações ISO'],
   ['measurements', '#measurements', 'Medições'],
-  ['organization', '#organization', 'Organização'],
+  ['organization', '#organization', 'Ambiente da empresa'],
   ['members', '#members', 'Usuários']
 ];
 
@@ -50,7 +51,7 @@ test('rotas do menu renderizam telas reais e não geram erros', async ({ browser
       if (!(await button.count())) continue;
       await expect(button).toHaveCount(1, { timeout: 15000 });
       await button.evaluate((element) => element.click());
-      await page.waitForTimeout(2500);
+      await expect(page.locator(selector)).toBeVisible();
       await expect(page.locator('h1:visible, h2:visible').filter({ hasText: heading }).first()).toBeVisible({ timeout: 10000 });
       expect(apiResponses.filter(item => item.status >= 500), `${id} retornou erro 5xx`).toEqual([]);
       expect(errors.filter(error => /uncaught|invalid left-hand side|hydration|cannot read/i.test(error))).toEqual([]);

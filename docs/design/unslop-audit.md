@@ -76,7 +76,7 @@ Arquivos alterados nesta etapa: `src/ui-standardization.js` e este relatório.
 
 - O shell final recebeu uma camada única de acabamento visual em `src/unslop-shell-patch.js`, aplicada depois das camadas históricas para evitar que o menu volte a uma aparência anterior.
 - A navegação passou a usar grupos em frase normal, uma escala de espaçamento curta e consistente, item ativo com superfície discreta e ícones SVG alinhados em uma coluna.
-- Foi adicionado um controle de recolhimento desktop com ícone, `title`, `aria-label` e estado `aria-expanded`; em telas pequenas o menu continua como drawer acessível, com o controle móvel usando ícone SVG em vez de caractere textual.
+- O controle de recolhimento desktop foi removido; em telas pequenas o menu continua como drawer acessível, com controle móvel próprio e ícone SVG.
 - O contexto da organização e do usuário permanece no cabeçalho existente; não foi criado um seletor fictício nem alterada a autorização.
 - O Dashboard foi visualmente aliviado no shell: a faixa principal usa superfície sólida, os indicadores mantêm números reais e a chamada inicial deixa de ser uma saudação artificial.
 - Foi removida da composição ativa a implementação histórica `dashboardProfileScriptStable`, que montava um segundo `#dashboardWorkspace` após o carregamento e causava a faixa duplicada “Integral One · Administrador / Olá…”. O `phase2AccountScript` permanece como único proprietário do Dashboard autenticado.
@@ -99,7 +99,7 @@ Crédito obrigatório: **unslop by @heydamir**, licença CC BY 4.0.
 Comparação dos artefatos `docs/design/before/account-1440.png` e `docs/design/final/account-1440.png`:
 
 - Antes: login sobreposto ao shell, menu textual improvisado, espaçamento irregular e conteúdo legado misturado ao Dashboard.
-- Depois: shell com logo, contexto do usuário, navegação agrupada, estado ativo, controle de recolhimento e Dashboard com hierarquia de trabalho.
+- Depois: shell com logo, contexto do usuário, navegação agrupada, estado ativo e Dashboard com hierarquia de trabalho.
 - A composição atual foi inspecionada diretamente: `dashboardProfileIndicators` e o texto legado “Integral One ·” não são mais enviados ao navegador; o Dashboard moderno permanece no `phase2AccountScript`.
 - Rotas protegidas principais respondem HTTP 200, exibem login sem sessão e não apresentam overflow horizontal no viewport móvel de 390 px.
 

@@ -131,4 +131,40 @@ body:not(.auth-shell) #app button.danger{min-height:40px;color:#a61b13}
   body:not(.auth-shell) #app .io-table table,
   body:not(.auth-shell) #app .io-leads-table-wrap table{min-width:560px}
 }
-</style>`;
+.io-table-scroll{max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;border:1px solid var(--io-color-border,#d7e2e8);border-radius:var(--io-radius-md,10px);background:var(--io-color-surface,#fff)}
+.io-table-scroll>table{margin:0;border:0}
+body:not(.auth-shell) #app .io-table-scroll:focus-within{outline:2px solid var(--io-color-brand-600,#0e7490);outline-offset:2px}
+body:not(.auth-shell) #app table th[scope="col"]{text-align:left}
+body:not(.auth-shell) #app table td[data-numeric="true"],body:not(.auth-shell) #app table th[data-numeric="true"]{text-align:right;font-variant-numeric:tabular-nums}
+body:not(.auth-shell) #app table tbody tr:focus-within{background:var(--io-color-surface-muted,#eef4f7)}
+body:not(.auth-shell) #app form[data-io-dirty="true"]{position:relative}
+</style><script id="integral-form-list-behavior">(()=>{
+  const root=()=>document.querySelector('#app');
+  const readableName=field=>{const name=String(field.getAttribute('aria-label')||field.getAttribute('placeholder')||field.name||'Campo').trim();const labels={companyName:'Empresa',contactName:'Contato',legalName:'Razão social ou nome',tradeName:'Nome fantasia',taxId:'CNPJ ou documento',email:'E-mail',phone:'Telefone',description:'Descrição',notes:'Observações',search:'Busca',status:'Status'};return labels[field.name]||name.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/^./,value=>value.toUpperCase())};
+  let fieldSeq=0;
+  const enhanceForms=()=>root()?.querySelectorAll('form').forEach(form=>{
+    if(form.dataset.ioEnhanced==='true')return;
+    form.dataset.ioEnhanced='true';
+    form.querySelectorAll('input,select,textarea').forEach(field=>{
+      if(field.type==='hidden'||field.type==='checkbox'||field.type==='radio')return;
+      if(!field.labels?.length&&!field.hasAttribute('aria-labelledby')&&!['submit','button','reset','image'].includes(field.type)){
+        const title=readableName(field);
+        const label=document.createElement('label');
+        field.id||='io-control-'+(++fieldSeq);
+        label.htmlFor=field.id;
+        label.textContent=title+(field.required?' *':'');
+        field.before(label);
+      }
+      if(field.required)field.setAttribute('aria-required','true');
+      if(field.type==='email'&&!field.autocomplete)field.autocomplete='email';
+      if(field.type==='password'&&!field.autocomplete)field.autocomplete='current-password';
+    });
+  });
+  const enhanceTables=()=>root()?.querySelectorAll('table').forEach(table=>{
+    table.querySelectorAll('thead th,tbody > tr:first-child th').forEach(th=>{if(!th.scope)th.scope='col'});
+    if(table.closest('.table-wrap,.io-table,.io-leads-table-wrap,.workspace-table,.io-table-scroll'))return;
+    const parent=table.parentElement;if(!parent||parent.classList.contains('card')){const wrap=document.createElement('div');wrap.className='io-table-scroll';wrap.tabIndex=0;table.parentNode?.insertBefore(wrap,table);wrap.append(table)}
+  });
+  const start=()=>{const scan=()=>{enhanceForms();enhanceTables()};scan();new MutationObserver(records=>{if(records.some(record=>Array.from(record.addedNodes).some(node=>node.nodeType===1&&(node.matches('form,table,tr,th')||node.querySelector('form,table,tr,th')))))scan()}).observe(document.body,{childList:true,subtree:true});window.addEventListener('integralone:logout-start',()=>document.querySelectorAll('form[data-io-enhanced]').forEach(form=>form.removeAttribute('data-io-dirty')))};
+  if(document.body)start();else window.addEventListener('DOMContentLoaded',start,{once:true});
+})();</script>`;

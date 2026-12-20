@@ -11,6 +11,11 @@ const adminMigration = fs.readFileSync(new URL('../migrations/postgres/053_stand
 const adminUi = fs.readFileSync(new URL('../src/standards-admin-enhancement.js', import.meta.url), 'utf8');
 const autoApplicationMigration = fs.readFileSync(new URL('../migrations/postgres/054_auto_standard_implementation_on_contract.sql', import.meta.url), 'utf8');
 const normalizedMigration = fs.readFileSync(new URL('../migrations/postgres/067_iso_normalized_foundation.sql', import.meta.url), 'utf8');
+const requirementsMigration = fs.readFileSync(new URL('../migrations/postgres/090_iso_standard_requirements_acceptance_kits.sql', import.meta.url), 'utf8');
+const evidenceMigration = fs.readFileSync(new URL('../migrations/postgres/091_iso_requirement_evidence_configuration.sql', import.meta.url), 'utf8');
+const provisioningMigration = fs.readFileSync(new URL('../migrations/postgres/092_iso_published_version_provisioning.sql', import.meta.url), 'utf8');
+const seedMigration = fs.readFileSync(new URL('../migrations/postgres/096_seed_iso_20000_1_model.sql', import.meta.url), 'utf8');
+const portalRoutes = fs.readFileSync(new URL('../src/portal.js', import.meta.url), 'utf8');
 
 test('normas possuem hierarquia, escopo, histórico e constraints não destrutivas', () => {
   for (const table of ['standards', 'standard_phases', 'standard_clauses', 'standard_requirements', 'standard_items', 'standard_template_tasks', 'standard_expected_documents', 'standard_change_history']) assert.match(migration, new RegExp(`create table if not exists public\\.${table}`));
@@ -68,8 +73,54 @@ test('serviço ISO aplicado ao contrato cria implantação versionada automatica
   assert.doesNotMatch(autoApplicationMigration, /drop table|truncate table|delete from/i);
 });
 
+test('provisionamento ISO usa versão publicada, snapshot e retry idempotente', () => {
+  for (const marker of ['create_implementation_from_published_version', 'standard_version_id', 'service_standard_links', 'source_standard_version_id', 'implementation_model_snapshots', 'recalculate_implementation_progress']) assert.match(provisioningMigration, new RegExp(marker.replace(/[.*+?^${}()|[\\]\\]/g, '\\\\$&')));
+  assert.match(provisioningMigration, /returns public\.implementations/);
+  assert.match(provisioningMigration, /if exists \(/);
+  assert.match(provisioningMigration, /jsonb_array_elements/);
+  assert.doesNotMatch(provisioningMigration, /drop\s+table|truncate\s+table|delete\s+from/i);
+});
+
 test('fundação ISO normalizada mantém vínculos, versionamento, papéis e RLS', () => {
   for (const table of ['standard_versions', 'standard_item_dependencies', 'standard_roles', 'standard_item_role_rules', 'service_standard_links', 'implementation_assignments', 'implementation_events']) assert.match(normalizedMigration, new RegExp(`create table if not exists public\\.${table}`));
   for (const marker of ['source_standard_version_id', 'foreign key', 'enable row level security', 'active_org_id', 'has_org_role', 'standard_item_dependencies_not_self']) assert.match(normalizedMigration, new RegExp(marker.replace(/[.*+?^${}()|[\\]\\]/g, '\\\\$&')));
   assert.doesNotMatch(normalizedMigration, /drop table|truncate table|delete from/i);
+});
+
+test('modelo ISO suporta critérios, tipos extensíveis, regras de progresso e kits versionáveis', () => {
+  for (const table of ['standard_acceptance_criteria', 'standard_progress_rules', 'standard_kits', 'standard_kit_items']) {
+    assert.match(requirementsMigration, new RegExp(`create table if not exists public\\.${table}`));
+  }
+  for (const marker of ['interpretation_internal', 'acceptance_criteria', 'default_weight', 'allows_external_link', 'checklist_schema', 'response_kind', 'approval_required', 'pre_audit', 'audit', 'enable row level security']) assert.match(requirementsMigration, new RegExp(marker));
+  for (const marker of ['/api/standards/nodes/items/:id/criteria', 'responseKinds', 'external_link', 'acceptanceCriteria', 'allowsExternalLink', 'checklist']) assert.match(routes + requirementsMigration, new RegExp(marker.replace(/[.*+?^${}()|[\\]\\]/g, '\\\\$&')));
+  assert.doesNotMatch(requirementsMigration, /drop\s+table|truncate\s+table|delete\s+from/i);
+});
+
+test('cadastro administrativo organiza versões, publicação e edição hierárquica', () => {
+  for (const marker of ['/api/standards/:id/versions', '/api/standards/:id/versions/:versionId/publish', '/api/standards/:id/versions/:versionId/archive', 'Duplicar versão', 'Versões e publicação', 'standard-admin-workspace', 'standard-tree', 'Critério de aceitação']) assert.match(routes + adminUi, new RegExp(marker.replace(/[.*+?^${}()|[\\]\\]/g, '\\\\$&')));
+});
+
+test('requisitos ISO configuram evidência, revisão, validação e prévia do cliente', () => {
+  for (const marker of ['evidence_example', 'review_periodicity', 'validation_required', 'default_responsible_role_id', 'validator_role_id', 'standard_items_review_periodicity_check']) assert.match(evidenceMigration, new RegExp(marker));
+  for (const marker of ['evidenceExample', 'reviewPeriodicity', 'validationRequired', 'defaultResponsibleRoleId', 'validatorRoleId', 'Checklist obrigatório', 'Prévia do cliente', 'invalidItems']) assert.match(routes + adminUi, new RegExp(marker.replace(/[.*+?^${}()|[\\]\\]/g, '\\\\$&')));
+  assert.doesNotMatch(evidenceMigration, /drop\s+table|truncate\s+table|delete\s+from/i);
+});
+
+test('administração de normas oferece perfis e exclusão segura com dependências', () => {
+  assert.match(routes, /GET \/api\/standard-roles/);
+  assert.match(routes, /DELETE \/api\/standards\/nodes\/\:type\/\:id/);
+  for (const marker of ['deleteNodeSafely', 'STANDARD_NODE_HAS_DEPENDENCIES', 'implementation_items', 'standard_item_dependencies']) assert.match(routes, new RegExp(marker));
+  for (const marker of ['data-node-delete', 'Excluir', 'data-standard-role', 'loadRoles']) assert.match(ui + adminUi, new RegExp(marker.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&')));
+  assert.match(seedMigration, /seed_iso_20000_1_model/);
+  assert.match(seedMigration, /KIT_PRE_AUDITORIA/);
+  assert.match(seedMigration, /standard_item_dependencies/);
+  assert.doesNotMatch(seedMigration, /drop\s+table|truncate\s+table|delete\s+from/i);
+});
+
+test('ISO/IEC 20000-1 possui seed consultivo e o Portal usa uma única resposta hierárquica', () => {
+  for (const marker of ['ISO-IEC-20000-1', 'ISO/IEC 20000-1', 'standard_versions', 'standard_phases', 'standard_clauses', 'standard_requirements', 'standard_items', 'standard_item_role_rules', 'standard_acceptance_criteria', 'create or replace function public.seed_iso_20000_1_model']) {
+    assert.match(seedMigration, new RegExp(marker.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&')));
+  }
+  assert.equal((portalRoutes.match(/'GET \/api\/portal\/implementations':/g) || []).length, 1);
+  for (const marker of ['progress_metrics', 'phases: hierarchy', 'expected_document', 'responsible_user_id', 'implementation_items']) assert.match(portalRoutes, new RegExp(marker.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&')));
 });

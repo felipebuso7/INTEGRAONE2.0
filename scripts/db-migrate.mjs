@@ -1,6 +1,6 @@
 import pg from 'pg';
 import './load-project-env.mjs';
-import { loadMigrationInventory } from './db-inventory.mjs';
+import { checkMigrationPlan, loadMigrationInventory } from './db-inventory.mjs';
 
 const { Client } = pg;
 const databaseUrl = process.env.DATABASE_URL;
@@ -23,6 +23,13 @@ const historySql = `create table if not exists public.integralone_migration_hist
 )`;
 try {
   await client.connect();
+  // Validate the whole plan before the first write, including history DDL.
+  const exists = await client.query("select to_regclass('public.integralone_migration_history') as history");
+  const known = exists.rows[0].history
+    ? (await client.query('select version,filename,checksum,status from public.integralone_migration_history')).rows
+    : [];
+  const plan = checkMigrationPlan(inventory.migrations, known);
+  if (plan.length) throw new Error(plan.join('\n'));
   await client.query(historySql);
   await client.query('alter table public.integralone_migration_history add column if not exists duration_ms integer');
   for (const migration of inventory.migrations) {
@@ -37,8 +44,8 @@ try {
     await client.query('begin');
     try {
       await client.query(migration.sql);
-      await client.query('commit');
       await client.query(`update public.integralone_migration_history set status='applied', applied_at=now(), duration_ms=$2, error_message=null where version=$1`, [migration.version, Date.now() - startedAt]);
+      await client.query('commit');
       console.log(`${migration.version}: aplicada (${migration.filename})`);
     } catch (cause) {
       await client.query('rollback');

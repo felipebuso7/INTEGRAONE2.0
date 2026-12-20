@@ -55,5 +55,5 @@ Grupos únicos e sem duplicação:
 
 O Portal do cliente deve ser uma experiência separada para client_viewer, não um item administrativo genérico. A lista final deve vir da permissão real do backend; URL direta deve retornar acesso negado.
 
-Desktop usa sidebar fixa e pode recolher para 72px. Mobile usa drawer com backdrop, fecha após navegação e mantém foco no botão de abertura. O item ativo usa fundo, barra lateral e aria-current, não apenas cor.
+Desktop usa sidebar fixa, sempre expandida e sem controle de recolhimento. Mobile usa drawer com backdrop, fecha após navegação e mantém foco no botão de abertura. O item ativo usa fundo, barra lateral e aria-current, não apenas cor.
 

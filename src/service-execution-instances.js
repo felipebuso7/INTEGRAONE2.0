@@ -11,6 +11,9 @@ function createServiceExecutionInstanceRoutes({ supabase, requirePermission, req
       supabase.table(`service_execution_instance_items?instance_id=eq.${q(row.id)}&organization_id=eq.${q(ctx.organization.id)}&status=neq.archived&select=*&order=sort_order.asc`, { token: ctx.token }),
       supabase.table(`service_execution_instance_history?instance_id=eq.${q(row.id)}&organization_id=eq.${q(ctx.organization.id)}&select=*&order=changed_at.desc`, { token: ctx.token })
     ]);
+    return withProgress(row, items, history);
+  }
+  function withProgress(row, items, history) {
     const active = items.filter((item) => item.status !== 'archived');
     const done = active.filter((item) => ['approved', 'completed'].includes(item.status)).length;
     return { ...row, items, history, progress: active.length ? Math.round(done / active.length * 100) : 0 };
@@ -19,9 +22,20 @@ function createServiceExecutionInstanceRoutes({ supabase, requirePermission, req
     'GET /api/service-executions': async (req, res) => {
       const ctx = await current(req, res, 'service_operations.read'); if (!ctx) return;
       const organization = await requireOrganization(ctx, res); if (!organization) return;
-      const url = new URL(req.url, 'http://localhost'); const params = [`organization_id=eq.${q(organization.id)}`, 'select=*', 'order=created_at.desc'];
+      const url = new URL(req.url, 'http://localhost'); const params = [`organization_id=eq.${q(organization.id)}`, url.searchParams.get('view') === 'summary'
+        ? 'select=id,execution_model_code,model_version,status,items:service_execution_instance_items(status)'
+        : 'select=*,items:service_execution_instance_items(*),history:service_execution_instance_history(*)',
+        'items.status=neq.archived', 'items.order=sort_order.asc', 'order=created_at.desc'];
+      if (url.searchParams.get('view') !== 'summary') params.push('history.order=changed_at.desc');
       for (const [key, column] of [['customerId','customer_id'], ['contractId','contract_id'], ['modelCode','execution_model_code'], ['status','status']]) if (url.searchParams.get(key)) params.push(`${column}=eq.${q(url.searchParams.get(key))}`);
-      try { const rows = await supabase.table(`service_execution_instances?${params.join('&')}`, { token: ctx.token }); return json(res, 200, { executions: await Promise.all(rows.map((row) => detail(ctx, row))) }); } catch (cause) { return failure(res, cause); }
+      try {
+        const rows = await supabase.table(`service_execution_instances?${params.join('&')}`, { token: ctx.token });
+        const executions = rows.map(({ items, history, ...row }) => {
+          const result = withProgress(row, items, history);
+          return history === undefined ? { ...row, progress: result.progress } : result;
+        });
+        return json(res, 200, { executions });
+      } catch (cause) { return failure(res, cause); }
     },
     'GET /api/service-executions/:id': async (req, res, params) => {
       const ctx = await current(req, res, 'service_operations.read'); if (!ctx) return; await requireOrganization(ctx, res);
