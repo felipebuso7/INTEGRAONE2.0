@@ -17,7 +17,21 @@ const baseUrl = process.env.SUPABASE_URL.replace(/\/$/, '');
 const anonKey = process.env.SUPABASE_ANON_KEY;
 const requestTimeoutMs = Number(process.env.SUPABASE_REQUEST_TIMEOUT_MS || 10000);
 
-async function request(path, { token, method = 'GET', body, prefer } = {}) {
+async function request(path, options = {}) {
+  const read = (options.method ?? 'GET') === 'GET';
+  try {
+    return await requestOnce(path, options);
+  } catch (cause) {
+    const transient = [500, 502, 503, 504].includes(cause.status)
+      || ['ECONNRESET', 'EAI_AGAIN', 'UND_ERR_SOCKET'].includes(cause.cause?.code);
+    if (!read || !transient || cause.code === 'SUPABASE_TIMEOUT') throw cause;
+    console.warn(JSON.stringify({ event: 'supabase_read_retry', status: cause.status ?? null }));
+    await new Promise(resolve => setTimeout(resolve, 200));
+    return requestOnce(path, options);
+  }
+}
+
+async function requestOnce(path, { token, method = 'GET', body, prefer } = {}) {
   const headers = requestHeaders(token);
   if (body !== undefined) headers['content-type'] = 'application/json';
   if (prefer) headers.prefer = prefer;
