@@ -168,6 +168,25 @@ const routes = {
   'GET /api/onboarding/progress': async (req, res) => { const current = await requireAuth(req, res); if (!current) return; try { const rows = await supabase.table(`user_onboarding_progress?user_id=eq.${encodeURIComponent(current.user.id)}&select=user_id,checklist,dismissed,tours,updated_at`, { token: current.token }); return json(res, 200, { progress: rows[0] || { user_id: current.user.id, checklist: {}, dismissed: false, tours: {} } }); } catch (cause) { if (cause.status === 404) return json(res, 200, { progress: { user_id: current.user.id, checklist: {}, dismissed: false, tours: {} }, persistence: 'indisponível' }); return failure(res, cause); } },
   'PATCH /api/onboarding/progress': async (req, res) => { const current = await requireAuth(req, res); if (!current) return; const body = await readBody(req); const patch = {}; if (body.checklist && typeof body.checklist === 'object' && !Array.isArray(body.checklist)) patch.checklist = body.checklist; if (typeof body.dismissed === 'boolean') patch.dismissed = body.dismissed; if (body.tours && typeof body.tours === 'object' && !Array.isArray(body.tours)) patch.tours = body.tours; if (!Object.keys(patch).length) return error(res, 400, 'Nenhuma alteração de orientação informada.', requestId()); try { const rows = await supabase.table('user_onboarding_progress', { method: 'POST', token: current.token, prefer: 'resolution=merge-duplicates,return=representation', body: { user_id: current.user.id, ...patch, updated_at: now() } }); return json(res, 200, { progress: rows[0] || { user_id: current.user.id, ...patch } }); } catch (cause) { return failure(res, cause); } },
   'POST /api/auth/password-change': async (req, res) => { const current = await requireAuth(req, res); if (!current) return; const body = await readBody(req); if (typeof body.currentPassword !== 'string' || body.currentPassword.length < 1) return error(res, 400, 'A senha atual é obrigatória.', requestId()); if (typeof body.newPassword !== 'string' || body.newPassword.length < 12) return error(res, 400, 'A nova senha deve possuir pelo menos 12 caracteres.', requestId()); try { await supabase.signIn(current.user.email, body.currentPassword); await supabase.updateUser(current.token, body.newPassword); await audit(current, 'password_changed', current.user.id); return json(res, 200, { ok: true }); } catch (cause) { if (cause.status === 400) return error(res, 401, 'Senha atual inválida.', requestId()); return failure(res, cause); } },
+  'POST /api/auth/password-reset/complete': async (req,res) => {
+    const {token,password}=await readBody(req);
+    if(typeof password!=='string'||password.length<12||password.length>128)
+      return error(res,400,'Use de 12 a 128 caracteres.',requestId());
+    const expired=()=>error(res,401,'Solicite um novo link em Esqueci minha senha.',requestId());
+    if(typeof token!=='string'||token.length>8192||token.split('.').length!==3)return expired();
+    try {
+      // Verify with Auth before reading claims. Regular password sessions must use password-change.
+      const user=await supabase.currentUser(token);
+      const claims=JSON.parse(Buffer.from(token.split('.')[1],'base64url').toString('utf8'));
+      if(!user?.id||user.id!==claims.sub||!claims.amr?.some(a=>a.method==='otp'&&a.timestamp>Date.now()/1000-900))return expired();
+      await supabase.updateUser(token,password);
+      return json(res,200,{ok:true});
+    } catch(cause) {
+      if([401,403].includes(cause.status))return expired();
+      if([400,422].includes(cause.status))return error(res,422,'Escolha uma senha diferente e mais forte.',requestId());
+      return error(res,503,'Não foi possível atualizar a senha. Tente novamente.',requestId());
+    }
+  },
   'POST /api/auth/password-reset/request': async (req, res) => {
     const body = await readBody(req);
     const email = String(body.email || '').trim().toLowerCase();
@@ -1172,7 +1191,40 @@ body.auth-ready .io-tenant-trigger{min-height:40px!important;padding:6px 12px!im
 @media (min-width:801px) and (max-width:1100px){body.auth-ready .io-phase1-sidebar{width:224px!important}body.auth-ready .io-phase1-main{width:calc(100% - 224px)!important;margin-left:224px!important}body.nav-collapsed.auth-ready .io-phase1-main{width:calc(100% - 76px)!important;margin-left:76px!important}body.auth-ready .io-phase1-content{width:min(calc(100% - 32px),var(--io-content-max))!important}}
 @media (max-width:800px){body.auth-ready .io-phase1-topbar{height:56px!important;min-height:56px!important;padding:0 16px!important}body.auth-ready .io-phase1-sidebar{width:min(86vw,304px)!important;top:56px!important}body.auth-ready .io-phase1-main,body.nav-collapsed.auth-ready .io-phase1-main{width:100%!important;margin-left:0!important}body.auth-ready .io-phase1-content{width:calc(100% - 32px)!important;padding:16px 0 32px!important}}
 </style>`;
-const finalPhase2AppPage = phase2AppPageWithRuntime.replace('</head>', uxFoundationStyle + appShellConsolidationStyle + designSystemConsolidationStyle + uxReviewStyle + isoUxStyle + appShellAdminRouteVisibilityStyle + unslopLoginPatch + unslopLoginFabPatch + unslopLoginRecoveryLinkPatch + catalogVisualPatch + operationsVisualPatch + dashboardCompositionFixStyle + globalScaleConsolidationStyle + '</head>') + allocationMemberEndpointCompatibility + allocationsUiScriptSafe + allocationManagementUiScript + allocationAttendanceUiScript + trainingUiScript + trainingStructuredUiScript + trainingBmUiScript + serviceExecutionInstancesUiScript + globalNavigationFavoritesCleanupScript + catalogSectionMountBridge + globalNavigationCatalogBridge + globalNavigationMembersLabelFix + leadSubmissionGuardScript + leadSubmissionGuardObserverScript + allocationNavigationBridge + globalNavigationGeometryScript + geometryRuntimePatch + globalSearchRuntimePatch + spatialRuntimePatch + uiStandardizationPatch + unslopShellPatch + unslopInteractionsPatch + isoUxValidationPatch + isoStandardControlsPatch + isoStandardDetailUiPatch + unslopConsolidationPatch + formListStandardizationStyle + unslopFinalStyle + isoOperationsVisualPatch + operationsVisualPatch + authDashboardRedirectScript;
+const passwordLink = `<script>
+(()=>{
+ const params=new URLSearchParams(location.hash.slice(1));
+ if(!['invite','recovery'].includes(params.get('type'))&&!params.has('error_code'))return;
+ let token=params.get('access_token');
+ history.replaceState(null,'',location.pathname);
+ const send=window.fetch.bind(window);
+ document.addEventListener('DOMContentLoaded',()=>{
+   const dialog=document.createElement('dialog');
+   dialog.setAttribute('aria-labelledby','set-password');
+   dialog.style.cssText='width:min(420px,92vw);border:0;border-radius:10px;padding:24px';
+   dialog.innerHTML='<h2 id="set-password">Definir senha</h2><form style="display:grid;gap:14px"><label>Nova senha (12 a 128 caracteres)<input type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label><label>Repita a senha<input type="password" required autocomplete="new-password"></label><button>Salvar senha</button></form><p role="status"></p><button class="secondary" type="button">Voltar ao login</button>';
+   document.body.append(dialog);
+   const form=dialog.querySelector('form'),msg=dialog.querySelector('p'),btn=form.querySelector('button');
+   dialog.lastElementChild.onclick=()=>dialog.close();
+   dialog.onclose=()=>{token=null;dialog.remove()};
+   if(!token){form.remove();msg.textContent='Link inválido ou expirado. Volte ao login e use Esqueci minha senha.'}
+   dialog.showModal();
+   form.onsubmit=async e=>{
+     e.preventDefault();
+     if(btn.disabled)return;
+     const [a,b]=form.querySelectorAll('input');
+     if(a.value!==b.value){msg.textContent='As senhas são diferentes.';b.focus();return}
+     btn.disabled=true;msg.textContent='Salvando…';
+     try{
+       const res=await send('/api/auth/password-reset/complete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,password:a.value})});
+       if(res.ok&&(await res.json()).ok===true){token=null;form.reset();form.remove();msg.textContent='Senha salva. Volte ao login para entrar.';dialog.lastElementChild.focus()}
+       else msg.textContent=res.status===401?'Link expirado. Volte ao login e use Esqueci minha senha.':res.status===422?'Escolha uma senha mais forte.':'Erro ao salvar. Tente novamente.';
+     }catch{msg.textContent='Verifique a conexão e tente novamente.'}finally{btn.disabled=false}
+   };
+ },{once:true});
+})();
+</script>`;
+const finalPhase2AppPage = phase2AppPageWithRuntime.replace('</head>',passwordLink+'</head>').replace('</head>', uxFoundationStyle + appShellConsolidationStyle + designSystemConsolidationStyle + uxReviewStyle + isoUxStyle + appShellAdminRouteVisibilityStyle + unslopLoginPatch + unslopLoginFabPatch + unslopLoginRecoveryLinkPatch + catalogVisualPatch + operationsVisualPatch + dashboardCompositionFixStyle + globalScaleConsolidationStyle + '</head>') + allocationMemberEndpointCompatibility + allocationsUiScriptSafe + allocationManagementUiScript + allocationAttendanceUiScript + trainingUiScript + trainingStructuredUiScript + trainingBmUiScript + serviceExecutionInstancesUiScript + globalNavigationFavoritesCleanupScript + catalogSectionMountBridge + globalNavigationCatalogBridge + globalNavigationMembersLabelFix + leadSubmissionGuardScript + leadSubmissionGuardObserverScript + allocationNavigationBridge + globalNavigationGeometryScript + geometryRuntimePatch + globalSearchRuntimePatch + spatialRuntimePatch + uiStandardizationPatch + unslopShellPatch + unslopInteractionsPatch + isoUxValidationPatch + isoStandardControlsPatch + isoStandardDetailUiPatch + unslopConsolidationPatch + formListStandardizationStyle + unslopFinalStyle + isoOperationsVisualPatch + operationsVisualPatch + authDashboardRedirectScript;
 const isoNavigationTitlePatch = String.raw`<script id="integral-iso-navigation-titles">(()=>{const titles={standards:'Normas e modelos',implementations:'Implantações ISO',projects:'Projetos e tarefas',agenda:'Agenda e ritos',documents:'Documentos ISO'};const apply=()=>Object.entries(titles).forEach(([id,title])=>{const section=document.querySelector('#'+id),heading=section?.querySelector(':scope > h1');if(heading&&heading.textContent!==title)heading.textContent=title});apply();new MutationObserver(apply).observe(document.body,{childList:true,subtree:true});window.addEventListener('integralone:authenticated',apply)})();</script>`;
  const finalPhase2AppPageForIso = finalPhase2AppPage
   .replace(globalNavigationPostScript, '')
