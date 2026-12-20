@@ -959,10 +959,9 @@ const customerNavigationRepairScript = String.raw`<script id="integral-customer-
     const sectionName=button?.dataset.section;
     if(!button||!['leads','customers','contracts'].includes(sectionName))return;
     window.activeSection?.(sectionName);
-    [0,80,240,500].forEach(delay=>window.setTimeout(()=>{
-      if(document.querySelector('#'+sectionName)?.hidden)window.activeSection?.(sectionName);
-      if(sectionName==='customers'&&delay===0)render();
-    },delay));
+    if(sectionName==='customers')queueMicrotask(()=>{
+      if(window.__ioPhaseSection===sectionName)render();
+    });
   },true);
   const render=async()=>{
     const list=q('#customerList');
