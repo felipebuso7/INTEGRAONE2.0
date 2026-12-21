@@ -167,13 +167,13 @@ body.auth-ready .io-phase1-topbar{display:flex;gap:16px;align-items:center;paddi
 @media(max-width:640px){#portalApp .card{padding:12px}#portalApp :is(td,th){padding:8px 4px;font-size:13px}#portalApp button{min-height:44px}}
 
 /* Shared density and readable state surfaces */
-body.auth-ready #app #io-phase1-nav .io-phase1-nav-group{margin-bottom:10px!important;gap:2px!important}
-body.auth-ready #app #io-phase1-nav .io-phase1-nav-group h3{margin:0 8px 2px!important;font-size:12px!important;line-height:18px!important;color:#b5d6cd!important}
-body.auth-ready #app #io-phase1-nav .nav-group-buttons{gap:0!important}
-body.auth-ready #app #io-phase1-nav button[aria-current=page]{background:#d7f4e9!important;color:#094638!important;box-shadow:none!important}
-body.auth-ready #app #io-phase1-nav button[aria-current=page] svg{color:inherit}
-body.auth-ready #app #io-phase1-nav button[aria-current=page]:focus-visible{outline-color:#075943}
-body.auth-ready #app .io-phase1-content section.active :is(.empty,.empty-state,.workspace-empty,.io-empty,.loading){
+body.auth-ready #io-phase1-sidebar #io-phase1-nav .io-phase1-nav-group{margin-bottom:10px!important;gap:2px!important}
+body.auth-ready #io-phase1-sidebar #io-phase1-nav .io-phase1-nav-group h3{margin:0 8px 2px!important;font-size:12px!important;line-height:18px!important;color:#b5d6cd!important}
+body.auth-ready #io-phase1-sidebar #io-phase1-nav .nav-group-buttons{gap:0!important}
+body.auth-ready #io-phase1-sidebar #io-phase1-nav button[aria-current=page]{background:#d7f4e9!important;color:#094638!important;box-shadow:none!important}
+body.auth-ready #io-phase1-sidebar #io-phase1-nav button[aria-current=page] svg{color:inherit}
+body.auth-ready #io-phase1-sidebar #io-phase1-nav button[aria-current=page]:focus-visible{outline-color:#075943}
+body.auth-ready #app .io-phase1-content section.active :is(.empty,.empty-state,.workspace-empty,.io-empty,.loading,[id$="List"]>p.muted:only-child){place-items:center start!important;
  min-height:0!important;padding:16px!important;background:#f4f8f7!important;border:0!important;border-radius:6px!important;text-align:left!important;color:#425d58!important;font-size:14px;line-height:21px
 }
 body.auth-ready #app .io-phase1-content section.active :is(.card,.workspace-card):not(.agenda-status>*){border-radius:8px!important;box-shadow:none!important}
@@ -192,7 +192,7 @@ body:has(#portalLogin) header h1{font-size:24px;line-height:30px}
 body #portalLogin{max-width:440px;margin-inline:auto;padding:24px}
 body #portalLogin input::placeholder{color:#526960}
 @media(min-width:801px){
- body.auth-ready #app #io-phase1-nav button[data-section]{height:auto!important;padding:6px 8px!important;min-height:32px!important}
+ body.auth-ready #io-phase1-sidebar #io-phase1-nav button[data-section]{height:auto!important;padding:6px 8px!important;min-height:32px!important}
  body.auth-ready #app .io-phase1-content section.active :is(.io-records,.io-leads-table) th{font-size:13px!important;font-weight:600}
 }
 @media(max-width:800px){
