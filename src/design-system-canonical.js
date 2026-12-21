@@ -98,7 +98,9 @@ body #app #agenda #agendaBoard:focus-visible{outline:2px solid #12556a;outline-o
 /* Navigation and workspace share one gutter, control scale and icon family. */
 body.auth-ready{--io-sidebar-width:220px;--io-gutter:28px;--io-color-brand:#096550;--io-color-brand-hover:#074e40;--io-color-focus:#08705c;--io-radius-control:6px;--io-line:#dbe5e3;--io-ink:#15352f;--io-muted:#506861;--io-paper:#f5f8f7;--io-content-max:1360px;background:var(--io-paper);font-size:14px}
 body.auth-ready #app,body.auth-ready .io-phase1-main{background:var(--io-paper)}
-body.auth-ready #io-phase1-sidebar{background:#103831;box-shadow:none;border:0;padding:0 8px 12px!important}
+:root{--io-brand-panel:#103831}
+body.auth-shell #auth{--io-color-brand-800:var(--io-brand-panel);--io-color-brand-700:#096550}
+body.auth-ready #io-phase1-sidebar{background:var(--io-brand-panel);box-shadow:none;border:0;padding:0 8px 12px!important}
 #io-phase1-sidebar .sidebar-logo{height:56px;flex:none;justify-content:center;overflow:hidden;padding:0!important;margin:0;border-bottom:1px solid #30544c}
 #io-phase1-sidebar .sidebar-logo img{width:160px;max-width:100%;max-height:52px;height:auto;flex:none;object-fit:contain}
 #io-phase1-nav.io-phase1-nav{display:block;width:100%!important;max-width:100%;min-width:0;border:0;margin:0;padding:12px 0;gap:0;scrollbar-width:thin;scrollbar-color:#487068 transparent}
