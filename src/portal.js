@@ -112,6 +112,22 @@ function createPortalRoutes({ supabase, readBody, error, failure, requestId, now
     // ISO client journey: same portal scope, enriched only with the persisted
     // implementation hierarchy. The previous route remains compatible; this
     // last declaration is the canonical response consumed by the remodeled UI.
+    ...Object.fromEntries(['GET','POST'].map(method=>[method+' /api/portal/implementations/:implementationId/journey',async(req,res,params)=>{
+      const id=params.implementationId;
+      if(!/^[a-f0-9-]{36}$/i.test(id))return error(res,400,'Identificador inválido.',requestId());
+      try {
+        const current=await requirePortal(req,res); if(!current)return;
+        const {organization_id,customer_id,role_key}=current.member;
+        if(role_key==='viewer'&&req.method==='POST')return error(res,403,'Somente leitura.',requestId());
+        const [allowed]=await supabase.table('implementations?id=eq.'+q(id)+'&organization_id=eq.'+q(organization_id)+'&customer_id=eq.'+q(customer_id)+'&select=id',{token:current.token});
+        if(!allowed)return error(res,404,'Implantação não encontrada.',requestId());
+        const data=method==='POST'?await readBody(req):null;
+        if(method==='POST'&&(!data?.state||!Number.isInteger(data.revision)||!text(data.comment,3000)))
+          return error(res,422,'Informe a ação e um comentário.',requestId());
+        const journey=await supabase.rpc('sgq_journey',{p_id:id,p_data:data},current.token);
+        return json(res,200,{journey});
+      }catch(cause){return failure(res,cause)}
+    }])),
     'GET /api/portal/implementations': async (req, res) => {
       const current = await requirePortal(req, res); if (!current) return;
       try {

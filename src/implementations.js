@@ -1,3 +1,4 @@
+import {summarize} from './governance.js';
 const q = (value) => encodeURIComponent(String(value));
 const text = (value, max = 180) => typeof value === 'string' && value.trim().length >= 2 && value.trim().length <= max;
 const statuses = new Set(['pending', 'in_progress', 'blocked', 'waiting_customer', 'completed', 'cancelled']);
@@ -175,6 +176,36 @@ function createImplementationRoutes({ supabase, requirePermission, requireOrgani
     }
   }
   return {
+    ...Object.fromEntries(['GET','POST'].map(method=>[method+' /api/implementations/:implementationId/governance',async(req,res,params)=>{
+      const id=params.implementationId;
+      if(!/^[a-f0-9-]{36}$/i.test(id))return error(res,400,'Identificador inválido.',requestId());
+      try {
+        const current=await requirePermission(req,res,req.method==='POST'?'implementations.manage':'implementations.read');
+        if(!current||!await requireOrganization(current,res))return;
+        const [imp]=await supabase.table('implementations?id=eq.'+q(id)+'&organization_id=eq.'+q(current.organization.id)+'&select=*',{token:current.token});
+        if(!await canAccessImplementation(current,imp))return error(res,404,'Implantação não encontrada.',requestId());
+        const data=method==='POST'?await readBody(req):null;
+        if(method==='POST'&&(!data?.kind||!text(data.comment,3000)||!/^[a-f0-9-]{36}$/i.test(data.request)))
+          return error(res,422,'Informe a ação e um comentário.',requestId());
+        const center=summarize(await supabase.rpc('sgq_center',{p_id:id,p:data},current.token));
+        return json(res,200,{center});
+      }catch(cause){return failure(res,cause)}
+    }])),
+    ...Object.fromEntries(['GET','POST'].map(method=>[method+' /api/implementations/:implementationId/journey',async(req,res,params)=>{
+      const id=params.implementationId;
+      if(!/^[a-f0-9-]{36}$/i.test(id))return error(res,400,'Identificador inválido.',requestId());
+      try {
+        const current=await requirePermission(req,res,req.method==='POST'?'implementations.manage':'implementations.read');
+        if(!current||!await requireOrganization(current,res))return;
+        const [imp]=await supabase.table('implementations?id=eq.'+q(id)+'&organization_id=eq.'+q(current.organization.id)+'&select=*',{token:current.token});
+        if(!await canAccessImplementation(current,imp))return error(res,404,'Implantação não encontrada.',requestId());
+        const data=method==='POST'?await readBody(req):null;
+        if(method==='POST'&&(!data?.state||!Number.isInteger(data.revision)||!text(data.comment,3000)))
+          return error(res,422,'Informe a ação e um comentário.',requestId());
+        const journey=await supabase.rpc('sgq_journey',{p_id:id,p_data:data},current.token);
+        return json(res,200,{journey});
+      }catch(cause){return failure(res,cause)}
+    }])),
     'GET /api/implementations/:implementationId/pre-audit-kit': async (req, res, params) => {
       const current = await requirePermission(req, res, 'implementations.read'); if (!current) return;
       const organization = await requireOrganization(current, res); if (!organization) return;
