@@ -165,4 +165,43 @@ body.auth-ready .io-phase1-topbar{display:flex;gap:16px;align-items:center;paddi
 #portalApp :is(td,th){white-space:normal;overflow-wrap:anywhere;text-align:left;padding:12px 8px}
 #portalApp td button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:640px){#portalApp .card{padding:12px}#portalApp :is(td,th){padding:8px 4px;font-size:13px}#portalApp button{min-height:44px}}
+
+/* Shared density and readable state surfaces */
+body.auth-ready #app #io-phase1-nav .io-phase1-nav-group{margin-bottom:10px!important;gap:2px!important}
+body.auth-ready #app #io-phase1-nav .io-phase1-nav-group h3{margin:0 8px 2px!important;font-size:12px!important;line-height:18px!important;color:#b5d6cd!important}
+body.auth-ready #app #io-phase1-nav .nav-group-buttons{gap:0!important}
+body.auth-ready #app #io-phase1-nav button[aria-current=page]{background:#d7f4e9!important;color:#094638!important;box-shadow:none!important}
+body.auth-ready #app #io-phase1-nav button[aria-current=page] svg{color:inherit}
+body.auth-ready #app #io-phase1-nav button[aria-current=page]:focus-visible{outline-color:#075943}
+body.auth-ready #app .io-phase1-content section.active :is(.empty,.empty-state,.workspace-empty,.io-empty,.loading){
+ min-height:0!important;padding:16px!important;background:#f4f8f7!important;border:0!important;border-radius:6px!important;text-align:left!important;color:#425d58!important;font-size:14px;line-height:21px
+}
+body.auth-ready #app .io-phase1-content section.active :is(.card,.workspace-card):not(.agenda-status>*){border-radius:8px!important;box-shadow:none!important}
+body.auth-ready #app #account .io-page-header{margin:0 0 16px!important}
+body.auth-ready #app #account .io-page-header p{margin-bottom:0!important}
+body.auth-ready #app #account .io-account-grid{margin:0 0 20px!important;border:1px solid var(--io-line);border-radius:8px}
+body.auth-ready #app #account button.io-account-card{padding:12px 16px!important;gap:4px 8px!important;min-height:0!important}
+body.auth-ready #app #account button.io-account-card strong{font-size:24px!important;line-height:28px}
+body.auth-ready #app #account .io-overview>section{background:white;border:1px solid var(--io-line);border-radius:8px;padding:16px;min-width:0}
+body.auth-ready #app #account .io-overview{gap:16px;align-items:start}
+body.auth-ready #app #account .io-overview h2{font-size:17px;margin-bottom:8px}
+body.auth-ready #app :is(input,textarea)::placeholder,body.auth-shell #auth input::placeholder{color:#566e68!important;opacity:1}
+body.auth-ready #app .io-phase1-content :is(button,summary,select,input,a):focus-visible{outline:2px solid #106755;outline-offset:2px}
+body:has(#portalLogin) header{border-bottom:1px solid #ccdcd7;padding:20px}
+body:has(#portalLogin) header h1{font-size:24px;line-height:30px}
+body #portalLogin{max-width:440px;margin-inline:auto;padding:24px}
+body #portalLogin input::placeholder{color:#526960}
+@media(min-width:801px){
+ body.auth-ready #app #io-phase1-nav button[data-section]{height:auto!important;padding:6px 8px!important;min-height:32px!important}
+ body.auth-ready #app .io-phase1-content section.active :is(.io-records,.io-leads-table) th{font-size:13px!important;font-weight:600}
+}
+@media(max-width:800px){
+ body.auth-shell #auth.auth-screen .auth-copy{display:none!important}
+ body.auth-shell #auth.auth-screen .auth-brand{padding:16px!important;min-height:72px!important;justify-content:center!important}
+ body.auth-shell #auth.auth-screen form#login{box-shadow:none!important;padding:20px!important;margin-top:20px!important}
+ body.auth-shell #auth.auth-screen form#login .phase1-auth-heading{font-size:22px!important;line-height:28px!important}
+ body.auth-ready #app .io-phase1-content .io-heading-row:has(.iso-actions,.io-entry-bar){margin-bottom:12px}
+ body.auth-ready #app #account .io-overview>section{padding:12px}
+ body.auth-ready #app #account .io-schedule li{overflow-wrap:anywhere}
+}
 </style>`;
