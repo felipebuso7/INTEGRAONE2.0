@@ -14,7 +14,7 @@ export const spatialRuntimePatch = `<script>
     trainings: 'Treinamentos',
     allocations: 'Alocações',
     measurements: 'Medições e BM',
-    standards: 'Normas e modelos',
+    standards: 'Modelos de normas',
     implementations: 'Implantações ISO',
     members: 'Usuários'
   };

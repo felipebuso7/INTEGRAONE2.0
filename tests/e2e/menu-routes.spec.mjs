@@ -19,7 +19,7 @@ const routes = [
   ['documents', '#documents', 'Documentos ISO'],
   ['training', '#trainings', 'Jornadas de treinamento'],
   ['allocations', '#allocations', 'Aloca'],
-  ['standards', '#standards', 'Normas e modelos'],
+  ['standards', '#standards', 'Modelos de normas'],
   ['implementations', '#implementations', 'Implantações ISO'],
   ['measurements', '#measurements', 'Medições'],
   ['organization', '#organization', 'Ambiente da empresa'],

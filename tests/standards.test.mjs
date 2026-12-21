@@ -35,7 +35,7 @@ test('normas têm autorização, tenant derivado e rotas persistentes', () => {
 });
 
 test('interface de normas oferece listagem, criação e visualização hierárquica', () => {
-  for (const text of ['Normas e modelos', 'standardCreate', 'standardSearch', 'Estrutura hierárquica', 'Adicionar fase']) assert.match(ui, new RegExp(text));
+  for (const text of ['Modelos de normas', 'standardCreate', 'standardSearch', 'Estrutura hierárquica', 'Adicionar fase']) assert.match(ui, new RegExp(text));
   for (const field of ['standard-version', 'standard-status', 'standard-valid-from']) assert.match(ui, new RegExp(field));
 });
 

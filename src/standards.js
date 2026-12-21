@@ -73,6 +73,11 @@ function createStandardsRoutes({ supabase, requirePermission, requireOrganizatio
   }
   async function canManage(req, res) { return requirePermission(req, res, 'standards.manage'); }
   async function validateNodeMetadata(current, body) {
+    if (Object.hasOwn(body, 'default_responsible_user_id')) {
+      if (Object.hasOwn(body, 'defaultResponsibleUserId') && body.defaultResponsibleUserId !== body.default_responsible_user_id)
+        throw Object.assign(new Error('Informe apenas um responsável padrão.'), { status: 400 });
+      body.defaultResponsibleUserId = body.default_responsible_user_id;
+    }
     if (body.defaultResponsibleUserId) {
       const members = await supabase.table(`organization_members?organization_id=eq.${qp(current.organization.id)}&user_id=eq.${qp(body.defaultResponsibleUserId)}&status=eq.active&select=user_id`, { token: current.token });
       if (!members[0]) throw Object.assign(new Error('O responsável padrão deve ser um usuário ativo da organização.'), { status: 400 });
@@ -116,7 +121,7 @@ function createStandardsRoutes({ supabase, requirePermission, requireOrganizatio
     await validateNodeMetadata(current, body);
     const requestedOrder = body.sortOrder === undefined ? null : positiveInt(body.sortOrder);
     const patch = { [type === 'phases' ? 'name' : 'title']: name.trim(), updated_by: current.user.id, updated_at: now() };
-    for (const key of ['description', 'code', 'default_responsible_user_id']) if (body[key] !== undefined) patch[key] = body[key] || null;
+    for (const key of ['description', 'code']) if (body[key] !== undefined) patch[key] = body[key] || null;
     if(body.defaultResponsibleUserId!==undefined)patch.default_responsible_user_id=body.defaultResponsibleUserId||null;
     if (requestedOrder !== null && requestedOrder !== Number(existing.sort_order)) {
       const parent = NODE_TYPES[type].parentField;

@@ -350,12 +350,12 @@ export const phase1ShellScript = `<script>
     ['Clientes', 'customers', 'building'], ['Contratos', 'contracts', 'file'], ['Portal do cliente', 'portal', 'shield']]],
     ['Serviços e catálogo', [['Catálogo e LPU', 'lpu', 'box'], ['Serviços contratados', 'serviceOperations', 'layers']]],
     ['Operação', [['Projetos e tarefas', 'projects', 'folder'], ['Agenda e ritos', 'agenda', 'calendar'], ['Documentos/GED', 'documents', 'folder'], ['Treinamentos', 'trainings', 'book'], ['Alocações', 'allocations', 'users']]],
-    ['Gestão ISO', [['Normas e modelos', 'standards', 'book'], ['Implantações ISO', 'implementations', 'layers']]],
+    ['Gestão ISO', [['Modelos de normas', 'standards', 'book'], ['Implantações ISO', 'implementations', 'layers']]],
     ['Financeiro', [['Medições e BM', 'measurements', 'chart']]],
     ['Administração', [['Organização', 'organization', 'building'], ['Usuários', 'members', 'users'], ['Perfis e permissões', 'roles', 'lock'], ['Identidade visual', 'branding', 'palette'], ['Segurança', 'security', 'shield'], ['Auditoria', 'auditAdmin', 'history']]]
   ];
   const icon = (name) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (paths[name] || paths.grid) + '"></path></svg>';
-  const label = (key, fallback) => ({ account: 'Dashboard', leads: 'Leads', customers: 'Clientes', contracts: 'Contratos', lpu: 'Catálogo e LPU', serviceOperations: 'Serviços contratados', projects: 'Projetos e tarefas', agenda: 'Agenda e ritos', documents: 'Documentos', training: 'Treinamentos', trainings: 'Treinamentos', allocations: 'Alocações', measurements: 'Medições e BM', standards: 'Normas e modelos', implementations: 'Implantações ISO', portal: 'Portal do cliente', organization: 'Ambiente da empresa', members: 'Usuários e acesso', roles: 'Perfis e permissões', branding: 'Identidade visual', security: 'Segurança', auditAdmin: 'Auditoria' }[key] || fallback);
+  const label = (key, fallback) => ({ account: 'Dashboard', leads: 'Leads', customers: 'Clientes', contracts: 'Contratos', lpu: 'Catálogo e LPU', serviceOperations: 'Serviços contratados', projects: 'Projetos e tarefas', agenda: 'Agenda e ritos', documents: 'Documentos', training: 'Treinamentos', trainings: 'Treinamentos', allocations: 'Alocações', measurements: 'Medições e BM', standards: 'Modelos de normas', implementations: 'Implantações ISO', portal: 'Portal do cliente', organization: 'Ambiente da empresa', members: 'Usuários e acesso', roles: 'Perfis e permissões', branding: 'Identidade visual', security: 'Segurança', auditAdmin: 'Auditoria' }[key] || fallback);
   const boot = async () => {
     const app = document.querySelector('#app');
     const nav = document.querySelector('#nav, nav');
