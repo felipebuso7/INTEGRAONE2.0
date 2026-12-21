@@ -20,7 +20,10 @@ export const contractsCustomerFixScript = String.raw`<script id="integral-contra
     createButton.className = 'io-button';
     createButton.textContent = 'Novo contrato';
     createButton.setAttribute('aria-label', 'Criar novo contrato');
-    heading?.after(createButton);
+    const actionBar=document.createElement('div');
+    actionBar.className='io-entry-bar';
+    actionBar.append(createButton);
+    listCard?.before(actionBar);
     const breadcrumb = document.createElement('p');
     breadcrumb.className = 'muted contract-form-breadcrumb';
     breadcrumb.textContent = 'Contratos / Novo contrato';
@@ -35,6 +38,7 @@ export const contractsCustomerFixScript = String.raw`<script id="integral-contra
       list.scrollIntoView?.({ block: 'start' });
     };
     const showForm = () => {
+      if(!form.dataset.ioDirty)void loadCustomers();
       if (listCard) listCard.hidden = true;
       if (formCard) formCard.hidden = false;
       if (q('#contractDetail')) q('#contractDetail').hidden = true;
@@ -43,7 +47,17 @@ export const contractsCustomerFixScript = String.raw`<script id="integral-contra
       form.querySelector('[name="customerId"]')?.focus();
     };
     createButton.addEventListener('click', showForm);
-    q('#cancelContract')?.addEventListener('click', showList);
+    const cancel=q('#cancelContract');
+    if(cancel){
+      cancel.textContent='Cancelar';
+      cancel.addEventListener('click',event=>{
+        if(!window.ioForms.discard(form)){event.stopImmediatePropagation();return}
+        showList();createButton.focus();
+      },true);
+    }
+    const permission=()=>{actionBar.hidden=!window.__ioSession?.permissions?.includes('contracts.manage')};
+    window.addEventListener('integralone:authenticated',permission);
+    permission();
     section.addEventListener('contract:list', showList);
     const message = q('#contractMessage');
     if (message) new MutationObserver(() => {
@@ -134,11 +148,11 @@ export const contractsCustomerFixScript = String.raw`<script id="integral-contra
       label.insertBefore(state, select);
       search.addEventListener('input', renderOptions);
     }
-    if (!loaded) loadCustomers();
+    if (!loaded && window.__ioBootstrapReady)void loadCustomers();
   };
 
   document.addEventListener('click', (event) => {
-    if (event.target.closest?.('nav button[data-section="contracts"]')) window.setTimeout(() => { boot(); loadCustomers(); }, 350);
+    if (event.target.closest?.('nav button[data-section="contracts"]') && !loaded) boot();
   }, true);
   window.addEventListener('integralone:authenticated', () => window.setTimeout(boot, 100), { once: true });
   window.setTimeout(boot, 100);

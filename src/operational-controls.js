@@ -179,11 +179,136 @@ body #app .iso-history time{color:#405c68;font-variant-numeric:tabular-nums}
  }
  window.addEventListener('integralone:section-open',e=>prepare(e.detail));
  window.addEventListener('integralone:authenticated',()=>Object.keys(journey).forEach(prepare));
- const hosts='#serviceExecutionList,#customerList,#contactList,#projectList,#contractList,#trainingList,#serviceOperationList,#measurementList,#catalogServiceList,#catalogPriceList,#catalogCategoryList,#catalogContractedList,#standardList,#allocationList,#membersList,#implementationList,#documentsList';
+ // Preserve module handlers, values and permission-controlled visibility.
+ const creation = {
+   projectCreate:'Novo projeto',trainingCreate:'Novo treinamento',measurementCreate:'Nova medição',
+   serviceOperationCreate:'Nova execução',catalogCategoryCreate:'Nova categoria',
+   catalogServiceCreate:'Novo serviço',catalogModelCreate:'Novo modelo de execução',
+   allocationManagementForm:'Nova alocação',memberAdd:'Associar usuário'
+ };
+ const entryPermission={
+   projectCreate:'projects.manage',trainingCreate:'training.manage',measurementCreate:'measurements.manage',
+   serviceOperationCreate:'service_operations.manage',catalogCategoryCreate:'catalog.services.create',
+   catalogServiceCreate:'catalog.services.create',catalogModelCreate:'catalog.execution_models.manage',
+   allocationManagementForm:'allocation.manage',memberAdd:'members.manage'
+ };
+ const filters={
+   customerSearch:'Cliente',contractSearch:'Número do contrato',contractStatus:'Status',
+   projectSearch:'Projeto',projectStatus:'Status',serviceOperationModel:'Modelo de execução',
+   serviceOperationSearch:'Execução',documentSearch:'Documento',documentStatus:'Status',
+   trainingSearch:'Treinamento',implementationSearch:'Implantação',implementationStatus:'Status',
+   measurementStatus:'Status',memberSearch:'Nome ou e-mail',memberStatusFilter:'Status'
+ };
+ function filterLabel(field){
+   if(field.labels?.length || field.closest('form'))return;
+   const label=document.createElement('label');
+   label.className='io-filter-field';
+   label.htmlFor=field.id;
+   label.textContent=filters[field.id];
+   field.parentElement.classList.add('io-filter-line');
+   field.before(label);
+   label.append(field);
+ }
+ function creationPanel(form){
+   if(form.dataset.ioEntry)return;
+   const panel=form.closest('.card,.workspace-card');
+   if(!panel)return;
+   form.dataset.ioEntry='true';
+   const allocation=form.id==='allocationManagementForm';
+   const heading=panel.querySelector(':scope > h2,:scope > h3');
+   const trigger=document.createElement('button');
+   trigger.type='button';trigger.className='io-create-toggle';
+   trigger.textContent=creation[form.id];
+   const area=document.createElement('div');
+   area.className='io-entry-body';area.id=form.id+'Body';
+   trigger.setAttribute('aria-controls',area.id);
+   const slot=document.createElement('div');
+   slot.className='io-entry-bar';
+   slot.append(trigger);
+   if(allocation){
+     const intro=panel.querySelector(':scope > div:first-child');
+     if(intro)area.append(intro);
+     form.before(slot);
+   }else{
+     panel.classList.add('io-entry-panel');
+     panel.prepend(slot);
+   }
+   form.before(area);
+   if(heading&&!allocation)area.append(heading);
+   if(form.id==='memberAdd'){const note=panel.querySelector(':scope > p.muted');if(note)area.append(note)}
+   const help=panel.querySelector(':scope > .workspace-help');
+   if(help)area.append(help);
+   area.append(form);
+   const cancel=document.createElement('button');
+   cancel.type='button';cancel.className='secondary io-entry-cancel';cancel.textContent='Cancelar';
+   const submit=form.querySelector('button[type=submit],button:not([type])');
+   if(submit){
+     const footer=document.createElement('div');footer.className='io-entry-actions';
+     submit.before(footer);footer.append(submit,cancel);
+   }else area.append(cancel);
+   function setOpen(open){
+     area.hidden=!open;
+     trigger.setAttribute('aria-expanded',String(open));
+     trigger.hidden=open;
+     if(open)form.querySelector('input:not([type=hidden]):not(:disabled),select:not(:disabled),textarea:not(:disabled)')?.focus();
+   }
+   function close(){
+     if(!discard(form))return;
+     form.reset();
+     if(allocation)form.querySelector('#allocationManagementCustomer')?.dispatchEvent(new Event('change'));
+     setOpen(false);trigger.focus();
+   }
+   const syncPermission=()=>{
+     const allowed=window.__ioSession?.permissions?.includes(entryPermission[form.id]);
+     trigger.disabled=!allowed;
+     if(!allowed)setOpen(false);
+     slot.hidden=!allowed;
+   };
+   setOpen(false);
+   syncPermission();
+   window.addEventListener('integralone:authenticated',syncPermission);
+   trigger.onclick=()=>setOpen(true);
+   cancel.onclick=close;
+   area.addEventListener('keydown',event=>{
+     if(event.key==='Escape'&&!event.defaultPrevented&&!event.target.matches('select')){
+       event.preventDefault();close();
+     }
+   });
+ }
+ // Keep the original buttons and their permission checks when aligning page actions.
+ function alignActions(section){
+   if(!section||section.id==='catalogWorkspace')return;
+   const row=section.querySelector(':scope > .io-heading-row');
+   if(!row)return;
+   const bar=section.querySelector('.iso-actions,.io-entry-bar');
+   if(!bar||bar.parentNode===row)return;
+   row.append(bar);
+   const shortcut=section.querySelector('[data-model-shortcut]');
+   if(shortcut)bar.before(shortcut);
+ }
+ window.addEventListener('integralone:section-open',event=>{
+   requestAnimationFrame(()=>alignActions(document.getElementById(event.detail)));
+ });
+ const targets=Object.keys({...filters,...creation}).map(id=>'#'+id).join(',');
+ function prepareFields(root){
+   const apply=el=>creation[el.id]?creationPanel(el):filterLabel(el);
+   if(root.matches(targets))apply(root);
+   root.querySelectorAll(targets).forEach(apply);
+ }
+ const hosts='#auditAdminList,#serviceExecutionList,#customerList,#contactList,#projectList,#contractList,#trainingList,#serviceOperationList,#measurementList,#catalogServiceList,#catalogPriceList,#catalogCategoryList,#catalogContractedList,#standardList,#allocationList,#membersList,#implementationList,#documentsList';
  const collator=new Intl.Collator('pt-BR',{numeric:true,sensitivity:'base'});
  const fold=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  function enhance(table){
    const host=table.closest(hosts);
+   if(host?.id==='membersList' && !table.matches('.io-records')){
+     const [head,...members]=table.rows;if(!head)return;
+     table.classList.add('io-records','io-editable');
+     for(const row of members)for(const cell of row.cells){
+       const label=head.cells[cell.cellIndex]?.textContent||'';cell.dataset.caption=label;
+       const control=cell.querySelector('select,button');if(control)control.setAttribute('aria-label',(control.tagName==='SELECT'?label:control.textContent)+' de '+row.cells[0].textContent);
+     }
+     return;
+   }
    if(!host||table.matches('.io-records')||table.closest('form')||table.querySelector('input,select,textarea,[colspan],th button'))return;
    const [head,...rows]=table.rows;
    if(!head?.querySelector('th')||(!rows.length&&!table.dataset.emptyMessage)||rows.some(r=>r.cells.length!==head.cells.length))return;
@@ -196,11 +321,31 @@ body #app .iso-history time{color:#405c68;font-variant-numeric:tabular-nums}
    const search=tools.querySelector('input'),filter=tools.querySelector('select'),count=tools.querySelector('span');
    const [prev,next]=tools.querySelectorAll('button');
    table.parentNode.insertBefore(tools,table);
-   const existingSearch=host.parentElement.querySelector('input[type=search]:not(.io-list-tools input),#standard-search,#implementationSearch,#documentSearch');
-   if(existingSearch&&host.parentElement.querySelectorAll('table').length===1)search.parentNode.remove();
+   const container=host.closest('.card,.workspace-card')||host.parentElement;
+   const existingSearch=container.querySelector('input[id$=Search],input[type=search]:not(.io-list-tools input),#standard-search,#implementationSearch,#documentSearch');
+   if(existingSearch&&container.querySelectorAll('table').length===1)search.parentNode.remove();
    const value=(row,i)=>row.cells[i].textContent.trim();
-   if(!rows.length||status<0||host.parentElement.querySelector('#implementationStatus,#documentStatus'))filter.parentNode.remove();
+   if(!rows.length||status<0||container.querySelector('select[id$=Status],#memberStatusFilter'))filter.parentNode.remove();
    else for(const label of new Set(rows.map(row=>value(row,status)).filter(Boolean)))filter.add(new Option(label,label));
+   const line=container.querySelector('.io-filter-line');
+   if(line&&existingSearch&&filter.parentNode&&container.querySelectorAll('table').length===1){
+     line.querySelector('[data-list-filter]')?.remove();
+     const field=filter.parentNode;
+     field.dataset.listFilter='';
+     line.insertBefore(field,line.querySelector(':scope>button'));
+     field.dataset.owner=host.id;
+   }
+   const order=document.createElement('select');
+   const sortLabel=document.createElement('label');
+   sortLabel.className='io-mobile-order';sortLabel.textContent='Ordenar por';
+   order.add(new Option('Selecione uma coluna',''));
+   sortLabel.append(order);
+   order.options[0].disabled=true;
+   order.onchange=()=>{
+     if(!order.value)return;
+     const [col,dir]=order.value.split(':');
+     sortBy(Number(col),dir==='ascending');
+   };
    let page=0,sort=-1,ascending=true;
    const size=15;
    const numeric=labels.map(t=>/valor|preço|total|quantidade|saldo|parcela|custo/i.test(t));
@@ -210,7 +355,7 @@ body #app .iso-history time{color:#405c68;font-variant-numeric:tabular-nums}
      const pages=Math.ceil(matches.length/size);
      const shown=new Set(matches.slice(page*size,page*size+size));
      for(const r of rows)r.hidden=!shown.has(r);
-     count.textContent=!rows.length&&!query?table.dataset.emptyMessage:pages?matches.length+' registros · Página '+(page+1)+' de '+pages:'Nenhum resultado. Revise a busca ou o filtro.';
+     count.textContent=!rows.length&&!query?table.dataset.emptyMessage:pages?matches.length+(matches.length===1?' registro':' registros')+(pages>1?' · Página '+(page+1)+' de '+pages:''):'Nenhum resultado. Revise a busca ou o filtro.';
      prev.disabled=!page;next.disabled=page+1>=pages;
      prev.hidden=next.hidden=pages<=1;
    }
@@ -224,25 +369,41 @@ body #app .iso-history time{color:#405c68;font-variant-numeric:tabular-nums}
      button.type='button';button.className='io-sort';button.textContent=label;
      button.setAttribute('aria-label','Ordenar por '+label);
      th.replaceChildren(button);
-     button.onclick=()=>{
-       ascending=sort!==i||!ascending;sort=i;
-       for(const cell of head.cells){cell.removeAttribute('aria-sort');const b=cell.querySelector('.io-sort');if(b)b.textContent=labels[cell.cellIndex]}
-       th.setAttribute('aria-sort',ascending?'ascending':'descending');
-       button.textContent=label+(ascending?' ↑':' ↓');
-       const key=r=>value(r,i).replace(/^(\d\d)\/(\d\d)\/(\d{4})/,'$3-$2-$1');
-       const number=r=>Number(key(r).replace(/[^0-9,-]/g,'').replace(',','.'));
-       rows.sort((a,b)=>(ascending?1:-1)*((numeric[i]&&number(a)-number(b))||collator.compare(key(a),key(b))));
-       if(rows.length)rows[0].parentNode.append(...rows);page=0;update();
-     };
+     order.add(new Option(label+' · crescente',i+':ascending'));
+     order.add(new Option(label+' · decrescente',i+':descending'));
+     button.onclick=()=>sortBy(i,sort!==i||!ascending);
    });
+   function sortBy(i,ascendingOrder){
+     const th=head.cells[i],button=th.querySelector('.io-sort'),label=labels[i];
+     ascending=ascendingOrder;
+     sort=i;
+     for(const cell of head.cells){cell.removeAttribute('aria-sort');const b=cell.querySelector('.io-sort');if(b)b.textContent=labels[cell.cellIndex]}
+     order.value=i+':'+(ascending?'ascending':'descending');
+     th.setAttribute('aria-sort',ascending?'ascending':'descending');
+     button.textContent=label+(ascending?' ↑':' ↓');
+     const key=r=>value(r,i).replace(/^(\d\d)\/(\d\d)\/(\d{4})/,'$3-$2-$1');
+     const number=r=>Number(key(r).replace(/[^0-9,-]/g,'').replace(',','.'));
+     rows.sort((a,b)=>(ascending?1:-1)*((numeric[i]&&number(a)-number(b))||collator.compare(key(a),key(b))));
+     if(rows.length)rows[0].parentNode.append(...rows);page=0;update();
+   }
+   if(order.options.length>1)tools.insertBefore(sortLabel,prev);
    update();
  }
  document.addEventListener('DOMContentLoaded',()=>{
    const root=document.querySelector('#app');if(!root)return;
+   prepareFields(root);
    root.querySelectorAll('table').forEach(enhance);
    new MutationObserver(records=>{
+     for(const record of records){
+       if(record.target.matches?.(hosts)&&!record.target.querySelector('table.io-records')){
+         const container=record.target.closest('.card,.workspace-card')||record.target.parentElement;
+         container?.querySelector('[data-list-filter][data-owner="'+record.target.id+'"]')?.remove();
+       }
+     }
      for(const record of records)for(const node of record.addedNodes){
        if(node.nodeType!==1)continue;
+       if(node.matches('.io-heading-row,.iso-actions,.io-entry-bar'))alignActions(node.closest('section'));
+       if(!node.matches('tr,td,th,option,button,svg,path'))prepareFields(node);
        if(node.matches('table'))enhance(node);
        else if(node.childElementCount&&!node.matches('tr'))node.querySelectorAll('table').forEach(enhance);
      }

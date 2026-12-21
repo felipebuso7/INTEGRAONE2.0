@@ -18,9 +18,9 @@ async function load(force=false){if(window.__ioBootstrapLoading&&!force)return;i
 async function loadOrgs(signal){const target=q('#orgList');if(!target)return;target.innerHTML='<p class="loading">Carregando organizações…</p>';try{const b=await api('/api/organizations',{signal});window.__ioOrganizations=b.organizations||[];window.__ioActiveOrganizationId=session?.organization?.id||null;target.replaceChildren();
 for(const org of b.organizations){
   const row=document.createElement('div');row.className='row';
-  const name=document.createElement('span');name.textContent=org.name+' · '+org.role;
+  const name=document.createElement('span');name.textContent=org.name+' · '+({admin:'Administrador',organization_admin:'Administrador da organização',manager:'Gestor',commercial:'Comercial',finance:'Financeiro',operational:'Operacional',consultant:'Consultor',auditor:'Auditor',viewer:'Visualizador',client:'Cliente',client_viewer:'Cliente',project_manager:'Gestor de projetos'}[org.role]||'Acesso autorizado');
   const action=document.createElement('button');action.type='button';action.className='secondary';action.dataset.org=org.id;
-  action.disabled=org.id===window.__ioActiveOrganizationId;action.textContent=action.disabled?'Ambiente ativo':'Tornar ativa';
+  action.disabled=org.id===window.__ioActiveOrganizationId;action.textContent=action.disabled?'Ambiente ativo':'Trocar ambiente';
   row.append(name,action);target.append(row);
 }
 if(!b.organizations.length)target.textContent='Nenhuma organização cadastrada.';
@@ -40,7 +40,27 @@ function renderPermissionSummary(target,permissions){
    const value=groups.get(area);
    value.textContent+=(value.textContent?', ':'')+(verbs[verb]||verb.replaceAll('_',' '));
  }
- if(groups.size)target.replaceChildren(list);
+ if(groups.size){
+   const tools=document.createElement('div'),summary=document.createElement('p');
+   tools.className='io-filter-line';
+   tools.innerHTML='<label>Buscar permissão<input type="search" placeholder="Área ou ação"></label><label>Ação<select><option value="">Todas</option></select></label>';
+   const select=tools.querySelector('select'),search=tools.querySelector('input');
+   const actions=new Set();
+   for(const value of groups.values())for(const action of value.textContent.split(', '))actions.add(action);
+   for(const action of [...actions].sort())select.add(new Option(action,action));
+   const normalize=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+   search.oninput=select.onchange=()=>{
+     let count=0;
+     for(const value of groups.values()){
+       const label=value.previousElementSibling;
+       const match=normalize(label.textContent+' '+value.textContent).includes(normalize(search.value))&&(!select.value||value.textContent.split(', ').includes(select.value));
+       label.hidden=value.hidden=!match;
+       if(match)count++;
+     }
+     summary.textContent=count?'':'Nenhuma permissão encontrada. Revise a busca ou a ação.';
+   };
+   target.replaceChildren(tools,summary,list);
+ }
  else target.textContent='Nenhuma permissão atribuída neste ambiente.';
 }
 async function loadPermissions(signal){const target=q('#permissions');if(!target){applyNavigation();return}target.textContent='Carregando permissões…';try{const b=await api('/api/permissions',{signal});const role=session?.organization?.role;session.permissions=b.roles?.[role]||b.roles?.[role==='organization_admin'?'admin':role]||session.permissions||[];renderPermissionSummary(target,session.permissions);applyNavigation()}catch(e){if(e?.name==='AbortError'){if(signal)throw e;return}target.textContent='Não foi possível carregar as permissões. Abra esta tela novamente para tentar outra vez.';if(signal)throw e}}

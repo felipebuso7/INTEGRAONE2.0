@@ -27,7 +27,7 @@ test('termos de parcelas e medições são aditivos e calculados na transação'
 });
 
 test('interface permite criar, listar, visualizar, editar via API e arquivar', () => {
-  for (const marker of ['Contratos básicos', 'Novo contrato', 'Adicionar serviço', 'Detalhes', 'Arquivar', '/api/contracts']) assert.match(ui, new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  for (const marker of ['Consulte vigências e serviços por contrato', 'Novo contrato', 'Adicionar serviço', 'Detalhes', 'Arquivar', '/api/contracts']) assert.match(ui, new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   for (const marker of ['status=active', 'Carregando clientes', 'Nenhum cliente ativo cadastrado', 'Cadastrar cliente', 'contractCustomerSearch']) assert.match(uiFix, new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
 });
 
