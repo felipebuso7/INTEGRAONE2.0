@@ -66,7 +66,7 @@ test('cadastro administrativo expõe metadados do modelo, itens completos e prot
 
 test('serviço ISO aplicado ao contrato cria implantação versionada automaticamente', () => {
   for (const marker of ['services_standard_fk', 'validate_service_standard_link', 'create_service_with_history_and_standard', 'update_service_with_history_and_standard', 'create_implementation_for_iso_contract_item', 'contract_items_auto_standard_implementation', 'create_implementation_from_standard_with_contract', 'standard_id']) assert.match(autoApplicationMigration, new RegExp(marker.replace(/[.*+?^${}()|[\\]\\]/g, '\\\\$&')));
-  assert.match(server, /create_service_with_history_and_standard/);
+  assert.match(server, /create_service_with_execution_version/);
   assert.match(server, /p_standard_id/);
   assert.match(autoApplicationMigration, /after insert on public\.contract_items/);
   assert.match(autoApplicationMigration, /v_contract\.customer_id/);
