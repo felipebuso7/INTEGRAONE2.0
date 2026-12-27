@@ -106,3 +106,5 @@ export function id() { return randomUUID(); }
 export function sha256(value) { return createHash('sha256').update(value).digest('hex'); }
 export function now() { return new Date().toISOString(); }
 export function slugify(value) { return value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+
+for(const role of ['admin','manager','auditor']) PERMISSIONS[role].push('audit.read');

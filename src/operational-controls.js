@@ -295,7 +295,7 @@ body #app .iso-history time{color:#405c68;font-variant-numeric:tabular-nums}
    if(root.matches(targets))apply(root);
    root.querySelectorAll(targets).forEach(apply);
  }
- const hosts='#auditAdminList,#serviceExecutionList,#customerList,#contactList,#projectList,#contractList,#trainingList,#serviceOperationList,#measurementList,#catalogServiceList,#catalogPriceList,#catalogCategoryList,#catalogContractedList,#standardList,#allocationList,#membersList,#implementationList,#documentsList';
+ const hosts='#serviceExecutionList,#customerList,#contactList,#projectList,#contractList,#trainingList,#serviceOperationList,#measurementList,#catalogServiceList,#catalogPriceList,#catalogCategoryList,#catalogContractedList,#standardList,#allocationList,#membersList,#implementationList,#documentsList';
  const collator=new Intl.Collator('pt-BR',{numeric:true,sensitivity:'base'});
  const fold=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  function enhance(table){

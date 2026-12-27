@@ -22,3 +22,16 @@ test('Evidência vencida e impedimento crítico prevalecem sobre avaliação pos
  assert.equal(g.clauses['4'],'Vermelho')
  assert.equal(g.metrics[2].percent,0)
 })
+
+test('Conformidade usa todo o escopo e exige evidência vigente',()=>{
+ const g=summarize({items:[{id:1},{id:2},{id:3},{id:4}],files:[
+  {item:1,status:'approved'},{item:2,status:'approved',expires:'2000-01-01'}
+ ],history:[
+  {kind:'assessment',item:1,data:{result:'yes'}},{kind:'assessment',item:2,data:{result:'yes'}},
+  {kind:'approval',item:4,data:{result:'na'}}
+ ]})
+ assert.equal(g.metrics[4].denominator,3)
+ assert.equal(g.metrics[4].numerator,2)
+ assert.equal(g.metrics[5].numerator,1)
+ assert.equal(g.metrics[5].percent,33.3)
+})

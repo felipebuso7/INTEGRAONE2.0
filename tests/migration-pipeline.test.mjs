@@ -7,6 +7,7 @@ test('inventário canônico encontra todas as migrations numeradas sem duplicida
   const inventory = await loadMigrationInventory();
   assert.equal(inventory.migrations[0].version, '001');
   assert.equal(inventory.migrations.at(-1).version, String(inventory.migrations.length).padStart(3, '0'));
+  for (const version of ['114','115','118','119']) assert.ok(inventory.migrations.some(row => row.version === version), version);
   assert.ok(inventory.migrations.length >= 64);
   assert.deepEqual(inventory.duplicates, []);
   assert.deepEqual(inventory.migrations.filter((row) => row.destructive), []);

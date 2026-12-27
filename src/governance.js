@@ -30,15 +30,15 @@ export function governance(data, now = new Date()) {
   const order=['Não aplicável','Verde','Cinza','Amarelo','Vermelho']
   for(const r of rows)if(!(r.clause in clauses)||order.indexOf(r.light)>order.indexOf(clauses[r.clause]))clauses[r.clause]=r.light
   const scope=rows.filter(r=>r.result!=='na'),rated=scope.filter(r=>['yes','partial','no'].includes(r.result))
-  const yes=rated.filter(r=>r.result==='yes')
-  const due=rites.filter(r=>new Date(r.due)<=now)
+  const yes=rated.filter(r=>r.light==='Verde')
+  const due=rites.filter(r=>r.due&&new Date(r.due)<=now&&!['cancelled','archived'].includes(r.status))
   const ratio=(name,a,b)=>({name,numerator:a.length,denominator:b.length,percent:b.length?Math.round(1000*a.length/b.length)/10:null,records:a,base:b})
   const metrics=[
     ratio('Tarefas obrigatórias concluídas',tasks.filter(t=>t.status==='done'),tasks),
-    ratio('Conformes entre avaliados',yes,rated),
+    ratio('Validados entre avaliados',yes,rated),
     ratio('Evidências válidas e aprovadas',evidence.filter(e=>e.valid),evidence),
     ratio('Ritos realizados no prazo',due.filter(r=>r.finished&&new Date(r.finished)<=new Date(r.due)),due),
-    ratio('Cobertura de avaliação',rated,scope),ratio('Conformes no escopo',yes,scope),
+    ratio('Cobertura de avaliação',rated,scope),ratio('Conformidade validada no escopo',yes,scope),
     ratio('Requisitos com evidência vigente fora da janela de revisão',scope.filter(r=>r.covered),scope)]
   const groups={
     'Sem avaliação':scope.filter(r=>!rated.includes(r)),

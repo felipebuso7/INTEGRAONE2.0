@@ -1,3 +1,5 @@
+import { auditPlanPdf } from './iso-audit-pdf.js';
+import { consultantOverview } from './iso-overview.js';
 import {summarize} from './governance.js';
 const q = (value) => encodeURIComponent(String(value));
 const text = (value, max = 180) => typeof value === 'string' && value.trim().length >= 2 && value.trim().length <= max;
@@ -200,9 +202,14 @@ function createImplementationRoutes({ supabase, requirePermission, requireOrgani
         const [imp]=await supabase.table('implementations?id=eq.'+q(id)+'&organization_id=eq.'+q(current.organization.id)+'&select=*',{token:current.token});
         if(!await canAccessImplementation(current,imp))return error(res,404,'Implantação não encontrada.',requestId());
         const data=method==='POST'?await readBody(req):null;
-        if(method==='POST'&&(!data?.state||!Number.isInteger(data.revision)||!text(data.comment,3000)))
+        if(method==='POST'&&(!data?.state||(!['answer','validate','decision'].includes(data.state)&&(!Number.isInteger(data.revision)||!text(data.comment,3000)))))
           return error(res,422,'Informe a ação e um comentário.',requestId());
-        const journey=await supabase.rpc('sgq_journey',{p_id:id,p_data:data},current.token);
+        let journey;
+        try{journey=await supabase.rpc('sgq_guided',{p_id:id,p_data:data},current.token);}
+        catch(cause){
+          if(cause.details?.code!=='PGRST202'||['answer','validate','decision'].includes(data?.state))throw cause;
+          journey=await supabase.rpc('sgq_journey',{p_id:id,p_data:data},current.token);
+        }
         return json(res,200,{journey});
       }catch(cause){return failure(res,cause)}
     }])),
@@ -217,6 +224,29 @@ function createImplementationRoutes({ supabase, requirePermission, requireOrgani
       const organization = await requireOrganization(current, res); if (!organization) return;
       try { const result = await supabase.rpc('mark_implementation_pre_audit_ready', { p_implementation_id: params.implementationId }, current.token); const updated = Array.isArray(result) ? result[0] : result; await history(current, params.implementationId, 'implementation', params.implementationId, null, updated, 'pre_audit_ready'); return json(res, 200, { implementation: updated, readyForAudit: true }); } catch (cause) { return failure(res, cause); }
     },
+    ...Object.fromEntries(['GET','POST'].map(method=>[method+' /api/implementations/:id/audits',async(req,res,params)=>{
+      const current=await requirePermission(req,res,method==='GET'?'implementations.read':'implementations.manage');
+      if(!current||!await requireOrganization(current,res))return;
+      try{
+        if(!await getImplementation(current,params.id))return error(res,404,'Implantação indisponível.',requestId());
+        const query=new URL(req.url,'http://localhost').searchParams;
+        const body=method==='POST'?await readBody(req):{audit:query.get('audit')};
+        const action=method==='POST'?body.action:body.audit?'read':'list';
+        if(method==='POST'&&!['create','plan','finding','pac','implement','verify'].includes(action))
+          return error(res,400,'Ação de auditoria inválida.',requestId());
+        const result=await supabase.rpc('iso_audit_operation',{p_implementation:params.id,p_action:action,p_data:body},current.token);
+        if(method==='GET'&&action==='read'&&query.get('format')==='pdf'){
+          if(!result.plan)return error(res,404,'Plano de auditoria não cadastrado.',requestId());
+          const document=await auditPlanPdf(result.audit,result.plan);
+          res.writeHead(200,{'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="plano-de-auditoria.pdf"','Cache-Control':'private, no-store'});
+          return res.end(document);
+        }
+        return json(res,200,{result});
+      }catch(cause){
+        if(['42501','P0002'].includes(cause.details?.code))return error(res,404,'Auditoria indisponível neste contexto.',requestId());
+        return failure(res,cause);
+      }
+    }])),
     'GET /api/implementations/:id/operational': async (req, res, params) => {
       const current = await requirePermission(req, res, 'implementations.read'); if (!current) return;
       const organization = await requireOrganization(current, res); if (!organization) return;
@@ -298,6 +328,21 @@ function createImplementationRoutes({ supabase, requirePermission, requireOrgani
         return json(res, 200, { item: updated, implementation: await recalculate(current, params.implementationId) });
       } catch (cause) { return failure(res, cause); }
     },
+    ...Object.fromEntries(['GET','POST'].map(method=>[method+' /api/implementations/:implementationId/items/:itemId/workflow',async(req,res,params)=>{
+      const current=await requirePermission(req,res,method==='GET'?'implementations.read':'implementations.manage');
+      if(!current)return;
+      try{
+        const body=method==='POST'?await readBody(req):{};
+        if(method==='POST'&&!['submit','approve','return','not_applicable'].includes(body.action))
+          return error(res,400,'Ação inválida.',requestId());
+        const workflow=await supabase.rpc('iso_requirement_workflow',{p_impl:params.implementationId,p_item:params.itemId,
+          p_action:method==='GET'?'read':body.action,p_data:body},current.token);
+        return json(res,200,{workflow});
+      }catch(cause){
+        if(['42501','P0002'].includes(cause.details?.code))return error(res,404,'Requisito indisponível no seu contexto.',requestId());
+        return failure(res,cause);
+      }
+    }])),
     'POST /api/implementations/:implementationId/items/:itemId/response': async (req, res, params) => {
       const current = await requirePermission(req, res, 'implementations.manage'); if (!current) return;
       const organization = await requireOrganization(current, res); if (!organization) return;
@@ -529,6 +574,17 @@ function createImplementationRoutes({ supabase, requirePermission, requireOrgani
         await history(current, params.implementationId, 'assignment', params.assignmentId, existing, updated, 'assignment_updated');
         return json(res, 200, { assignment: updated });
       } catch (cause) { return failure(res, cause); }
+    },
+    'GET /api/implementations/portfolio': async(req,res)=>{
+      const current=await requirePermission(req,res,'implementations.read');
+      if(!current||!await requireOrganization(current,res))return;
+      if(!['consultant','project_manager'].includes(current.role))return error(res,403,'Painel da consultoria.',requestId());
+      try{
+        const candidates=await supabase.table('implementations?organization_id=eq.'+q(current.organization.id)+'&archived_at=is.null&status=not.in.(cancelled,completed)&select=id,name,organization_id,customer_id,project_id,responsible_user_id,due_date,status',{token:current.token});
+        const authorized=[];
+        for(const candidate of candidates)if(await canAccessImplementation(current,candidate))authorized.push(candidate);
+        return json(res,200,{metrics:await consultantOverview(supabase,current,authorized)});
+      }catch(cause){return failure(res,cause);}
     },
     'GET /api/implementations': async (req, res) => { const current = await requirePermission(req, res, 'implementations.read'); if (!current) return; const organization = await requireOrganization(current, res); if (!organization) return; const url = new URL(req.url, 'http://localhost'); const requestedStatus = url.searchParams.get('status'); const params = [`organization_id=eq.${q(organization.id)}`, requestedStatus ? `status=eq.${q(requestedStatus)}` : 'status=neq.cancelled', 'select=*', 'order=updated_at.desc']; if (url.searchParams.get('search')) params.push(`name=ilike.*${q(url.searchParams.get('search'))}*`); try { const rows = await supabase.table(`implementations?${params.join('&')}`, { token: current.token }); const visible = []; for (const row of rows) if (await canAccessImplementation(current, row)) visible.push(row); return json(res, 200, { implementations: await addProgress(current, visible) }); } catch (cause) { return failure(res, cause); } },
     'POST /api/implementations': async (req, res) => { const current = await requirePermission(req, res, 'implementations.manage'); if (!current) return; const organization = await requireOrganization(current, res); if (!organization) return; const body = await readBody(req); if (!text(body.name) || !body.customerId || !body.standardId || !body.responsibleUserId) return error(res, 400, 'Cliente, norma, nome e responsável são obrigatórios.', requestId()); if ((body.contractItemId && !body.contractId) || (body.startDate && body.dueDate && body.dueDate < body.startDate)) return error(res, 400, body.contractItemId && !body.contractId ? 'O serviço contratado exige um contrato.' : 'O prazo final não pode ser anterior ao início.', requestId()); try { const functionName = body.contractId ? 'create_implementation_from_standard_with_contract' : 'create_implementation_from_standard'; const payload = { p_customer_id: body.customerId, p_project_id: body.projectId || null, p_standard_id: body.standardId, p_name: body.name.trim(), p_responsible_user_id: body.responsibleUserId, p_start_date: body.startDate || null, p_due_date: body.dueDate || null, ...(body.contractId ? { p_contract_id: body.contractId, p_contract_item_id: body.contractItemId || null } : {}) }; const result = await supabase.rpc(functionName, payload, current.token); const created = Array.isArray(result) ? result[0] : result; const progress = await recalculate(current, created.id); return json(res, 201, { implementation: { ...created, ...progress, task_count: 0, completed_task_count: 0 } }); } catch (cause) { return failure(res, cause); } },

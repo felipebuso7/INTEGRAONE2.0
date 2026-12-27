@@ -17,6 +17,10 @@ test('ISO · módulos autenticados, teclado, acessibilidade e larguras',async({p
    await page.locator('#'+id+' '+list).first().waitFor();
    await page.waitForLoadState('networkidle');
    const area=page.locator('#'+id);
+   if(id==='standards'){
+     const company=area.getByRole('button',{name:'Modelos da empresa',exact:true});
+     if(await company.isVisible()) await company.click();
+   }
    if(['standards','documents','implementations'].includes(id)){
      await expect(area.locator(list)).not.toContainText('Carregando');
      const start=area.locator('[data-iso-create]');
@@ -34,6 +38,8 @@ test('ISO · módulos autenticados, teclado, acessibilidade e larguras',async({p
      const res=await result;
      expect(res.ok()).toBe(true);
      console.log('Modelos ISO 20000-1 encontrados',(await res.json()).standards.filter(s=>/20000[- ]1/.test(s.code+' '+s.name)).length);
+     const company=area.getByRole('button',{name:'Modelos da empresa',exact:true});
+     if(!await search.isVisible()&&await company.isVisible()) await company.click();
      await search.clear();
      await expect(area.locator(list)).not.toContainText('Carregando');
      await page.waitForLoadState('networkidle');

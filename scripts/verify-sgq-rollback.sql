@@ -10,7 +10,7 @@ perform set_config('request.jwt.claim.sub',actor::text,true);
 perform set_config('request.headers',jsonb_build_object('x-integral-tenant-session',sid)::text,true);
 perform public.sgq_seed(imp.id);
 result:=sgq_journey(imp.id,'{"state":"doing","comment":"Teste transacional","revision":1,"stage":1,"seq":1}');
-if jsonb_array_length(result->'work')<>21 or result#>>'{work,0,state}' is distinct from 'doing' then raise exception 'work';end if;
+if jsonb_array_length(result->'work')<>(case when to_regclass('public.sgq_forms') is null then 21 else 22 end) or result#>>'{work,0,state}' is distinct from 'doing' then raise exception 'work';end if;
 begin perform sgq_journey(imp.id,'{"state":"doing","comment":"Teste transacional","revision":1,"stage":2,"seq":1}');raise exception 'unlocked';exception when raise_exception then if sqlerrm<>'Etapa anterior pendente' then raise;end if;end;
 begin perform sgq_journey(imp.id,'{"state":"done","comment":"Teste transacional","revision":2,"stage":1,"seq":1}');raise exception 'unauthorized';exception when insufficient_privilege then null;end;
 end $$;rollback;

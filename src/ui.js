@@ -64,16 +64,7 @@ function renderPermissionSummary(target,permissions){
  else target.textContent='Nenhuma permissão atribuída neste ambiente.';
 }
 async function loadPermissions(signal){const target=q('#permissions');if(!target){applyNavigation();return}target.textContent='Carregando permissões…';try{const b=await api('/api/permissions',{signal});const role=session?.organization?.role;session.permissions=b.roles?.[role]||b.roles?.[role==='organization_admin'?'admin':role]||session.permissions||[];renderPermissionSummary(target,session.permissions);applyNavigation()}catch(e){if(e?.name==='AbortError'){if(signal)throw e;return}target.textContent='Não foi possível carregar as permissões. Abra esta tela novamente para tentar outra vez.';if(signal)throw e}}
-async function loadSecurity(){q('#sessions').innerHTML='<p class="loading">Carregando sessões…</p>';q('#audit').innerHTML='<p class="loading">Carregando auditoria…</p>';try{const [s,a]=await Promise.all([api('/api/security/sessions'),api('/api/audit')]);q('#sessions').textContent=s.sessions.map(item=>item.current?'Sessão atual':'Outra sessão').join(', ')||'Nenhuma sessão encontrada.';
- const history=q('#audit');
- history.textContent=a.events.length?'':'Nenhum evento registrado.';
- for(const record of a.events){
-   const line=document.createElement('details'),summary=document.createElement('summary'),info=document.createElement('pre');
-   const date=new Date(record.created_at);
-   summary.textContent=(Number.isFinite(date.valueOf())?date.toLocaleString('pt-BR')+' · ':'')+String(record.event_type).replaceAll('_',' ');
-   info.textContent=JSON.stringify(record,null,2);
-   line.append(summary,info);history.append(line);
- }}catch(e){q('#sessions').innerHTML='<p class="error">Não foi possível carregar as sessões.</p>';q('#audit').innerHTML='<p class="error">Não foi possível carregar a auditoria.</p>'}}
+function loadSecurity(){}
 q('#logout').addEventListener('click',()=>{window.dispatchEvent(new Event('integralone:logout-start'));bootstrapGeneration++;bootstrapController?.abort();window.__ioSession=null;window.__ioBootstrapReady=false;window.__ioShellReady=false},{capture:true});
 window.__ioManagedLogin=true;
 q('#login').onsubmit=async e=>{e.preventDefault();if(e.target.querySelector('[type=submit]').disabled)return;setBusy(e.target,true,'Entrando…');try{await api('/api/auth/login',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});await load(true)}catch(e){show(q('#authMessage'),e.message,'notice error');setBusy(e.target,false)}};

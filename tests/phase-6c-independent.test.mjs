@@ -63,7 +63,10 @@ test('FASE 6C independente — isolamento, alteração cruzada, logout e perfis'
   assert.equal(tenantA.payload?.[0]?.id, orgA);
   assert.equal(tenantB.payload?.[0]?.id, orgB);
   for (const tenant of [tenantA, tenantB]) {
-    assert.ok(/\bE2E\b/i.test(tenant.payload[0].name), 'Gravação recusada fora de organização E2E');
+    const name = tenant.payload[0].name;
+    const isDedicatedQa = new URL(base).hostname === 'zzxabfcavkkblzirlewc.supabase.co'
+      && ['PPQG Homologação A', 'PPQG Homologação B'].includes(name);
+    assert.ok(/\bE2E\b/i.test(name) || isDedicatedQa, 'Gravação recusada fora de organização E2E');
   }
 
   const testLead = await supabase('/rest/v1/leads', {

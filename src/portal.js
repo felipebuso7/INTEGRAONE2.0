@@ -1,3 +1,4 @@
+import { summarize } from './governance.js';
 import { randomUUID } from 'node:crypto';
 const q = (value) => encodeURIComponent(String(value));
 const text = (value, max = 4000) => typeof value === 'string' && value.trim().length >= 2 && value.trim().length <= max;
@@ -52,6 +53,21 @@ function createPortalRoutes({ supabase, readBody, error, failure, requestId, now
     'PATCH /api/portal/tasks/:id/status': async (req, res, params) => { const current = await requirePortal(req, res); if (!current) return; if (current.member.role_key === 'viewer') return error(res, 403, 'Perfil visualizador não pode editar tarefas.', requestId()); const body = await readBody(req); if (!['todo','in_progress','blocked','done','cancelled'].includes(body.status)) return error(res, 400, 'Status inválido.', requestId()); try { const task = (await supabase.table(`project_tasks?id=eq.${q(params.id)}&organization_id=eq.${q(current.member.organization_id)}&select=*`, { token: current.token }))[0]; if (!task || !await projectAllowed(current, task.project_id) || (current.member.role_key === 'operational' && task.responsible_user_id !== current.user.id)) return error(res, 404, 'Tarefa não encontrada.', requestId()); const updated = (await supabase.table(`project_tasks?id=eq.${q(params.id)}&organization_id=eq.${q(current.member.organization_id)}`, { method: 'PATCH', token: current.token, prefer: 'return=representation', body: { status: body.status, completed_at: body.status === 'done' ? now() : null, updated_at: now() } }))[0]; await audit(current, 'task_status_changed', 'task', params.id, { status: body.status }); return json(res, 200, { task: updated }); } catch (cause) { return failure(res, cause); } },
     'GET /api/portal/documents': async (req, res) => { const current = await requirePortal(req, res); if (!current) return; try { const projects = await allowedProjectIds(current); const filters = [`customer_id.eq.${q(current.member.customer_id)}`]; if (projects.length) filters.push(`project_id.in.(${projects.map(q).join(',')})`); const documents = await supabase.table(`documents?organization_id=eq.${q(current.member.organization_id)}&client_visible=eq.true&status=neq.archived&or=(${filters.join(',')})&select=*&order=updated_at.desc`, { token: current.token }); await audit(current, 'documents_viewed'); return json(res, 200, { documents }); } catch (cause) { return failure(res, cause); } },
     'GET /api/portal/events': async (req, res) => { const current = await requirePortal(req, res); if (!current) return; try { const projects = await allowedProjectIds(current); const filters = [`client_id.eq.${q(current.member.customer_id)}`]; if (projects.length) filters.push(`project_id.in.(${projects.map(q).join(',')})`); const events = await supabase.table(`calendar_events?organization_id=eq.${q(current.member.organization_id)}&client_visible=eq.true&status=not.in.(cancelled,archived)&or=(${filters.join(',')})&select=*&order=starts_at.asc`, { token: current.token }); return json(res, 200, { events }); } catch (cause) { return failure(res, cause); } },
+    ...Object.fromEntries(['GET','POST'].map(method=>[method+' /api/portal/implementations/:implementationId/items/:itemId/workflow',async(req,res,params)=>{
+      const current=await requirePortal(req,res);
+      if(!current)return;
+      try{
+        const body=method==='POST'?await readBody(req):{};
+        if(method==='POST'&&!['submit'].includes(body.action))
+          return error(res,400,'Ação inválida.',requestId());
+        const workflow=await supabase.rpc('iso_requirement_workflow',{p_impl:params.implementationId,p_item:params.itemId,
+          p_action:method==='GET'?'read':body.action,p_data:body},current.token);
+        return json(res,200,{workflow});
+      }catch(cause){
+        if(['42501','P0002'].includes(cause.details?.code))return error(res,404,'Requisito indisponível no seu contexto.',requestId());
+        return failure(res,cause);
+      }
+    }])),
     'POST /api/portal/implementations/:implementationId/items/:itemId/response': async (req, res, params) => {
       const current = await requirePortal(req, res); if (!current) return;
       if (current.member.role_key === 'viewer') return error(res, 403, 'Perfil visualizador não pode enviar respostas.', requestId());
@@ -122,12 +138,36 @@ function createPortalRoutes({ supabase, readBody, error, failure, requestId, now
         const [allowed]=await supabase.table('implementations?id=eq.'+q(id)+'&organization_id=eq.'+q(organization_id)+'&customer_id=eq.'+q(customer_id)+'&select=id',{token:current.token});
         if(!allowed)return error(res,404,'Implantação não encontrada.',requestId());
         const data=method==='POST'?await readBody(req):null;
-        if(method==='POST'&&(!data?.state||!Number.isInteger(data.revision)||!text(data.comment,3000)))
+        if(method==='POST'&&(!data?.state||(!['answer','validate','decision'].includes(data.state)&&(!Number.isInteger(data.revision)||!text(data.comment,3000)))))
           return error(res,422,'Informe a ação e um comentário.',requestId());
-        const journey=await supabase.rpc('sgq_journey',{p_id:id,p_data:data},current.token);
+        let journey;
+        try{journey=await supabase.rpc('sgq_guided',{p_id:id,p_data:data},current.token);}
+        catch(cause){
+          if(cause.details?.code!=='PGRST202'||['answer','validate','decision'].includes(data?.state))throw cause;
+          journey=await supabase.rpc('sgq_journey',{p_id:id,p_data:data},current.token);
+        }
         return json(res,200,{journey});
       }catch(cause){return failure(res,cause)}
     }])),
+    'GET /api/portal/implementations/:implementationId/overview': async (req,res,params)=>{
+      const current=await requirePortal(req,res);
+      if(!current)return;
+      try{
+        const raw=await supabase.rpc('read_iso_client_overview',{p_id:params.implementationId},current.token);
+        const overview=summarize(raw);
+        return json(res,200,{
+          consultant:raw.consultant,
+          metrics:overview.metrics.slice(0,6).filter((_,index)=>index!==1).map(({name,numerator,denominator,percent})=>({name,numerator,denominator,percent})),
+          clauses:overview.clauses,
+          trend:overview.trend.slice(-12),
+          evidencePending:[...overview.files,...overview.documents].filter(file=>['submitted','pending','under_review'].includes(file.status)).length,
+          nextMeeting:overview.rites.filter(rite=>rite.starts&&!rite.finished&&Date.parse(rite.starts)>Date.now()).map(rite=>rite.starts).sort()[0]||null
+        });
+      }catch(cause){
+        if(cause.details?.code==='42501')return error(res,404,'Implantação não encontrada.',requestId());
+        return failure(res,cause);
+      }
+    },
     'GET /api/portal/implementations': async (req, res) => {
       const current = await requirePortal(req, res); if (!current) return;
       try {

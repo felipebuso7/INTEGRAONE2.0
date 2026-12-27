@@ -1,3 +1,4 @@
+import { previewCatalogImport } from './catalog-import.js';
 const NODE_TYPES = {
   phases: { table: 'standard_phases', parent: null, parentField: null, label: 'fase' },
   clauses: { table: 'standard_clauses', parent: 'standard_phases', parentField: 'phase_id', label: 'cláusula' },
@@ -192,9 +193,19 @@ function createStandardsRoutes({ supabase, requirePermission, requireOrganizatio
       try {
         const {action,data}=await readBody(req);
         if (!data || typeof data!=='object' || Array.isArray(data) ||
-            !['access','list','get','create','save','new','duplicate','node','withdraw','publish','deactivate','archive','remove','adopt'].includes(action))
+            !['access','list','get','create','save','new','duplicate','copy','node','asset','preview_import','import_file','withdraw','publish','deactivate','archive','remove','adopt'].includes(action))
           return error(res,400,'Operação inválida.',requestId());
         if(action==='access') return json(res,200,{editor:await supabase.rpc('gi_editor',{},current.token)});
+        if(['preview_import','import_file'].includes(action)){
+          if(!await supabase.rpc('gi_editor',{},current.token))return error(res,403,'Acesso editorial necessário.',requestId());
+          let preview;
+          try{preview=await previewCatalogImport(data.name,data.content);}
+          catch{return error(res,422,'Arquivo inválido. Use CSV ou XLSX com até 500 linhas e 500 KB.',requestId());}
+          if(action==='preview_import')return json(res,200,{result:preview});
+          if(preview.errors.length||preview.digest!==data.digest)return error(res,422,'Confira a prévia e corrija os erros antes de importar.',requestId());
+          const result=await supabase.rpc('gi_import_catalog',{p_model:data.model,p_edition:data.edition,p_lock:data.lock,p_digest:preview.digest,p_rows:preview.rows},current.token);
+          return json(res,200,{result});
+        }
         const result=action==='adopt'
           ? await supabase.rpc('gi_adopt',{p_model:data.model,p_revision:data.revision},current.token)
           : await supabase.rpc('gi_catalog',{p_action:action,p_data:data},current.token);

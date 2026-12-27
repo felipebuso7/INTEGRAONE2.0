@@ -8,6 +8,8 @@ test('Normas · reabrir o modelo preserva edição e versionamento',async({page}
   await page.locator('#account .io-account-grid').waitFor();
   const p=page;
   await p.click('nav [data-section=standards]:visible')
+  const companyModels=p.getByRole('button',{name:'Modelos da empresa',exact:true})
+  if(await companyModels.isVisible())await companyModels.click()
   const row=p.locator('tr').filter({hasText:'Organização'}).locator('[data-standard-open]').first()
   await row.click()
   const edit=p.locator('[aria-controls=standardMetaEdit]')
@@ -23,6 +25,8 @@ test('Normas · reabrir o modelo preserva edição e versionamento',async({page}
   await p.reload()
   await p.locator('#account .io-account-grid').waitFor()
   await p.click('nav [data-section=standards]:visible')
+  const companyModelsAfterReload=p.getByRole('button',{name:'Modelos da empresa',exact:true})
+  if(await companyModelsAfterReload.isVisible())await companyModelsAfterReload.click()
   await row.click()
   await expect(edit).toBeVisible()
 })
