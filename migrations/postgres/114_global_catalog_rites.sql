@@ -1,0 +1,195 @@
+-- Extend global draft editing. Tenant models and existing implantações remain unchanged.
+alter table public.gi_nodes add column approver text not null default ''
+  check (length(approver) <= 240);
+-- Replace the closed node-kind check with an expanded set.
+alter table public.gi_nodes add constraint gi_nodes_editorial_kind_check
+  check (kind in ('phase','clause','criterion','requirement','subrequirement','rite'));
+alter table public.gi_nodes drop constraint gi_nodes_kind_check;
+
+create or replace function public.gi_catalog(p_action text,p_data jsonb) returns jsonb
+language plpgsql security definer set search_path=pg_catalog,public,pg_temp as $$
+declare
+ s public.standards%rowtype; v public.gi_editions%rowtype; n public.gi_nodes%rowtype;
+ actor uuid:=auth.uid(); previous uuid; parent_kind text; op text:=p_action; ref record; linked boolean;
+begin
+ if not public.gi_editor() then raise insufficient_privilege; end if;
+ if op='list' then
+ return coalesce((
+   select jsonb_agg(jsonb_build_object(
+     'id',m.id,'code',m.code,'name',m.name,'status',m.status,
+     'revision',e.revision,'edition_status',e.state,'phases',counts.phases,
+     'requirements',counts.requirements,'complete',counts.complete,
+     'updated_at',coalesce(recent.at,m.updated_at)
+   ) order by m.name)
+   from public.standards m
+   left join lateral (
+     select id,revision,state from public.gi_editions
+     where model=m.id order by revision desc limit 1
+   ) e on true
+   left join lateral (
+     select count(*) filter (where kind='phase' and enabled) phases,
+       count(*) filter (where kind in ('requirement','subrequirement') and enabled) requirements,
+       count(*) filter (where kind in ('requirement','subrequirement') and enabled
+         and '' not in (trim(responsible),trim(evidence),trim(acceptance))) complete
+     from public.gi_nodes where edition=e.id
+   ) counts on true
+   left join lateral (
+     select max(occurred_at) at from public.gi_log where model=m.id
+   ) recent on true
+   where m.scope='global' and m.deleted_at is null
+ ),'[]'::jsonb);
+ end if;
+ if op='create' then
+ if nullif(trim(p_data->>'code'),'') is null or length(p_data->>'code')>80 then raise check_violation; end if;
+ insert into public.standards(scope,code,name,status,created_by) values('global',upper(trim(p_data->>'code')),p_data->>'title','inactive',actor) returning * into s;
+ insert into public.gi_editions(model,revision,title,kind) values(s.id,1,s.name,p_data->>'kind') returning * into v;
+ else
+ select * into strict s from public.standards where id=(p_data->>'model')::uuid and scope='global' and deleted_at is null for update;
+ if op='get' then
+ return jsonb_build_object('model',s,'versions',coalesce((select jsonb_agg(to_jsonb(x) order by revision desc) from public.gi_editions x where model=s.id),'[]'),
+ 'nodes',coalesce((select jsonb_agg(to_jsonb(a) order by position) from public.gi_nodes a join public.gi_editions b on b.id=a.edition where b.model=s.id),'[]'),
+ 'history',coalesce((select jsonb_agg(jsonb_build_object('action',action,'at',occurred_at,'revision',b.revision,'title',l.details->>'title') order by l.id desc)
+ from public.gi_log l left join public.gi_editions b on l.edition=b.id where l.model=s.id),'[]'));
+ end if;
+ if s.status='archived' then raise check_violation; end if;
+ if op in ('archive','deactivate','remove') then
+ if op='remove' then
+ if exists(select 1 from public.gi_editions e where e.model=s.id and (e.state<>'draft' or exists(select 1 from public.gi_nodes a where a.edition=e.id)))
+ or exists(select 1 from public.standard_clauses where standard_id=s.id) then raise foreign_key_violation; end if;
+ for ref in select table_name,column_name from information_schema.columns where table_schema='public' and column_name in ('standard_id','source_standard_id') and table_name not in ('standard_change_history','standard_phases') loop
+ execute format('select exists(select 1 from public.%I where %I=$1)',ref.table_name,ref.column_name) into linked using s.id;
+ if linked then raise foreign_key_violation; end if;
+ end loop;
+ end if;
+ update public.standards set status=case when op='deactivate' then 'inactive' else 'archived' end,
+ archived_at=case when op<>'deactivate' then now() end,deleted_at=case when op='remove' then now() end,updated_by=actor,updated_at=now() where id=s.id;
+ update public.gi_editions set state='withdrawn' where model=s.id and state='published';
+ elsif op='new' then
+ insert into public.gi_editions(model,revision,title,kind) values(s.id,(select coalesce(max(revision),0)+1 from public.gi_editions where model=s.id),s.name,coalesce(p_data->>'kind','standard')) returning * into v;
+ else
+ select * into strict v from public.gi_editions where model=s.id and id=(p_data->>'edition')::uuid for update;
+ if (p_data->>'lock')::int is distinct from v.lock_number then raise serialization_failure; end if;
+ if op in ('duplicate','copy') then
+ previous:=v.id;
+ if op='copy' then
+   if nullif(trim(p_data->>'code'),'') is null or length(p_data->>'code')>80 then raise check_violation; end if;
+   insert into public.standards(scope,code,name,status,created_by)
+   values('global',upper(trim(p_data->>'code')),trim(p_data->>'title'),'inactive',actor) returning * into s;
+ end if;
+ insert into public.gi_editions(model,revision,title,summary,kind,source,notice,notice_date)
+ values(s.id,(select coalesce(max(revision),0)+1 from public.gi_editions where model=s.id),case when op='copy' then s.name else v.title end,v.summary,v.kind,v.source,v.notice,v.notice_date) returning * into v;
+ insert into public.gi_nodes select (jsonb_populate_record(null::public.gi_nodes,to_jsonb(a)||jsonb_build_object('edition',v.id))).* from public.gi_nodes a where a.edition=previous;
+ elsif op='withdraw' and v.state='published' then
+ update public.gi_editions set state='withdrawn' where id=v.id;
+ update public.standards set status='inactive',updated_by=actor,updated_at=now() where id=s.id;
+ elsif v.state<>'draft' then raise check_violation;
+ elsif op='save' then
+ update public.gi_editions set title=trim(p_data->>'title'),summary=p_data->>'summary',source=p_data->>'source',kind=p_data->>'kind',notice=p_data->>'notice',notice_date=nullif(p_data->>'notice_date','')::date where id=v.id;
+ if s.status='inactive' then update public.standards set name=p_data->>'title' where id=s.id; end if;
+ elsif op='node' then
+ n:=jsonb_populate_record(null::public.gi_nodes,p_data);
+ n.edition:=v.id; n.id:=coalesce(n.id,gen_random_uuid());
+ if n.parent is not null then select kind into strict parent_kind from public.gi_nodes where edition=v.id and id=n.parent; end if;
+ if not coalesce(case n.kind when 'phase' then n.parent is null when 'clause' then parent_kind='phase' when 'criterion' then parent_kind='phase'
+ when 'requirement' then parent_kind in ('clause','criterion') when 'subrequirement' then parent_kind='requirement' when 'rite' then parent_kind='requirement' end,false) then raise check_violation; end if;
+ if p_data->>'id' is not null and not exists(select 1 from public.gi_nodes where edition=v.id and id=n.id and kind=n.kind and parent is not distinct from n.parent) then raise no_data_found;end if;
+ if n.kind in ('requirement','subrequirement','rite') then
+ if n.dependency is not null and not exists(select 1 from public.gi_nodes where edition=v.id and id=n.dependency and kind in ('requirement','subrequirement','rite') and enabled) then raise check_violation;end if;
+ if exists(with recursive chain as (select id,dependency from public.gi_nodes where edition=v.id and id=n.dependency union select a.id,a.dependency from public.gi_nodes a join chain b on a.id=b.dependency where a.edition=v.id) select 1 from chain where id=n.id) then raise check_violation;end if;
+ else n.dependency:=null;end if;
+ update public.gi_nodes set position=position+1 where edition=v.id and parent is not distinct from n.parent and id<>n.id and position>=n.position
+ and exists(select 1 from public.gi_nodes a where a.edition=v.id and a.parent is not distinct from n.parent and a.position=n.position and a.id<>n.id);
+ insert into public.gi_nodes select (n).* on conflict(edition,id) do update set
+ title=n.title,summary=n.summary,interpretation=n.interpretation,position=n.position,enabled=n.enabled,mandatory=n.mandatory,
+ evidence=n.evidence,deadline=n.deadline,frequency=n.frequency,responsible=n.responsible,response=n.response,source=n.source,note=n.note,acceptance=n.acceptance,approver=n.approver,dependency=n.dependency,choices=n.choices;
+ elsif op='publish' then
+ if exists(
+   select 1 from public.gi_nodes a
+   join public.gi_nodes b on b.edition=a.edition and b.id=a.parent
+   left join public.gi_nodes c on c.edition=b.edition and c.id=b.parent
+   where a.edition=v.id and a.enabled and a.kind in ('requirement','subrequirement','rite')
+   group by case when a.kind='requirement' then b.parent else c.parent end,lower(trim(a.title))
+   having count(*)>1
+ ) then raise unique_violation;end if;
+ if nullif(trim(v.summary),'') is null or not exists(select 1 from public.gi_nodes where edition=v.id and enabled and kind='requirement')
+ or exists(select 1 from public.gi_nodes a where a.edition=v.id and a.enabled and (
+ (a.parent is not null and not exists(select 1 from public.gi_nodes b where b.edition=a.edition and b.id=a.parent and b.enabled))
+ or (a.dependency is not null and not exists(select 1 from public.gi_nodes b where b.edition=a.edition and b.id=a.dependency and b.enabled))
+ or (a.kind in ('phase','clause','criterion') and not exists(select 1 from public.gi_nodes b where b.edition=a.edition and b.parent=a.id and b.enabled))
+ or (a.kind in ('requirement','subrequirement','rite') and (a.deadline is null or '' in (trim(a.summary),trim(a.interpretation),trim(a.source),trim(a.evidence),trim(a.responsible),trim(a.acceptance))
+ or (a.response in ('selection','checklist') and trim(a.choices)=''))))) then raise check_violation;end if;
+ update public.gi_editions set state='withdrawn' where model=s.id and state='published';
+ update public.gi_editions set state='published',approved_by=actor,approved_at=now(),lock_number=lock_number+1 where id=v.id;
+ update public.standards set name=v.title,description=v.summary,version=v.revision,status='active',updated_by=actor,updated_at=now() where id=s.id;
+ else raise check_violation;end if;
+ if op not in ('duplicate','copy','publish','withdraw') then update public.gi_editions set lock_number=lock_number+1 where id=v.id;end if;
+ end if;
+ end if;
+ insert into public.gi_log(model,edition,action,actor,details) values(s.id,v.id,op,actor,case when op='node' then to_jsonb(n) else p_data end);
+ return jsonb_build_object('id',s.id,'edition',v.id,'node',n.id);
+end $$;
+
+-- Ritos entram como tarefas planejadas na adoção. A data do evento é definida na implantação.
+create or replace function public.gi_adopt(p_model uuid, p_revision integer) returns uuid language plpgsql security definer
+set search_path=pg_catalog,public,pg_temp as $$
+declare
+ org uuid:=public.active_org_id(); actor uuid:=auth.uid(); v public.gi_editions%rowtype;
+ s public.standards%rowtype; local_id uuid; ver uuid; a public.gi_nodes%rowtype; dest uuid;
+ ids jsonb:='{}'; role_id uuid; validator_id uuid; base text;
+begin
+ if not exists(select 1 from public.organization_members where organization_id=org and user_id=actor and status='active' and coalesce(profile_key,role_key)='admin') then raise insufficient_privilege;end if;
+ select * into strict s from public.standards where id=p_model and scope='global' and status='active' and deleted_at is null for update;
+ select * into strict v from public.gi_editions where model=s.id and revision=p_revision and state='published';
+ select standard_id into local_id from public.gi_adoptions where organization_id=org and edition=v.id;
+ if found then return local_id;end if;
+ insert into public.standards(organization_id,scope,code,name,description,version,created_by)
+ values(org,'tenant',s.code||' · GI v'||v.revision,v.title,v.summary,v.revision,actor) returning id into local_id;
+ update public.standard_phases set status='archived',archived_at=now() where standard_id=local_id;
+ for a in select * from public.gi_nodes where edition=v.id and enabled order by case kind when 'phase' then 1 when 'requirement' then 3 when 'subrequirement' then 4 when 'rite' then 4 else 2 end,position,id loop
+ if a.kind='phase' then
+ insert into public.standard_phases(standard_id,standard_scope,organization_id,name,sort_order,created_by)
+ values(local_id,'tenant',org,a.title,a.position,actor) returning id into dest;
+ elsif a.kind in ('clause','criterion') then
+ insert into public.standard_clauses(standard_id,standard_scope,organization_id,phase_id,title,sort_order,created_by)
+ values(local_id,'tenant',org,(ids->>a.parent::text)::uuid,a.title,a.position,actor) returning id into dest;
+ else
+ if a.kind='requirement' then
+ insert into public.standard_requirements(standard_id,standard_scope,organization_id,clause_id,title,description,sort_order,created_by)
+ values(local_id,'tenant',org,(ids->>a.parent::text)::uuid,a.title,a.summary,a.position,actor) returning id into dest;
+ ids:=ids||jsonb_build_object('req'||a.id,dest);
+ else dest:=(ids->>('req'||a.parent))::uuid;end if;
+ insert into public.standard_roles(organization_id,code,name,created_by)
+ values(org,'GI-'||md5(a.responsible),a.responsible,actor) on conflict(organization_id,code) do nothing;
+ select id into strict role_id from public.standard_roles where organization_id=org and code='GI-'||md5(a.responsible) and name=a.responsible and status='active';
+ validator_id:=null;
+ if trim(a.approver)<>'' then
+   insert into public.standard_roles(organization_id,code,name,created_by)
+   values(org,'GI-'||md5(trim(a.approver)),trim(a.approver),actor) on conflict(organization_id,code) do nothing;
+   select id into strict validator_id from public.standard_roles
+   where organization_id=org and code='GI-'||md5(trim(a.approver)) and name=trim(a.approver) and status='active';
+ end if;
+ base:=case a.response when 'indicator' then 'number' when 'document_approval' then 'upload' when 'text_evidence' then 'text' when 'justification' then 'text' else a.response end;
+ insert into public.standard_items(standard_id,standard_scope,organization_id,requirement_id,title,description,sort_order,response_type,response_kind,
+ is_required,instructions,interpretation_internal,acceptance_criteria,evidence_required,expected_document,default_deadline_days,review_periodicity,
+ default_responsible_role_id,validator_role_id,approval_required,validation_required,allows_external_link,checklist_schema,created_by,
+ gi_response,gi_source,gi_node,gi_dependency)
+ values(local_id,'tenant',org,dest,a.title,a.summary,case when a.kind='requirement' then 1 else a.position+1 end,
+ case base when 'selection' then 'select' when 'text' then 'text_long' when 'external_link' then 'text_long' else base end,base,
+ a.mandatory,a.interpretation,a.interpretation,a.acceptance,a.response in ('text_evidence','document_approval','upload'),a.evidence,a.deadline,a.frequency,
+ role_id,validator_id,(a.response='document_approval' or a.approver<>''),(a.response='document_approval' or a.approver<>''),base='external_link',
+ case when base in ('selection','checklist') then to_jsonb(string_to_array(a.choices,chr(10))) else '[]'::jsonb end,actor,
+ a.response,a.source,a.id,a.dependency) returning id into dest;
+ insert into public.standard_expected_documents(standard_id,standard_scope,organization_id,item_id,title,is_required,instructions,created_by)
+ values(local_id,'tenant',org,dest,a.evidence,a.mandatory and a.response in ('text_evidence','document_approval','upload'),a.acceptance,actor);
+ insert into public.standard_template_tasks(standard_id,standard_scope,organization_id,item_id,title,is_required,instructions,default_deadline_days,created_by)
+ values(local_id,'tenant',org,dest,a.title,a.mandatory,a.interpretation,a.deadline,actor);
+ end if;
+ ids:=ids||jsonb_build_object(a.id::text,dest);
+ end loop;
+ insert into public.standard_item_dependencies(organization_id,standard_scope,item_id,depends_on_item_id,created_by)
+ select org,'tenant',(ids->>id::text)::uuid,(ids->>dependency::text)::uuid,actor from public.gi_nodes where edition=v.id and enabled and dependency is not null;
+ insert into public.standard_versions(standard_id,organization_id,version,created_by) values(local_id,org,v.revision,actor) returning id into ver;
+ perform public.publish_standard_model(local_id,ver);
+ insert into public.gi_adoptions values(v.id,org,local_id,actor);
+ return local_id;
+end $$;
