@@ -40,6 +40,14 @@ O incremento adiciona diagnóstico agregado do legado, indicadores centrais e a 
 - O backend editorial, a proteção de versões publicadas e os snapshots existentes permanecem como autoridade. As migrations 130–132, 137–138 e 141 foram conferidas no histórico de Production. A Etapa 2 usa o schema existente. A reconciliação operacional 139–140 segue registrada separadamente.
 - Ensaio Chromium com PostgreSQL descartável verificou criação da norma, fase, cláusula, subcláusula, requisito, recursos, rito, busca em 250 requisitos, recarga, prévia sem gravação, edição bloqueada em versão publicada e recusa do catálogo a outro tenant. O backup de Production foi conferido por inventário e SHA-256. A reversão da aplicação pode promover o deployment anterior da Vercel sem restauração do banco.
 
+## Etapa 2.1 · Consolidação baseada no protótipo
+
+**INTEGRAONE - A DESENVOLVER.pdf** (47 páginas) é a referência oficial de experiência e organização da jornada ISO. A [matriz por página](docs/MATRIZ_PROTOTIPO_ETAPA_2_1.md) registra o que o produto já oferece, as melhorias deste incremento e os pontos de integração operacional.
+
+- A migration 142 amplia os recursos versionados existentes com processos, roteiros de entrevista e auditoria, evidências objetivas e modelos de NC. A edição exige autorização editorial, rascunho e controle de concorrência. Cada recurso conserva o vínculo com seu nó e a trilha de alteração.
+- O editor reúne esses recursos no contexto da estrutura. A prévia oferece busca e filtros por fase, processo e papel, linha do tempo do kit, bibliotecas de evidências e NCs e acesso separado à jornada de auditoria. A indicação de completude do kit usa a configuração da versão selecionada.
+- A Etapa 4 integra esses recursos à auditoria real do tenant, ao cálculo de prontidão, à evidência registrada, ao PAC, à verificação de eficácia e à entrega do relatório. O contrato de origem pela versão e pelo nó está na matriz.
+
 ## Preparação da Etapa 3
 
 Quando iniciada, partir dos contratos e serviços existentes, verificar preço, vigência, aditivos e idempotência da ativação com as evidências da Etapa 1. A regularização do legado permanece uma pendência controlada.

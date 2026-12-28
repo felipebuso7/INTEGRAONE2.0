@@ -193,7 +193,7 @@ function createStandardsRoutes({ supabase, requirePermission, requireOrganizatio
       try {
         const {action,data}=await readBody(req);
         if (!data || typeof data!=='object' || Array.isArray(data) ||
-            !['access','list','get','create','save','new','duplicate','copy','node','asset','journey_defaults','audit_stages','preview_import','import_file','withdraw','publish','deactivate','archive','remove','adopt'].includes(action))
+            !['access','list','get','create','save','new','duplicate','copy','node','asset','audit_resource','journey_defaults','audit_stages','preview_import','import_file','withdraw','publish','deactivate','archive','remove','adopt'].includes(action))
           return error(res,400,'Operação inválida.',requestId());
         if(action==='access') return json(res,200,{editor:await supabase.rpc('gi_editor',{},current.token)});
         if(['preview_import','import_file'].includes(action)){
@@ -208,7 +208,9 @@ function createStandardsRoutes({ supabase, requirePermission, requireOrganizatio
         }
         const result=action==='adopt'
           ? await supabase.rpc('gi_adopt',{p_model:data.model,p_revision:data.revision},current.token)
-          : await supabase.rpc('gi_catalog',{p_action:action,p_data:data},current.token);
+          : action==='audit_resource'
+            ? await supabase.rpc('gi_save_audit_resource',{p_data:data},current.token)
+            : await supabase.rpc('gi_catalog',{p_action:action,p_data:data},current.token);
         return json(res,200,{result});
       } catch(cause) {
         const issue={

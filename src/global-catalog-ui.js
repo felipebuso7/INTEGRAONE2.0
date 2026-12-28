@@ -80,12 +80,29 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
     #gi-work .gi-preview :is(h3,h4){margin:12px 0 6px}
     #gi-work .gi-preview-resource p{margin:4px 0 8px}
     #gi-work .gi-preview-kit{margin-top:12px}
+    #gi-work .gi-preview-toolbar{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:8px;margin:16px 0}
+    #gi-work .gi-preview-nav{margin:12px 0;display:flex;flex-wrap:wrap;gap:8px}
+    #gi-work .gi-preview-nav a{padding:8px 12px;color:var(--gi-green);border-bottom:2px solid var(--gi-line)}
+    #gi-work .gi-preview-nav a:hover{border-color:var(--gi-green)}
+    #gi-work .gi-timeline{list-style:none;padding:0;margin:12px 0}
+    #gi-work .gi-timeline>li{border-inline-start:2px solid var(--gi-line);padding:0 0 12px 16px}
+    #gi-work .gi-timeline small{display:block;color:var(--gi-muted)}
+    #gi-work .gi-timeline details{margin-inline-start:0}
+    #gi-work .gi-timeline summary{font-weight:600}
+    #gi-work .gi-library li{padding-block:8px;border-bottom:1px solid var(--gi-line)}
+    #gi-work .gi-library li:last-child{border-bottom:0}
+    #gi-work .gi-library-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+    #gi-work .gi-library-heading label{min-width:min(240px,100%)}
+    #gi-work .gi-audit-stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;padding:0;list-style:none}
+    #gi-work .gi-audit-stages li{padding:8px;border-top:2px solid var(--gi-line)}
+    #gi-work .gi-audit-stages strong{display:block}
     #gi-work .gi-preview ol{padding-inline-start:clamp(12px,2vw,24px)}
     @media(min-width:761px){#gi-work :is(.gi-outline,.gi-context){height:clamp(310px,58dvh,650px)}}
     @media(max-width:1040px){#gi-results thead th:last-child{width:92px}}
     @media(max-width:760px){
       #gi-work .gi-heading{align-items:flex-start;flex-wrap:wrap}
       #gi-work .gi-workspace{grid-template-columns:minmax(0,1fr)}
+      #gi-work .gi-preview-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       #gi-results thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
       #gi-results :is(table,tbody){display:block}
       #gi-results tr.entry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:8px;border-bottom:1px solid var(--gi-line)}
@@ -138,7 +155,19 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
   const kinds={standard:'Norma',award:'Programa de premiação'};
   const btn=(a,label,value='',tone='secondary',className='')=>`<button type="button" class="secondary ${className}" data-tone="${tone}" data-do="${a}" data-value="${esc(value)}">${esc(label)}</button>`;
   const options=(dict,v)=>Object.entries(dict).map(([k,t])=>`<option value="${esc(k)}" ${String(v)===k?'selected':''}>${esc(t)}</option>`).join('');
-  const assetLabels={question:'Pergunta',task:'Tarefa',form_field:'Campo de formulário',evidence:'Evidência',document:'Documento'};
+  const auditLabels={process:'Processo relacionado',interview_question:'Pergunta de entrevista',audit_question:'Pergunta de auditoria',objective_evidence:'Evidência objetiva sugerida',nonconformity:'Modelo de não conformidade'};
+  const assetLabels={question:'Pergunta',task:'Tarefa',form_field:'Campo de formulário',evidence:'Evidência',document:'Documento',...auditLabels};
+  actions.audit_resource='Recurso de auditoria salvo';
+  const auditFields={description:'Descrição',topic:'Tema',causes:'Possíveis causas',actions:'Ações corretivas sugeridas',closureEvidence:'Evidências sugeridas de fechamento'};
+  const resourceDetails=asset=>{
+    try{return JSON.parse(asset.instructions)||{}}catch{return {description:asset.instructions}}
+  };
+  const auditContent=asset=>{
+    const values=resourceDetails(asset);
+    return Object.entries(auditFields).filter(([key])=>values[key]).map(([key,label])=>
+      '<p><strong>'+label+'</strong> · '+esc(values[key])+'</p>').join('');
+  };
+  const leadLabel=days=>days===0?'Dia da auditoria':days+(days===1?' dia antes':' dias antes');
   let epoch=0,busy=false,record,version,context,request,baseline,rows,selectedNode,authorized=false;
   let catalogFilter={search:'',editorial:'',availability:''}, expanded=new Set(), detailTab='geral';
   const normalize=value=>String(value??'').normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('pt-BR').trim();
@@ -305,10 +334,10 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
         const list=materials.filter(asset=>kinds.includes(asset.kind));
         return '<section class="gi-materials"><h4>'+title+'</h4>'+
           (list.length?'<ul>'+list.map(a=>'<li><strong>'+esc(assetLabels[a.kind])+'</strong> · '+esc(a.title)+
-            (a.instructions&&a.kind!=='form_field'?'<p>'+esc(a.instructions)+'</p>':'')+
-            (draft?btn('asset','Editar '+assetLabels[a.kind].toLowerCase(),a.kind+':'+n.id+':'+a.id):'')+'</li>').join('')+'</ul>':
+            (Object.hasOwn(auditLabels,a.kind)?auditContent(a):a.instructions&&a.kind!=='form_field'?'<p>'+esc(a.instructions)+'</p>':'')+
+            (draft?btn('asset','Editar '+assetLabels[a.kind].toLowerCase(),a.kind+':'+n.id+':'+a.id,'tertiary'):'')+'</li>').join('')+'</ul>':
             '<p class="muted">Nenhum recurso vinculado.</p>')+
-          (draft?'<div class="gi-actions">'+kinds.map(kind=>btn('asset','Adicionar '+assetLabels[kind].toLowerCase(),kind+':'+n.id)).join('')+'</div>':'')+'</section>';
+          (draft?'<div class="gi-actions">'+kinds.map(kind=>btn('asset','Adicionar '+assetLabels[kind].toLowerCase(),kind+':'+n.id,'tertiary')).join('')+'</div>':'')+'</section>';
       };
       const work=n.kind.endsWith('requirement')||n.kind==='rite';
       const childCount=(children.get(n.id)||[]).length;
@@ -331,6 +360,9 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
         tabs.documentos=['Documentos e evidências',facts([['Evidência esperada',n.evidence],['Critério de aceite',n.acceptance]])+materialGroup('Recursos documentais',['document','evidence'])];
         tabs.responsaveis=['Responsabilidades',facts([['Papel responsável',n.responsible||'A definir'],['Papel aprovador',n.approver||'A definir']])];
       }
+      tabs.auditoria=['Auditoria',materialGroup('Processos e roteiros',['process','interview_question','audit_question'])+
+        materialGroup('Biblioteca de evidências',['objective_evidence'])+
+        materialGroup('Banco de não conformidades',['nonconformity'])];
       if(!tabs[detailTab])detailTab='geral';
       const contextualActions=(next?btn(next,'Adicionar '+types[next].toLowerCase(),n.id,'tertiary'):'')+
         (n.kind==='phase'?btn('requirement','Adicionar item da fase',n.id,'tertiary'):'')+
@@ -339,8 +371,8 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
         (n.kind==='phase'&&normalize(n.title)==='auditoria externa'?btn('audit_stages',actions.audit_stages,n.id,'tertiary'):'');
       return `<div class="gi-context-head"><div><small>${esc(types[n.kind])} · ${esc(n.position)}${n.enabled?'':' · Inativo'}</small><h3>${esc(n.title)}</h3></div>
         ${draft?'<div class="gi-actions">'+btn('edit','Editar',n.id,'primary')+(contextualActions?'<details class="gi-menu"><summary>Adicionar</summary><div>'+contextualActions+'</div></details>':'')+'</div>':''}</div>
-        ${work?'<div class="gi-tabs" role="group" aria-label="Detalhes do item">'+Object.entries(tabs).map(([key,[name]])=>
-          '<button type="button" class="secondary" data-detail-tab="'+key+'" aria-pressed="'+(detailTab===key)+'">'+name+'</button>').join('')+'</div>':''}
+        ${'<div class="gi-tabs" role="group" aria-label="Detalhes do item">'+Object.entries(tabs).map(([key,[name]])=>
+          '<button type="button" class="secondary" data-detail-tab="'+key+'" aria-pressed="'+(detailTab===key)+'">'+name+'</button>').join('')+'</div>'}
         ${Object.entries(tabs).map(([key,[,content]])=>'<div data-detail-panel="'+key+'" '+(detailTab===key?'':'hidden')+'>'+content+'</div>').join('')}`;
     };
     const operation=a=>btn(a,actions[a]);
@@ -353,7 +385,7 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
     }
     const preparationHtml=preparation.size?'<details><summary>Kit de pré-auditoria</summary>'+
       [...preparation].sort(([a],[b])=>b-a).map(([days,items])=>'<section><h3>'+
-        (days?esc(days)+(days===1?' dia antes':' dias antes'):'Dia da auditoria')+'</h3><ul>'+
+        leadLabel(days)+'</h3><ul>'+
         items.map(item=>'<li>'+btn('locate',item.title,item.id)+'</li>').join('')+'</ul></section>').join('')+'</details>':'';
     const children=new Map();
     const parentKinds={clause:['phase','clause'],criterion:['phase'],requirement:['clause','criterion','phase'],subrequirement:['requirement'],rite:['requirement','phase']};
@@ -465,9 +497,19 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
     }
     const periods={none:'Sem recorrência',monthly:'Mensal',quarterly:'Trimestral',semiannual:'Semestral',annual:'Anual',custom:'Personalizada'};
     const fieldTypes={text:'Texto',select:'Seleção',multiple:'Múltipla escolha',date:'Data',number:'Número',checklist:'Checklist',attachment:'Anexo'};
-    const used=[], phases=groups.get(null)||[];
-    const branch=(item,opened=false)=>{
-      used.push(item);
+    const phases=(groups.get(null)||[]).filter(item=>item.kind==='phase');
+    const catalog=[];
+    function collect(node,path=[],processes=[]){
+      const parents=[...path,node];
+      const related=[...new Set([...processes,...(materialsByNode.get(node.id)||[]).filter(a=>a.kind==='process').map(a=>a.title)])];
+      catalog.push({node,path:parents,processes:related});
+      for(const child of groups.get(node.id)||[])collect(child,parents,related);
+    }
+    phases.forEach(phase=>collect(phase));
+    const library=kind=>catalog.flatMap(({node,path,processes})=>(materialsByNode.get(node.id)||[])
+      .filter(a=>kind==='objective_evidence'?['objective_evidence','evidence'].includes(a.kind):a.kind===kind)
+      .map(asset=>({asset,context:[...path.map(n=>n.title),...processes,node.responsible].filter(Boolean).join(' › ')})));
+    const branch=(item,visible,opened=false,expandChildren=false)=>{
       const materials=materialsByNode.get(item.id)||[];
       const work=item.kind.endsWith('requirement')||item.kind==='rite';
       const expected=work?[
@@ -499,28 +541,84 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
       }).join('')+'</ul></section>':'';
       const checklist=['checklist','selection'].includes(item.response)&&item.choices?'<section class="gi-preview-resource"><h4>'+esc(responses[item.response])+'</h4><ul>'+
         item.choices.split('\n').filter(Boolean).map(choice=>'<li>'+esc(choice)+'</li>').join('')+'</ul></section>':'';
-      const child=(groups.get(item.id)||[]).map(n=>branch(n)).join('');
+      const child=(groups.get(item.id)||[]).filter(n=>visible.has(n.id)).map(n=>branch(n,visible,expandChildren,expandChildren)).join('');
       return '<li><details '+(opened?'open':'')+'><summary>'+esc(types[item.kind]+' · '+item.title)+'</summary>'+
         (item.interpretation||item.summary?'<p>'+esc(item.interpretation||item.summary)+'</p>':'')+
         (expected.length?'<dl>'+expected.filter(([,value])=>value).map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>':'')+
         section('Perguntas',fields('question'))+section('Formulário',fields('form_field'))+section('Tarefas',fields('task'))+checklist+
-        section('Documentos e evidências',fields('document'))+(child?'<ol>'+child+'</ol>':'')+'</details></li>';
+        section('Documentos e evidências',fields('document'))+
+        section('Processos relacionados',fields('process').map(a=>({...a,instructions:resourceDetails(a).description})))+
+        section('Roteiro de entrevista e auditoria',materials.filter(a=>['interview_question','audit_question'].includes(a.kind))
+          .map(a=>({...a,instructions:resourceDetails(a).description})))+
+        (child?'<ol>'+child+'</ol>':'')+'</details></li>';
     };
-    const journey=phases.filter(item=>item.kind==='phase').map((phase,index)=>branch(phase,index===0)).join('');
     const kit=new Map();
-    for(const item of used){
+    for(const {node:item} of catalog){
       if(item.audit_lead_days==null)continue;
       const list=kit.get(item.audit_lead_days)||[];
       list.push(item);kit.set(item.audit_lead_days,list);
     }
+    const totalKit=[...kit.values()].flat();
+    const configured=totalKit.filter(item=>item.responsible?.trim()&&item.evidence?.trim()&&item.acceptance?.trim()).length;
+    const librarySection=(id,title,description)=>`<section id="${id}" class="gi-preview gi-preview-kit gi-library">
+      <div class="gi-library-heading"><h3>${title}</h3><label>Buscar em ${title.toLocaleLowerCase('pt-BR')}<input type="search"></label></div>
+      <p class="muted">${description}</p><div data-library-results></div></section>`;
     address(record.model.id,version.id,selectedNode,'previa');
     panel.innerHTML=`<div role="navigation" class="gi-location" aria-label="Localização">${btn('list','Banco de Normas','','tertiary')} <span aria-hidden="true">›</span> ${btn('editor','Voltar ao editor','','tertiary')}</div>
       <div class="gi-heading"><div><h2 tabindex="-1">Prévia da implantação</h2><p class="muted">${esc(version.title)} · v${esc(version.revision)} · ${esc(states[version.state])}</p></div></div>
       <p class="muted">As datas e os responsáveis individuais são definidos na implantação.</p>
-      <section class="gi-preview" aria-label="Jornada que será aplicada">${journey?'<ol>'+journey+'</ol>':'<p>Nenhuma fase ativa.</p>'}</section>
-      ${kit.size?'<section class="gi-preview gi-preview-kit"><h3>Kit de pré-auditoria</h3>'+[...kit].sort(([a],[b])=>b-a).map(([days,list])=>
-        '<h4>'+(days?esc(days)+(days===1?' dia antes':' dias antes'):'Dia da auditoria')+'</h4><ul>'+list.map(i=>
-          '<li>'+esc(i.title)+'</li>').join('')+'</ul>').join('')+'</section>':''}`;
+      <div class="gi-preview-nav" role="navigation" aria-label="Seções da prévia"><a href="#gi-preview-journey">Jornada</a><a href="#gi-preview-kit">Kit de pré-auditoria</a><a href="#gi-preview-evidence">Evidências</a><a href="#gi-preview-nc">Modelos de NC</a><a href="#gi-preview-audit">Auditoria</a></div>
+      <section id="gi-preview-journey" class="gi-preview" aria-label="Jornada que será aplicada"><h3>Jornada da implantação</h3>
+        <div class="gi-preview-toolbar">
+          <label>Buscar requisito ou cláusula<input id="gi-preview-term" type="search"></label>
+          <label>Fase<select id="gi-preview-phase">${options({'':'Todas',...Object.fromEntries(phases.map(p=>[p.id,p.title]))})}</select></label>
+          <label>Processo<select id="gi-preview-process">${options({'':'Todos',...Object.fromEntries([...new Set(catalog.flatMap(i=>i.processes))].sort().map(p=>[p,p]))})}</select></label>
+          <label>Papel responsável<select id="gi-preview-role">${options({'':'Todos',...Object.fromEntries([...new Set(catalog.map(i=>i.node.responsible).filter(Boolean))].sort().map(r=>[r,r]))})}</select></label>
+        </div><div id="gi-preview-results"></div></section>
+      <section id="gi-preview-kit" class="gi-preview gi-preview-kit"><h3>Kit de pré-auditoria</h3>
+        ${kit.size?`<p><strong>${configured} de ${totalKit.length}</strong> atividades com papel responsável, evidência e critério de aceite definidos</p>
+        <p class="muted">Prazo previsto: data da auditoria menos a antecedência. A regra de prontidão da execução considera atividades aplicáveis validadas sobre o total aplicável. A prévia mede a configuração do kit.</p>
+        <ol class="gi-timeline">${[...kit].sort(([a],[b])=>b-a).map(([days,list])=>'<li><details open><summary>'+leadLabel(days)+
+          (days===0?'':' da auditoria')+' · '+count(list.length,'atividade')+'</summary><ul>'+list.map(item=>
+          '<li><details><summary>'+esc(item.reference_code?item.reference_code+' · '+item.title:item.title)+'</summary><small>Status inicial · Não iniciada</small><p>'+esc(item.interpretation||item.summary||'Orientação a definir')+
+          '</p><p>Papel responsável · '+esc(item.responsible||'A definir')+'</p><p>Evidência esperada · '+esc(item.evidence||'A definir')+
+          '</p><p>Critério de aceite · '+esc(item.acceptance||'A definir')+'</p></details></li>').join('')+'</ul></details></li>').join('')}</ol>`:'<p>Nenhuma atividade tem antecedência de auditoria configurada.</p>'}
+      </section>
+      ${librarySection('gi-preview-evidence','Evidências sugeridas','Referências editoriais para orientar a coleta de evidências do cliente.')}
+      ${librarySection('gi-preview-nc','Modelos de não conformidade','Sugestões para análise do auditor. O registro de uma constatação exige verificação na execução.')}
+      <section id="gi-preview-audit" class="gi-preview gi-preview-kit"><h3>Jornada da auditoria</h3>
+        <ol class="gi-audit-stages">
+          <li><strong>Planejar</strong><a href="#gi-preview-kit">Kit de pré-auditoria</a></li>
+          <li><strong>Auditar</strong><a href="#gi-preview-journey">Roteiros por requisito</a></li>
+          <li><strong>Registrar</strong><a href="#gi-preview-evidence">Evidências sugeridas</a></li>
+          <li><strong>Tratar</strong><a href="#gi-preview-nc">Modelos de NC</a></li>
+          <li><strong>Entregar</strong><span>Relatório e PDF na auditoria do cliente</span></li>
+        </ol>
+      </section>`;
+    const term=find('#gi-preview-term'),phase=find('#gi-preview-phase'),process=find('#gi-preview-process'),role=find('#gi-preview-role');
+    const updateJourney=()=>{
+      const visible=new Set(), search=normalize(term.value), filtering=Boolean(search||phase.value||process.value||role.value);
+      for(const item of catalog){
+        if((phase.value&&item.path[0].id!==phase.value)||(process.value&&!item.processes.includes(process.value))||
+          (role.value&&item.node.responsible!==role.value)||!normalize([...item.path.flatMap(n=>[n.title,n.reference_code]),item.node.summary].join(' ')).includes(search))continue;
+        item.path.forEach(n=>visible.add(n.id));
+      }
+      const journey=phases.filter(p=>visible.has(p.id)).map((p,index)=>branch(p,visible,filtering||index===0,filtering)).join('');
+      find('#gi-preview-results').innerHTML=journey?'<ol>'+journey+'</ol>':'<p>Nenhuma etapa corresponde aos filtros.</p>';
+    };
+    term.oninput=phase.onchange=process.onchange=role.onchange=updateJourney;
+    updateJourney();
+    for(const [selector,kind] of [['#gi-preview-evidence','objective_evidence'],['#gi-preview-nc','nonconformity']]){
+      const section=find(selector), control=section.querySelector('input'), entries=library(kind);
+      const update=()=>{
+        const matches=entries.filter(({asset,context})=>normalize([asset.title,asset.instructions,context].join(' ')).includes(normalize(control.value)));
+        section.querySelector('[data-library-results]').innerHTML=matches.length?'<ul>'+matches.map(({asset,context})=>
+          '<li><details><summary>'+esc(asset.title)+'</summary><p class="muted">'+esc(context)+'</p>'+
+          (asset.kind==='evidence'?'<p>'+esc(asset.instructions)+'</p>':auditContent(asset))+'</details></li>').join('')+'</ul>':
+          '<p>'+ (entries.length?'Nenhum resultado para a busca.':'Nenhum modelo configurado nesta versão.')+'</p>';
+      };
+      control.oninput=update;update();
+    }
     panel.querySelector('h2').focus();
   }
   function edit(a,value='',adoption){
@@ -573,7 +671,13 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
       const existing=(record.assets||[]).find(item=>item.edition===version.id&&item.id===id);
       request.data={...context,kind:assetKind,parent,id:id||null};
       fields=field('title',assetLabels[assetKind],'text',true,existing?.title||'');
-      if(assetKind==='form_field'){
+      if(Object.hasOwn(auditLabels,assetKind)){
+        request.op='audit_resource';
+        const details=existing?resourceDetails(existing):{};
+        const keys=assetKind==='nonconformity'?['description','causes','actions','closureEvidence']:
+          assetKind==='objective_evidence'?['description','topic']:['description'];
+        fields+=keys.map(key=>field(key,auditFields[key],key==='topic'?'text':'area',assetKind!=='process'&&key!=='topic',details[key]||'')).join('');
+      }else if(assetKind==='form_field'){
         const cfg=existing?JSON.parse(existing.instructions):{};
         fields+=field('fieldType','Tipo',{text:'Texto',select:'Seleção',multiple:'Múltipla escolha',date:'Data',number:'Número',checklist:'Checklist',attachment:'Anexo'},true,cfg.type||'text');
         fields+=field('fieldRequired','Obrigatório',{true:'Sim',false:'Não'},true,cfg.required??true);
