@@ -332,12 +332,12 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
       const materials=materialsByNode.get(n.id)||[];
       const materialGroup=(title,kinds)=>{
         const list=materials.filter(asset=>kinds.includes(asset.kind));
-        return '<section class="gi-materials"><h4>'+title+'</h4>'+
+        return '<div class="gi-materials"><h4>'+title+'</h4>'+
           (list.length?'<ul>'+list.map(a=>'<li><strong>'+esc(assetLabels[a.kind])+'</strong> · '+esc(a.title)+
             (Object.hasOwn(auditLabels,a.kind)?auditContent(a):a.instructions&&a.kind!=='form_field'?'<p>'+esc(a.instructions)+'</p>':'')+
             (draft?btn('asset','Editar '+assetLabels[a.kind].toLowerCase(),a.kind+':'+n.id+':'+a.id,'tertiary'):'')+'</li>').join('')+'</ul>':
             '<p class="muted">Nenhum recurso vinculado.</p>')+
-          (draft?'<div class="gi-actions">'+kinds.map(kind=>btn('asset','Adicionar '+assetLabels[kind].toLowerCase(),kind+':'+n.id,'tertiary')).join('')+'</div>':'')+'</section>';
+          (draft?'<div class="gi-actions">'+kinds.map(kind=>btn('asset','Adicionar '+assetLabels[kind].toLowerCase(),kind+':'+n.id,'tertiary')).join('')+'</div>':'')+'</div>';
       };
       const work=n.kind.endsWith('requirement')||n.kind==='rite';
       const childCount=(children.get(n.id)||[]).length;
@@ -522,7 +522,7 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
           ['Registro previsto',({minutes:'Ata',report:'Relatório'})[sequence.output]]);
       }
       const fields=kind=>materials.filter(a=>a.kind===kind||(kind==='document'&&a.kind==='evidence'));
-      const section=(label,list)=>list.length?'<section class="gi-preview-resource"><h4>'+label+'</h4><ul>'+list.map(a=>{
+      const section=(label,list)=>list.length?'<div class="gi-preview-resource"><h4>'+label+'</h4><ul>'+list.map(a=>{
         let note=a.instructions||'';
         if(a.kind==='form_field'){
           try{
@@ -531,9 +531,9 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
           }catch{note='Configuração pendente';}
         }
         return '<li><strong>'+esc(assetLabels[a.kind]+' · '+a.title)+'</strong>'+(note?'<p>'+esc(note)+'</p>':'')+'</li>';
-      }).join('')+'</ul></section>':'';
-      const checklist=['checklist','selection'].includes(item.response)&&item.choices?'<section class="gi-preview-resource"><h4>'+esc(responses[item.response])+'</h4><ul>'+
-        item.choices.split('\n').filter(Boolean).map(choice=>'<li>'+esc(choice)+'</li>').join('')+'</ul></section>':'';
+      }).join('')+'</ul></div>':'';
+      const checklist=['checklist','selection'].includes(item.response)&&item.choices?'<div class="gi-preview-resource"><h4>'+esc(responses[item.response])+'</h4><ul>'+
+        item.choices.split('\n').filter(Boolean).map(choice=>'<li>'+esc(choice)+'</li>').join('')+'</ul></div>':'';
       const child=(groups.get(item.id)||[]).filter(n=>visible.has(n.id)).map(n=>branch(n,visible,expandChildren,expandChildren)).join('');
       return '<li><details '+(opened?'open':'')+'><summary>'+esc(types[item.kind]+' · '+item.title)+'</summary>'+
         (item.interpretation||item.summary?'<p>'+esc(item.interpretation||item.summary)+'</p>':'')+
@@ -553,22 +553,22 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
     }
     const totalKit=[...kit.values()].flat();
     const configured=totalKit.filter(item=>item.responsible?.trim()&&item.evidence?.trim()&&item.acceptance?.trim()).length;
-    const librarySection=(id,title,description)=>`<section id="${id}" class="gi-preview gi-preview-kit gi-library">
-      <div class="gi-library-heading"><h3>${title}</h3><label>Buscar em ${title.toLocaleLowerCase('pt-BR')}<input type="search"></label></div>
-      <p class="muted">${description}</p><div data-library-results></div></section>`;
+    const librarySection=(id,title,description)=>`<div id="${id}" role="region" aria-labelledby="${id}-heading" class="gi-preview gi-preview-kit gi-library">
+      <div class="gi-library-heading"><h3 id="${id}-heading">${title}</h3><label>Buscar em ${title.toLocaleLowerCase('pt-BR')}<input type="search"></label></div>
+      <p class="muted">${description}</p><div data-library-results></div></div>`;
     address(record.model.id,version.id,selectedNode,'previa');
     panel.innerHTML=`<div role="navigation" class="gi-location" aria-label="Localização">${btn('list','Banco de Normas','','tertiary')} <span aria-hidden="true">›</span> ${btn('editor','Voltar ao editor','','tertiary')}</div>
       <div class="gi-heading"><div><h2 tabindex="-1">Prévia da implantação</h2><p class="muted">${esc(version.title)} · v${esc(version.revision)} · ${esc(states[version.state])}</p></div></div>
       <p class="muted">As datas e os responsáveis individuais são definidos na implantação.</p>
       <div class="gi-preview-nav" role="navigation" aria-label="Seções da prévia"><a href="#gi-preview-journey">Jornada</a><a href="#gi-preview-kit">Kit de pré-auditoria</a><a href="#gi-preview-evidence">Evidências</a><a href="#gi-preview-nc">Modelos de NC</a><a href="#gi-preview-audit">Auditoria</a></div>
-      <section id="gi-preview-journey" class="gi-preview" aria-label="Jornada que será aplicada"><h3>Jornada da implantação</h3>
+      <div id="gi-preview-journey" role="region" class="gi-preview" aria-label="Jornada que será aplicada"><h3>Jornada da implantação</h3>
         <div class="gi-preview-toolbar">
           <label>Buscar requisito ou cláusula<input id="gi-preview-term" type="search"></label>
           <label>Fase<select id="gi-preview-phase">${options({'':'Todas',...Object.fromEntries(phases.map(p=>[p.id,p.title]))})}</select></label>
           <label>Processo<select id="gi-preview-process">${options({'':'Todos',...Object.fromEntries([...new Set(catalog.flatMap(i=>i.processes))].sort().map(p=>[p,p]))})}</select></label>
           <label>Papel responsável<select id="gi-preview-role">${options({'':'Todos',...Object.fromEntries([...new Set(catalog.map(i=>i.node.responsible).filter(Boolean))].sort().map(r=>[r,r]))})}</select></label>
-        </div><div id="gi-preview-results"></div></section>
-      <section id="gi-preview-kit" class="gi-preview gi-preview-kit"><h3>Kit de pré-auditoria</h3>
+        </div><div id="gi-preview-results"></div></div>
+      <div id="gi-preview-kit" role="region" aria-label="Kit de pré-auditoria" class="gi-preview gi-preview-kit"><h3>Kit de pré-auditoria</h3>
         ${kit.size?`<p><strong>${configured} de ${totalKit.length}</strong> atividades com papel responsável, evidência e critério de aceite definidos</p>
         <p class="muted">Prazo previsto: data da auditoria menos a antecedência. A regra de prontidão da execução considera atividades aplicáveis validadas sobre o total aplicável. A prévia mede a configuração do kit.</p>
         <ol class="gi-timeline">${[...kit].sort(([a],[b])=>b-a).map(([days,list])=>'<li><details open><summary>'+leadLabel(days)+
@@ -576,10 +576,10 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
           '<li><details><summary>'+esc(item.reference_code?item.reference_code+' · '+item.title:item.title)+'</summary><small>Status inicial · Não iniciada</small><p>'+esc(item.interpretation||item.summary||'Orientação a definir')+
           '</p><p>Papel responsável · '+esc(item.responsible||'A definir')+'</p><p>Evidência esperada · '+esc(item.evidence||'A definir')+
           '</p><p>Critério de aceite · '+esc(item.acceptance||'A definir')+'</p></details></li>').join('')+'</ul></details></li>').join('')}</ol>`:'<p>Nenhuma atividade tem antecedência de auditoria configurada.</p>'}
-      </section>
+      </div>
       ${librarySection('gi-preview-evidence','Evidências sugeridas','Referências editoriais para orientar a coleta de evidências do cliente.')}
       ${librarySection('gi-preview-nc','Modelos de não conformidade','Sugestões para análise do auditor. O registro de uma constatação exige verificação na execução.')}
-      <section id="gi-preview-audit" class="gi-preview gi-preview-kit"><h3>Jornada da auditoria</h3>
+      <div id="gi-preview-audit" role="region" aria-label="Jornada da auditoria" class="gi-preview gi-preview-kit"><h3>Jornada da auditoria</h3>
         <ol class="gi-audit-stages">
           <li><strong>Planejar</strong><a href="#gi-preview-kit">Kit de pré-auditoria</a></li>
           <li><strong>Auditar</strong><a href="#gi-preview-journey">Roteiros por requisito</a></li>
@@ -587,7 +587,7 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
           <li><strong>Tratar</strong><a href="#gi-preview-nc">Modelos de NC</a></li>
           <li><strong>Entregar</strong><span>Relatório e PDF na auditoria do cliente</span></li>
         </ol>
-      </section>`;
+      </div>`;
     const term=find('#gi-preview-term'),phase=find('#gi-preview-phase'),process=find('#gi-preview-process'),role=find('#gi-preview-role');
     const updateJourney=()=>{
       const visible=new Set(), search=normalize(term.value), filtering=Boolean(search||phase.value||process.value||role.value);
