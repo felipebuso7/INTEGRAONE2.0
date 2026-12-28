@@ -11,37 +11,60 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
     #gi-catalog article{padding:12px 0}
     #standards.gi-global > :is(.io-heading-row,h1,p.muted){display:none!important}
     #standards.gi-editor-view #gi-catalog > :is(#gi-open,#gi-local){display:none}
-    #gi-work{--gi-line:var(--io-color-border,#d6e2df);--gi-green:var(--io-color-primary,#096550);--gi-surface:var(--io-color-surface,#fff)}
+    #gi-work{--gi-line:var(--io-line,var(--io-color-border,#d6e2df));--gi-green:var(--io-color-brand,#096550);--gi-surface:var(--io-color-surface,#fff);--gi-muted:var(--io-color-text-subtle,#486861);--gi-radius:var(--io-radius-card,8px)}
     #gi-work .gi-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:20px 0 12px}
     #gi-work .gi-heading h2{font-size:clamp(1.25rem,2vw,1.65rem);line-height:1.25;margin:0}
     #gi-work .gi-heading p{margin:4px 0 0}
     #gi-work .gi-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-    #gi-work :is([data-do=create],[data-do=publish]){background:var(--gi-green);color:#fff}
-    #gi-work .gi-filters{padding:12px;background:var(--gi-surface);border:1px solid var(--gi-line);border-radius:8px}
+    #gi-work button[data-tone=primary]{background:var(--gi-green);border-color:var(--gi-green);color:#fff}
+    #gi-work button[data-tone=tertiary]{background:transparent;border-color:transparent;color:var(--gi-green)}
+    #gi-work button[data-tone=tertiary]:hover{background:#eef5f2}
+    #gi-work .gi-filters{padding:0;margin-block:16px}
     #gi-work .gi-filters label:first-child{flex:1 1 220px}
-    #gi-results{list-style:none;padding:0;margin:0;border:1px solid var(--gi-line);border-radius:8px}
-    #gi-results .entry{display:grid;grid-template-columns:minmax(150px,2fr) minmax(105px,1fr) minmax(125px,1fr) auto;gap:16px}
-    #gi-results small,#gi-results strong{display:block}
-    #gi-results small{color:var(--io-color-text-muted,#486861);margin-block:2px}
+    #gi-results{border:1px solid var(--gi-line);border-radius:var(--gi-radius);background:var(--gi-surface)}
+    #gi-results table{width:100%;border-spacing:0;table-layout:fixed;margin:0}
+    #gi-results :is(th,td){text-align:start;padding:12px;border:0;border-bottom:1px solid var(--gi-line);background:transparent}
+    #gi-results thead th{font-size:.875rem;background:#f2f6f5}
+    #gi-results thead th:first-child{width:34%}
+    #gi-results thead th:last-child{width:104px;text-align:end}
+    #gi-results tr:last-child td{border-bottom:0}
+    #gi-results td small,#gi-results td strong{display:block}
+    #gi-results td small{color:var(--gi-muted)}
+    #gi-results .gi-actions{justify-content:flex-end}
+    #gi-results .gi-open-editor{text-align:start;padding-inline:0;min-height:40px;color:var(--gi-green);text-decoration:underline;text-underline-offset:3px}
+    #gi-results .gi-available{color:var(--gi-green);font-weight:600}
+    #gi-results .gi-col-label{display:none}
+    #gi-work .gi-empty{padding:24px;margin:0;color:var(--gi-muted)}
     #gi-work details.gi-menu{position:relative;border:0;margin:0}
-    #gi-work .gi-menu summary{padding:8px 4px;color:var(--gi-green)}
+    #gi-work .gi-menu summary{min-height:40px;padding:8px;color:var(--gi-green)}
     #gi-work .gi-menu > div{position:absolute;right:0;z-index:4;display:grid;gap:4px;width:max-content;max-width:min(230px,80vw);padding:8px;border:1px solid var(--gi-line);border-radius:8px;background:var(--gi-surface)}
     #gi-work .gi-menu button{text-align:left}
+    #gi-work :is(.gi-location,.gi-breadcrumb,.gi-outline nav,.gi-form-tabs){position:static;max-height:none;width:auto;background:transparent;border:0}
     #gi-work .gi-location,#gi-work .gi-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.875rem}
     #gi-work .gi-location button{padding-inline:8px}
     #gi-work .gi-editor-tools{align-items:center}
-    #gi-work .gi-workspace{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2fr);margin:12px 0;border:1px solid var(--gi-line);border-radius:8px;background:var(--gi-surface)}
-    #gi-work .gi-outline{min-width:0;display:flex;flex-direction:column;border-inline-end:1px solid var(--gi-line)}
+    #gi-work .gi-workspace{display:grid;grid-template-columns:minmax(240px,30%) minmax(0,1fr);margin:12px 0;border:1px solid var(--gi-line);border-radius:var(--gi-radius);background:var(--gi-surface);padding:0}
+    #gi-work .gi-outline{min-width:0;display:flex;flex-direction:column;border-inline-end:1px solid var(--gi-line);background:#f5f8f7}
     #gi-work .gi-outline-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px}
     #gi-work .gi-outline-head h3{margin:0}
     #gi-work .gi-tree-tools{display:grid;gap:8px;padding:0 12px 12px;border-bottom:1px solid var(--gi-line)}
-    #gi-work .gi-outline nav{padding:8px;overflow:auto;flex:1}
-    #gi-work .gi-context{min-width:0;padding:16px;overflow:auto}
+    #gi-work .gi-outline nav{display:block;padding:8px;overflow:auto;flex:1;min-height:0;align-self:stretch}
+    #gi-work .gi-context{min-width:0;padding:20px;overflow:auto}
+    #gi-work .gi-context-head{display:flex;flex-wrap:wrap;align-items:start;justify-content:space-between;gap:12px}
+    #gi-work .gi-context-head h3{margin:0;font-size:1.25rem}
+    #gi-work .gi-context-head small{display:block;color:var(--gi-muted)}
+    #gi-work .gi-context-head + .gi-tabs{margin-top:16px}
+    #gi-work .gi-tabs,#gi-work .gi-form-tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--gi-line)}
+    #gi-work :is(.gi-tabs,.gi-form-tabs) button{border:0;border-radius:0;background:transparent;color:var(--gi-muted);margin:0;padding-inline:8px}
+    #gi-work :is(.gi-tabs,.gi-form-tabs) button[aria-pressed=true]{border-bottom:2px solid var(--gi-green);color:var(--gi-green)}
+    #gi-work .gi-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px;margin:16px 0}
+    #gi-work .gi-facts dt{color:var(--gi-muted);font-size:.875rem}
+    #gi-work .gi-facts dd{margin:0;font-weight:600}
     #gi-work .gi-breadcrumb{color:var(--io-color-text-muted,#486861);margin-bottom:12px}
     #gi-work .gi-workspace ul{list-style:none;padding-inline-start:12px;margin:4px 0}
     #gi-work .gi-outline nav > ul{padding:0}
     #gi-work .gi-outline button[data-gi-select]{width:100%;display:block;text-align:start;border:0;padding:8px;background:transparent}
-    #gi-work .gi-outline button[aria-current=true]{font-weight:700;background:#d7eee7;color:#103832}
+    #gi-work .gi-outline button[aria-current=true]{font-weight:700;background:#d7eee7;color:#103832;box-shadow:inset 3px 0 var(--gi-green)}
     #gi-work .gi-outline button small{display:block;color:#486861}
     #gi-work .gi-branch{position:relative;padding-inline-start:26px}
     #gi-work .gi-branch > details{margin:0;border:0}
@@ -57,13 +80,21 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
     #gi-work .gi-preview-kit{margin-top:12px}
     #gi-work .gi-preview ol{padding-inline-start:clamp(12px,2vw,24px)}
     @media(min-width:761px){#gi-work :is(.gi-outline,.gi-context){height:clamp(310px,58dvh,650px)}}
-    @media(max-width:1000px){#gi-results .entry{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:1040px){#gi-results thead th:last-child{width:92px}}
     @media(max-width:760px){
       #gi-work .gi-heading{align-items:flex-start;flex-wrap:wrap}
-      #gi-work .gi-workspace,#gi-results .entry{grid-template-columns:minmax(0,1fr)}
+      #gi-work .gi-workspace{grid-template-columns:minmax(0,1fr)}
+      #gi-results thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+      #gi-results :is(table,tbody){display:block}
+      #gi-results tr.entry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:8px;border-bottom:1px solid var(--gi-line)}
+      #gi-results tr:last-child{border-bottom:0}
+      #gi-results td{display:block;padding:4px 8px;border:0}
+      #gi-results td:first-child{grid-column:1/-1}
+      #gi-results td:last-child{grid-column:2}
+      #gi-results .gi-col-label{display:block;font-weight:400;color:var(--gi-muted)}
       #gi-work .gi-outline{border-inline-end:0;border-bottom:1px solid var(--gi-line)}
       #gi-work .gi-outline nav{max-height:34dvh}
-      #gi-work .gi-context{overflow:visible}
+      #gi-work .gi-context{overflow:visible;padding:12px}
       #gi-work .gi-menu > div{position:static}
     }
     #gi-catalog details p{white-space:pre-line}
@@ -85,14 +116,13 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
     #gi-catalog .gi-materials{margin-top:16px;padding:12px;background:var(--io-color-surface,#fff);border:1px solid var(--io-color-border,#ccd9de)}
     #gi-catalog .gi-materials li{padding:6px 0}
     #gi-catalog .wide{grid-column:1/-1}
+    #gi-catalog .gi-save-actions{position:sticky;bottom:-1px;justify-content:flex-end;margin:0;padding:8px 0;background:var(--io-color-surface,#fff);border-top:1px solid var(--io-color-border,#d6e2df)}
+    #gi-catalog label.gi-check{display:flex;align-items:start;gap:8px}
+    #gi-catalog label.gi-check input{width:18px;height:18px;min-height:0;flex:none}
     #gi-catalog :focus-visible{outline:2px solid #087477;outline-offset:3px}
-    #gi-catalog .entry{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:10px;border-bottom:1px solid #d6dfe2}
     #standards.gi-global > :not(.io-heading-row,h1,p.muted,#gi-catalog),#standards.gi-global .iso-actions{display:none!important}
     #gi-catalog [aria-pressed]{margin-right:6px}
     #gi-catalog [aria-pressed=false]{background:white;color:#096550;border:1px solid #a2bcb5}
-    #gi-catalog .entry{padding:14px 16px;background:white;border-bottom:1px solid #dbe7e4}
-    #gi-catalog .entry strong{flex:1 1 240px}
-    #gi-catalog .tools [data-do=create]{background:#096550;color:white}
     #standards #standardDetail:focus{outline:none}
   </style><button type="button" id="gi-open" hidden>Modelos globais</button><button type="button" class="secondary" id="gi-local" hidden>Modelos da empresa</button>
   <p class="gi-message" role="status"></p><div id="gi-work"></div>
@@ -104,10 +134,14 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
   const responses={text:'Texto',number:'Número',date:'Data',selection:'Seleção',checklist:'Checklist',upload:'Upload',external_link:'Link',text_evidence:'Texto e evidência',document_approval:'Documento e aprovação',indicator:'Indicador numérico',justification:'Resposta com justificativa'};
   const actions={preview:'Visualizar como cliente',audit_stages:'Inserir Stage 1 e Stage 2',journey_defaults:'Inserir fases padrão',seed_loaded:'Arquivo de catálogo carregado',seed_audit_plan:'Plano de auditoria de referência',asset:'Salvar material',import_file:'Importar XLSX ou CSV',library_review:"Revisão da biblioteca",checklist_import:'Importação do checklist',create:'Nova norma',new:'Nova versão em branco',save:'Editar',duplicate:'Duplicar versão como rascunho',copy:'Duplicar modelo',publish:'Publicar versão',withdraw:'Retirar de circulação',archive:'Arquivar modelo',deactivate:'Inativar modelo',remove:'Excluir modelo',adopt:'Usar na empresa atual',node:'Salvar estrutura',import:'Importação',baseline_103:'Estrutura anterior à revisão',draft_103:'Jornada de dez fases',award_104:'Cadastro do programa'};
   const kinds={standard:'Norma',award:'Programa de premiação'};
-  const btn=(a,label,value='')=>`<button type="button" class="secondary" data-do="${a}" data-value="${esc(value)}">${esc(label)}</button>`;
+  const btn=(a,label,value='',tone='secondary',className='')=>`<button type="button" class="secondary ${className}" data-tone="${tone}" data-do="${a}" data-value="${esc(value)}">${esc(label)}</button>`;
   const options=(dict,v)=>Object.entries(dict).map(([k,t])=>`<option value="${esc(k)}" ${String(v)===k?'selected':''}>${esc(t)}</option>`).join('');
   const assetLabels={question:'Pergunta',task:'Tarefa',form_field:'Campo de formulário',evidence:'Evidência',document:'Documento'};
   let epoch=0,busy=false,record,version,context,request,baseline,rows,selectedNode,authorized=false;
+  let catalogFilter={search:'',editorial:'',availability:''}, expanded=new Set(), detailTab='geral';
+  const normalize=value=>String(value??'').normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('pt-BR').trim();
+  const availability=model=>model.status==='active'?'Disponível':'Indisponível';
+  const count=(number,unit)=>esc(number??'—')+' '+unit+(number===1?'':'s');
   const call=(action,data={})=>api('/api/global-catalog',{method:'POST',body:JSON.stringify({action,data})});
   const local=find('#gi-local');
   function address(model,edition,node,view){
@@ -136,6 +170,7 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
   function clear(){
     epoch++; accessCheck=null; authorized=false; mode(false); panel.replaceChildren(); msg.textContent='';
     record=version=context=request=rows=null; dialog.close(); form=modalForm; form.replaceChildren();
+    catalogFilter={search:'',editorial:'',availability:''};expanded.clear();detailTab='geral';selectedNode=undefined;
   }
   let accessCheck=null;
   async function access(admin){
@@ -158,34 +193,45 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
   async function load(id,selected,focusNode,view){
     if(!authorized||busy||(form!==modalForm&&!cancel()))return;
     const sameModel=record?.model.id===id;
-    if(!sameModel)treeFilter={term:'',kind:''};
+    if(!sameModel){treeFilter={term:'',kind:''};expanded.clear();detailTab='geral'}
     const turn=++epoch;
     address(id,selected,focusNode,view);
-    msg.textContent='Carregando catálogo…';panel.replaceChildren();
+    msg.className='gi-message';msg.textContent=id?'Carregando modelo…':'Carregando catálogo…';panel.replaceChildren();
     try{
       const {result}=await call(id?'get':'list',{model:id});
       if(turn!==epoch)return;
       msg.textContent='';
       if(!id){
         record=version=context=rows=null;
-        panel.innerHTML=`<div class="gi-heading"><div><h2>Banco de Normas</h2><p class="muted">Modelos globais para novas implantações</p></div>${btn('create',actions.create)}</div>
+        panel.innerHTML=`<div class="gi-heading"><div><h2>Banco de Normas</h2><p class="muted">Modelos normativos e programas de excelência</p></div>${btn('create',actions.create,'','primary')}</div>
           <div class="tools gi-filters"><label>Pesquisar norma<input type="search" placeholder="Nome, código ou edição"></label>
-          <label>Situação do modelo<select>${options({'':'Todas',active:'Ativa',inactive:'Inativa',archived:'Arquivada'})}</select></label>
-          <label>Situação editorial<select>${options({'':'Todas',draft:'Rascunho',published:'Publicada',withdrawn:'Retirada'})}</select></label></div>
-          <p class="gi-result-count muted" role="status"></p><ul id="gi-results"></ul>`;
-        const [status,editorial]=panel.querySelectorAll('select'),search=panel.querySelector('input');
+          <label>Situação editorial<select>${options({'':'Todas',draft:'Rascunho',published:'Publicada',withdrawn:'Retirada',archived:'Arquivada'})}</select></label>
+          <label>Contratação<select>${options({'':'Todas',available:'Disponível',unavailable:'Indisponível'})}</select></label>
+          ${btn('reset-filters','Limpar filtros','','tertiary')}</div>
+          <p class="gi-result-count muted" role="status"></p><div id="gi-results"></div>`;
+        const [editorial,contracting]=panel.querySelectorAll('select'),search=panel.querySelector('input');
+        search.value=catalogFilter.search;editorial.value=catalogFilter.editorial;contracting.value=catalogFilter.availability;
         const filter=()=>{
-          const models=result.filter(m=>(!status.value||m.status===status.value)&&(!editorial.value||m.edition_status===editorial.value)&&
-            [m.code,m.name,m.edition_label].join(' ').toLocaleLowerCase('pt-BR').includes(search.value.trim().toLocaleLowerCase('pt-BR')));
-          find('.gi-result-count').textContent=models.length+' modelos';
-          find('#gi-results').innerHTML=models.map(m=>`<li class="entry"><div><small>${esc(m.code)}${m.edition_label?' · '+esc(m.edition_label):''}</small><strong>${esc(m.name)}</strong></div>
-            <div><strong>${m.revision?'v'+esc(m.revision)+' · '+esc(states[m.edition_status]):'Sem versão'}</strong><small>${esc(states[m.status])}</small></div>
-            <div><strong>${m.phases??'—'} fases · ${m.requirements??'—'} requisitos</strong><small>${m.complete==null?'Configuração indisponível':esc(m.complete)+' requisitos configurados'}</small></div>
-            <div class="gi-actions">${btn('get','Abrir editor',m.id)}<details class="gi-menu"><summary>Ações</summary><div>
-              ${m.revision?btn('open-preview','Prévia da implantação',m.id):''}${btn('open-history','Histórico',m.id)}
-            </div></details></div></li>`).join('')||'<li class="entry">Nenhum modelo encontrado.</li>';
+          catalogFilter={search:search.value,editorial:editorial.value,availability:contracting.value};
+          const state=m=>m.status==='archived'?'archived':m.edition_status;
+          const models=result.filter(m=>(!editorial.value||state(m)===editorial.value)&&
+            (!contracting.value||(m.status==='active')===(contracting.value==='available'))&&
+            normalize([m.code,m.name,m.edition_label].join(' ')).includes(normalize(search.value)));
+          find('.gi-result-count').textContent=models.length+(models.length===1?' modelo':' modelos')+' de '+result.length;
+          find('#gi-results').innerHTML=models.length?`<table aria-label="Modelos do Banco de Normas"><thead><tr>
+            <th scope="col">Norma e edição</th><th scope="col">Versão e situação</th><th scope="col">Contratação</th><th scope="col">Estrutura</th><th scope="col">Ações</th>
+            </tr></thead><tbody>${models.map(m=>`<tr class="entry"><td><small>${esc(m.code)}</small>
+            ${btn('get',m.name,m.id,'tertiary','gi-open-editor')}<small>${esc(m.edition_label||'Edição a definir')}</small></td>
+            <td><strong>${m.revision?'v'+esc(m.revision):'Sem versão'}</strong><small>${esc(states[state(m)]||'Sem situação editorial')}</small></td>
+            <td class="${m.status==='active'?'gi-available':''}"><small class="gi-col-label">Contratação</small>${availability(m)}</td>
+            <td>${count(m.phases,'fase')} · ${count(m.requirements,'requisito')}</td>
+            <td><div class="gi-actions"><details class="gi-menu"><summary aria-label="${esc('Ações de '+m.name)}">Ações</summary><div>
+              ${btn('get','Abrir editor',m.id,'tertiary')}${m.revision?btn('open-preview','Prévia da implantação',m.id,'tertiary'):''}${btn('open-history','Histórico',m.id,'tertiary')}
+            </div></details></div></td></tr>`).join('')}</tbody></table>`:
+            '<p class="gi-empty">'+(result.length?'Nenhum modelo corresponde aos filtros.':'Nenhuma norma cadastrada. Use Nova norma para começar.')+'</p>';
         };
-        search.oninput=status.onchange=editorial.onchange=filter;
+        search.oninput=contracting.onchange=editorial.onchange=filter;
+        find('[data-do=reset-filters]').onclick=()=>{search.value=editorial.value=contracting.value='';filter();search.focus()};
         filter();return;
       }
       record=result;version=result.versions.find(x=>x.id===selected)||result.versions[0];
@@ -207,6 +253,7 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
     }catch(e){
       if(turn!==epoch)return;
       record=version=context=rows=null;
+      msg.className='gi-message notice error';
       msg.textContent=e.message||'Erro ao abrir o catálogo.';
       panel.innerHTML=btn('get','Tentar novamente',id||'')+btn('list','Voltar ao catálogo');
     }
@@ -261,14 +308,36 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
             '<p class="muted">Nenhum recurso vinculado.</p>')+
           (draft?'<div class="gi-actions">'+kinds.map(kind=>btn('asset','Adicionar '+assetLabels[kind].toLowerCase(),kind+':'+n.id)).join('')+'</div>':'')+'</section>';
       };
-      return `<details data-gi-node="${esc(n.id)}"><summary>${n.position} · ${types[n.kind]} — ${esc(n.title)}${n.enabled?'':' (inativo)'}</summary>
-      ${n.summary&&n.summary!==n.interpretation?'<p>'+esc(n.summary)+'</p>':''}${(n.responsible||(n.kind.endsWith('requirement')||n.kind==='rite'))?`<p>${esc(n.responsible||'Responsável a definir')} · ${responses[n.response]} · ${n.mandatory?'Obrigatório':'Opcional'} · ${n.deadline==null?'Prazo a definir':n.deadline+(n.deadline===1?' dia':' dias')}</p><p>Aprovador — ${esc(n.approver||'A definir')}</p><p>${esc(n.interpretation)}</p><p>Evidência — ${esc(n.evidence||"Definir na revisão técnica")}</p><p>Validação — ${esc(n.acceptance)}</p><p>Periodicidade — ${({none:'Na abertura',monthly:'Mensal',quarterly:'Trimestral',semiannual:'Semestral',annual:'Anual',custom:'Personalizada'})[n.frequency]||'A definir'}</p>
-      <p>Depende de — ${esc(rows.find(x=>x.id===n.dependency)?.title||'Sem pré-requisito')}</p>
-      ${n.audit_lead_days!=null?'<p>Preparação · '+(n.audit_lead_days===0?'Dia da auditoria':esc(n.audit_lead_days)+' dias antes')+'</p>':''}
-      ${n.rite_schedule?.anchor?'<p>Próxima ocorrência · '+(n.rite_schedule.anchor==='fixed'?'Calendário fixo':'Após a conclusão')+' · Lembrete '+esc(n.rite_schedule.noticeDays)+' dias antes</p>':''}
-      <p>${esc(n.note)}</p><p>Fonte — ${esc(n.source)}</p>`:''}
-      ${(n.kind.endsWith('requirement')||n.kind==='rite')?materialGroup('Execução',['question','form_field','task'])+materialGroup('Documentos e evidências',['document','evidence']):''}
-      ${draft?btn('edit','Editar',n.id)+(next?btn(next,'Adicionar '+types[next].toLowerCase(),n.id):'')+(n.kind==='phase'?btn('requirement','Adicionar item da fase',n.id):'')+(['phase','requirement'].includes(n.kind)?btn('rite','Adicionar rito',n.id):'')+(n.kind==='clause'?btn('clause','Adicionar subcláusula',n.id):'')+(n.kind==='phase'&&n.title.trim().toLowerCase()==='auditoria externa'?btn('audit_stages',actions.audit_stages,n.id):''):''}</details>`;
+      const work=n.kind.endsWith('requirement')||n.kind==='rite';
+      const facts=items=>'<dl class="gi-facts">'+items.filter(([,value])=>value!==''&&value!=null).map(([label,value])=>
+        '<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>';
+      const execution=facts([
+        ['Tipo de resposta',responses[n.response]],['Prazo',n.deadline==null?'A definir':n.deadline+' dias'],
+        ['Preparação',n.audit_lead_days==null?'':n.audit_lead_days===0?'Dia da auditoria':n.audit_lead_days+' dias antes da auditoria'],
+        ['Dependência',byId.get(n.dependency)?.title||'Nenhuma'],
+        ['Periodicidade',({none:'Sem repetição',monthly:'Mensal',quarterly:'Trimestral',semiannual:'Semestral',annual:'Anual',custom:'Personalizada'})[n.frequency]]
+      ])+(n.rite_schedule?.anchor?'<p>Próxima ocorrência · '+(n.rite_schedule.anchor==='fixed'?'Calendário fixo':'Após a conclusão')+' · Lembrete '+esc(n.rite_schedule.noticeDays)+' dias antes</p>':'');
+      const tabs={
+        geral:['Geral',facts([['Referência',n.reference_code],['Obrigatoriedade',work?(n.mandatory?'Obrigatório':'Opcional'):''],['Peso',work?n.progress_weight:'']])+
+          [n.summary,n.interpretation===n.summary?'':n.interpretation,n.note].filter(Boolean).map(value=>'<p>'+esc(value)+'</p>').join('')+
+          (n.source?'<details><summary>Fonte e referência</summary><p>'+esc(n.source)+'</p></details>':'')]
+      };
+      if(work){
+        tabs.execucao=[n.kind==='rite'?'Recorrência':'Execução',execution+materialGroup('Recursos de execução',['question','form_field','task'])];
+        tabs.documentos=['Documentos e evidências',facts([['Evidência esperada',n.evidence],['Critério de aceite',n.acceptance]])+materialGroup('Recursos documentais',['document','evidence'])];
+        tabs.responsaveis=['Responsabilidades',facts([['Papel responsável',n.responsible||'A definir'],['Papel aprovador',n.approver||'A definir']])];
+      }
+      if(!tabs[detailTab])detailTab='geral';
+      const contextualActions=(next?btn(next,'Adicionar '+types[next].toLowerCase(),n.id,'tertiary'):'')+
+        (n.kind==='phase'?btn('requirement','Adicionar item da fase',n.id,'tertiary'):'')+
+        (['phase','requirement'].includes(n.kind)?btn('rite','Adicionar rito',n.id,'tertiary'):'')+
+        (n.kind==='clause'?btn('clause','Adicionar subcláusula',n.id,'tertiary'):'')+
+        (n.kind==='phase'&&normalize(n.title)==='auditoria externa'?btn('audit_stages',actions.audit_stages,n.id,'tertiary'):'');
+      return `<div class="gi-context-head"><div><small>${esc(types[n.kind])} · ${esc(n.position)}${n.enabled?'':' · Inativo'}</small><h3>${esc(n.title)}</h3></div>
+        ${draft?'<div class="gi-actions">'+btn('edit','Editar',n.id,'primary')+(contextualActions?'<details class="gi-menu"><summary>Adicionar</summary><div>'+contextualActions+'</div></details>':'')+'</div>':''}</div>
+        ${work?'<div class="gi-tabs" role="group" aria-label="Detalhes do item">'+Object.entries(tabs).map(([key,[name]])=>
+          '<button type="button" class="secondary" data-detail-tab="'+key+'" aria-pressed="'+(detailTab===key)+'">'+name+'</button>').join('')+'</div>':''}
+        ${Object.entries(tabs).map(([key,[,content]])=>'<div data-detail-panel="'+key+'" '+(detailTab===key?'':'hidden')+'>'+content+'</div>').join('')}`;
     };
     const operation=a=>btn(a,actions[a]);
     const preparation=new Map();
@@ -305,9 +374,9 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
     const active=byId.get(selectedNode)||roots[0]||unplaced[0];
     panel.innerHTML=`<nav class="gi-location" aria-label="Localização">${btn('list','Banco de Normas')} <span aria-hidden="true">›</span> Editor da norma</nav>
       <div class="gi-heading"><div><h2 tabindex="-1">${esc(subtitle)}</h2><p class="muted">${esc(v?.edition_label||'Edição a definir')} · ${kinds[v?.kind]||'Modelo'} global${v?' · v'+esc(v.revision)+' '+esc(states[v.state]):''}${draft?' · A VALIDAR':''}</p></div>
-      <div class="gi-actions">${v?operation('preview'):''}${draft?operation('publish'):''}</div></div>
+      <div class="gi-actions">${v?btn('preview',actions.preview,'',draft?'secondary':'primary'):''}${draft?btn('publish',actions.publish,'','primary'):''}</div></div>
       <div class="tools gi-editor-tools">${v?'<label>Versão<select id="gi-version">'+options(Object.fromEntries(record.versions.map(x=>[x.id,'v'+x.revision+' · '+states[x.state]])),v.id)+'</select></label>':''}
-      <span class="muted">${states[s.status]} · ${requirements.length} requisitos ativos · ${complete} configurados${lastChange?' · '+esc(new Date(lastChange).toLocaleDateString('pt-BR')):''}</span>
+      <span class="muted">Contratação: ${availability(s).toLowerCase()} · ${complete} de ${requirements.length} requisitos configurados${lastChange?' · '+esc(new Date(lastChange).toLocaleDateString('pt-BR')):''}</span>
       <details class="gi-menu"><summary>Ações do modelo</summary><div>
       ${draft?operation('save')+operation('import_file')+(!isAward?operation('journey_defaults'):''):''}
       ${editable&&v?operation('copy'):''}
@@ -328,17 +397,23 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
       <details id="gi-history"><summary>Histórico de alterações</summary>${record.history.map(h=>'<p>'+new Date(h.at).toLocaleString('pt-BR')+' · '+esc(actions[h.action]||h.action)+' '+esc(h.title)+' '+(h.revision?'v'+h.revision:'')+'</p>').join('')||'<p>Nenhuma alteração registrada.</p>'}</details>
       </div>`;
     const outline=find('.gi-outline nav'),pane=find('.gi-context'),term=find('#gi-term'),kind=find('#gi-kind');
-    const expanded=new Set(ancestry(active).map(node=>node.id));
+    for(const node of ancestry(active))expanded.add(node.id);
     const pick=node=>'<button type="button" class="secondary" data-gi-select="'+esc(node.id)+'" aria-current="'+(node.id===selectedNode)+'"><small>'+esc(types[node.kind])+'</small> '+esc(node.title+(node.enabled?'':' · Inativo'))+'</button>';
     const contextual=node=>{
       selectedNode=node?.id;
       address(s.id,v?.id,selectedNode);
       pane.innerHTML=node?'<nav class="gi-breadcrumb" aria-label="Caminho do item">'+ancestry(node).map(entry=>'<span>'+esc(entry.title)+'</span>').join('<span aria-hidden="true">›</span>')+'</nav>'+nodeDetail(node):'<h3>Nenhuma fase cadastrada</h3><p>Adicione uma fase para começar a estrutura deste modelo.</p>';
-      if(node)pane.querySelector('details').open=true;
+      pane.querySelector('.gi-tabs')?.addEventListener('click',event=>{
+        const tab=event.target.closest('[data-detail-tab]');
+        if(!tab)return;
+        detailTab=tab.dataset.detailTab;
+        for(const control of pane.querySelectorAll('[data-detail-tab]'))control.setAttribute('aria-pressed',String(control===tab));
+        for(const group of pane.querySelectorAll('[data-detail-panel]'))group.hidden=group.dataset.detailPanel!==detailTab;
+      });
     };
     const search=()=>{
-      const query=term.value.trim().toLocaleLowerCase('pt-BR'),filtering=Boolean(query||kind.value);
-      const matches=node=>(!kind.value||kind.value===node.kind)&&[node.title,node.summary,node.note,node.source,node.evidence,node.responsible].join(' ').toLocaleLowerCase('pt-BR').includes(query);
+      const query=normalize(term.value),filtering=Boolean(query||kind.value);
+      const matches=node=>(!kind.value||kind.value===node.kind)&&normalize([node.title,node.reference_code,node.summary,node.note,node.source,node.evidence,node.responsible].join(' ')).includes(query);
       const branch=node=>{
         const nested=(children.get(node.id)||[]).map(branch).join('');
         if(filtering&&!nested&&!matches(node))return '';
@@ -355,6 +430,7 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
       const button=e.target.closest('[data-gi-select]');
       if(!button)return;
       if(form!==modalForm&&!cancel())return;
+      detailTab='geral';
       contextual(byId.get(button.dataset.giSelect));
       for(const other of outline.querySelectorAll('[data-gi-select]'))other.setAttribute('aria-current',String(other===button));
       pane.focus();
@@ -436,7 +512,7 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
     address(record.model.id,version.id,selectedNode,'previa');
     panel.innerHTML=`<nav class="gi-location" aria-label="Localização">${btn('list','Banco de Normas')} <span aria-hidden="true">›</span> ${btn('editor','Voltar ao editor')}</nav>
       <div class="gi-heading"><div><h2 tabindex="-1">Prévia da implantação</h2><p class="muted">${esc(version.title)} · v${esc(version.revision)} · ${esc(states[version.state])}</p></div></div>
-      <p class="muted">Visualização do modelo. As datas e as pessoas responsáveis serão definidas na implantação.</p>
+      <p class="muted">As datas e os responsáveis individuais são definidos na implantação.</p>
       <section class="gi-preview" aria-label="Jornada que será aplicada">${journey?'<ol>'+journey+'</ol>':'<p>Nenhuma fase ativa.</p>'}</section>
       ${kit.size?'<section class="gi-preview gi-preview-kit"><h3>Kit de pré-auditoria</h3>'+[...kit].sort(([a],[b])=>b-a).map(([days,list])=>
         '<h4>'+(days?esc(days)+(days===1?' dia antes':' dias antes'):'Dia da auditoria')+'</h4><ul>'+list.map(i=>
@@ -448,7 +524,7 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
     const n=a==='edit'?rows.find(x=>x.id===value):null,kind=n?.kind||a;
     const node=Object.hasOwn(types,kind), op=node?'node':a;
     let sections;
-    const obj=n?{...n,anchor:n.rite_schedule?.anchor,noticeDays:n.rite_schedule?.noticeDays,output:n.rite_schedule?.output}:((node||a==='copy'?{}:version)||{});
+    const obj=n?{...n,anchor:n.rite_schedule?.anchor,noticeDays:n.rite_schedule?.noticeDays,output:n.rite_schedule?.output}:((node||a==='copy'||a==='asset'||a==='create'?{}:version)||{});
     const field=(name,label,type='text',required=true,defaultValue='')=>{
       const v=obj[name]??defaultValue,attrs='name="'+name+'" '+(required?'required':'');
       return '<label class="'+(type==='area'?'wide':'')+'">'+label+(required?' *':'')+(typeof type==='object'?'<select '+attrs+'>'+options(type,v)+'</select>':type==='area'?'<textarea rows="3" '+attrs+'>'+esc(v)+'</textarea>':'<input '+attrs+' type="'+type+'" value="'+esc(v)+'" '+(type==='number'?'min="'+(name==='position'?1:name==='progress_weight'?0.001:0)+'" max="'+(name==='position'?100000:name==='progress_weight'?10000:name==='audit_lead_days'?365:name==='noticeDays'?999:3650)+'"'+(name==='progress_weight'?' step="0.001"':''):'')+'>')+'</label>';
@@ -512,7 +588,7 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
       if(a==='new')request.data.kind=version?.kind||'standard';
       fields='<p class="wide">'+esc(adoption?.name||record.model.name)+' · '+esc(actions[a])+'? '+esc(({audit_stages:'Use estas etapas quando forem aplicáveis ao programa de auditoria.',journey_defaults:'Insere apenas as fases padrão ausentes. Nenhum conteúdo normativo será gerado.',publish:'A nova edição fica disponível para adoção. As implantações preservam a edição adotada.',remove:'A exclusão lógica só é aceita sem vínculos.',archive:'Não será possível editar este modelo.',adopt:'Cria uma cópia protegida na empresa ativa.'})[a])+'</p>';
     }
-    if(a==='publish')fields+='<label class="wide"><input type="checkbox" name="reviewed" value="true" required> Confirmo a revisão técnica do conteúdo desta edição.</label><label class="wide"><input type="checkbox" name="edition_confirmed" value="true" required> Conferi a edição e as fontes registradas.</label><label>Itens A VALIDAR<select name="review_status" required><option value="">Selecione</option><option value="resolved">Resolvidos</option><option value="accepted">Aceitos com justificativa</option></select></label><label class="wide">Decisão da revisão<textarea name="review_decision" minlength="12" maxlength="2000" required></textarea></label>';
+    if(a==='publish')fields+='<label class="wide gi-check"><input type="checkbox" name="reviewed" value="true" required> Confirmo a revisão técnica do conteúdo desta edição.</label><label class="wide gi-check"><input type="checkbox" name="edition_confirmed" value="true" required> Conferi a edição e as fontes registradas.</label><label>Itens A VALIDAR<select name="review_status" required><option value="">Selecione</option><option value="resolved">Resolvidos</option><option value="accepted">Aceitos com justificativa</option></select></label><label class="wide">Decisão da revisão<textarea name="review_decision" minlength="12" maxlength="2000" required></textarea></label>';
     const bindSections=()=>{
       if(!sections)return;
       const tabs=[...form.querySelectorAll('[data-edit-section]')],groups=[...form.querySelectorAll('fieldset')];
@@ -535,7 +611,7 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
       const leaving=pane.querySelector('[data-do=edit]')||pane;
       pane.innerHTML=path+'<h3>'+esc((n||request.data.id?'Editar ':'Adicionar ')+(node?types[kind]:assetLabels[request.data.kind]).toLowerCase())+'</h3><form></form><p role="alert"></p>';
       form=pane.querySelector('form');
-      form.innerHTML=fields+'<div class="wide tools">'+btn('cancel','Cancelar')+'<button type="submit">Salvar</button></div>';
+      form.innerHTML=fields+'<div class="wide tools gi-save-actions">'+btn('cancel','Cancelar','','tertiary')+'<button type="submit">Salvar</button></div>';
       bindSections();
       form.onsubmit=save;
       restoreInline=()=>{pane.innerHTML=previous;form=modalForm;if(leaving!==pane)pane.querySelector('[data-do=edit]')?.focus();else pane.focus();};
@@ -564,6 +640,7 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
   box.onclick=e=>{
     const b=e.target.closest('button[data-do]');if(!b||busy)return;
     const {do:a,value}=b.dataset;
+    if(a==='reset-filters')return;
     if(a==='cancel')return cancel();
     if(a==='close'){panel.replaceChildren();open.focus();return}
     if(a==='get'||a==='list')return load(value);
@@ -622,7 +699,10 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
       if(request.op==='adopt'){await refresh();msg.textContent='Modelo disponível na empresa.';return}
       const operation=request.op;
       await load(operation==='remove'?null:result.id,result.edition,result.node||(operation==='asset'?data.parent:data.id||data.parent)||selectedNode);
-      if(!msg.textContent)msg.textContent=operation==='import_file'?(result.existing?'Este arquivo já foi importado nesta edição.':result.added+' requisitos adicionados ao rascunho.'):'Alteração salva.';
+      if(!msg.textContent){
+        msg.className='gi-message notice success';
+        msg.textContent=operation==='import_file'?(result.existing?'Este arquivo já foi importado nesta edição.':result.added+' requisitos adicionados ao rascunho.'):'Alteração salva.';
+      }
     }catch(err){if(turn===epoch)form.parentElement.querySelector('[role=alert]').textContent=err.message||'Erro ao salvar. Tente novamente.'}
     finally{busy=false;submit.disabled=false;submit.textContent=request?.importFile?'Confirmar importação':label}
   };

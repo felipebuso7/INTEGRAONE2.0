@@ -32,6 +32,14 @@ Production tem a organização central reconhecida pela autoridade da migration 
 
 O incremento adiciona diagnóstico agregado do legado, indicadores centrais e a visão por cliente dos serviços ativados e da implantação, com navegação pelo mecanismo de troca autorizado. Preserva a origem e os IDs dos cadastros. A reclassificação do legado requer análise de titularidade por registro e permanece pendente.
 
-## Preparação da Etapa 2
+## Etapa 2 · Design System e Banco de Normas
 
-Partir do editor publicado e dos ensaios anteriores. Inventariar apenas os componentes que ainda duplicam catálogo, árvore e prévia. Validar a jornada com o conjunto de 250 requisitos e com um modelo curto. Manter o backend e a estrutura versionada, com ajustes incrementais comprovados por testes de edição, navegação e acessibilidade.
+- O catálogo global apresenta código, edição, revisão editorial, disponibilidade para contratação e contagens da estrutura. Os filtros podem ser combinados, aceitam pesquisa sem acentos e preservam a seleção ao retornar do editor. Modelos da empresa continuam acessíveis pelo fluxo de compatibilidade.
+- O editor oficial mantém árvore, seleção por URL, pesquisa por referência, formulários e recursos no contexto do item. O painel separa dados gerais, execução, documentos, evidências e responsabilidades. Ritos exibem a regra de recorrência e antecedência. A prévia usa a estrutura da versão selecionada e apresenta o kit agrupado por antecedência.
+- O padrão visual segue os tokens institucionais, ação principal por contexto, ações secundárias agrupadas, estados textuais, tabelas adaptáveis e foco visível. O login conserva a identidade publicada.
+- O backend editorial, a proteção de versões publicadas e os snapshots existentes permanecem como autoridade. As migrations 130–132, 137–138 e 141 foram conferidas no histórico de Production. A Etapa 2 usa o schema existente. A reconciliação operacional 139–140 segue registrada separadamente.
+- Ensaio Chromium com PostgreSQL descartável verificou criação da norma, fase, cláusula, subcláusula, requisito, recursos, rito, busca em 250 requisitos, recarga, prévia sem gravação, edição bloqueada em versão publicada e recusa do catálogo a outro tenant. O backup de Production foi conferido por inventário e SHA-256. A reversão da aplicação pode promover o deployment anterior da Vercel sem restauração do banco.
+
+## Preparação da Etapa 3
+
+Quando iniciada, partir dos contratos e serviços existentes, verificar preço, vigência, aditivos e idempotência da ativação com as evidências da Etapa 1. A regularização do legado permanece uma pendência controlada.

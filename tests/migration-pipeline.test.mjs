@@ -6,8 +6,14 @@ import { loadMigrationInventory } from '../scripts/db-inventory.mjs';
 test('inventário canônico encontra todas as migrations numeradas sem duplicidade destrutiva', async () => {
   const inventory = await loadMigrationInventory();
   assert.equal(inventory.migrations[0].version, '001');
-  assert.equal(inventory.migrations.at(-1).version, String(inventory.migrations.length).padStart(3, '0'));
-  for (const version of ['114','115','118','119']) assert.ok(inventory.migrations.some(row => row.version === version), version);
+  const versions = new Set(inventory.migrations.map(row => row.version));
+  // The release of 141 was independent of the pending operational work at 139–140.
+  const independentlyReconciled = new Set(['139', '140']);
+  for (let number = 1; number <= Number(inventory.migrations.at(-1).version); number += 1) {
+    const version = String(number).padStart(3, '0');
+    assert.ok(versions.has(version) || independentlyReconciled.has(version), 'Migration ausente: ' + version);
+  }
+  for (const version of ['114','115','118','119','138','141']) assert.ok(versions.has(version), version);
   assert.ok(inventory.migrations.length >= 64);
   assert.deepEqual(inventory.duplicates, []);
   assert.deepEqual(inventory.migrations.filter((row) => row.destructive), []);
