@@ -7,6 +7,8 @@ function createContractRoutes({ supabase, requirePermission, requireOrganization
     const message = String(cause?.details?.message || cause?.message || '');
     if ((cause?.details?.code || cause?.code) === '42501') return error(res, 403, 'Você não tem permissão para concluir esta operação.', requestId());
     if ((cause?.details?.code || cause?.code) === 'P0002') return error(res, 404, 'Contrato, serviço ou configuração operacional não encontrado.', requestId());
+    if (cause?.details?.code === '40001') return error(res, 409, message, requestId());
+    if (['22007','22008','22P02','22023','23502'].includes(cause?.details?.code)) return error(res, 400, 'Confira as datas, os valores e os campos obrigatórios.', requestId());
     if ((cause?.details?.code || cause?.code) === '23514') return error(res, 409, message, requestId());
     if (/serviço não encontrado|cliente|vigência inválida|obrigat|ao menos um serviço|desconto|quantidade/i.test(message)) return error(res, 400, message || 'Dados do contrato inválidos.', requestId());
     if (/duplicate|já existe|unique/i.test(message)) return error(res, 409, 'Já existe um contrato com estes dados.', requestId());
@@ -34,7 +36,43 @@ function createContractRoutes({ supabase, requirePermission, requireOrganization
     if (!items || items.some((item) => !item.service_id || !Number.isFinite(item.quantity) || item.quantity <= 0 || !Number.isFinite(item.discount_amount) || item.discount_amount < 0)) return 'Inclua ao menos um serviço com quantidade e desconto válidos.';
     return null;
   }
+  async function commercialTerms(req, res, params) {
+    const current = await requirePermission(req, res, 'contracts.manage');
+    if (!current || !await requireOrganization(current, res)) return;
+    const data = req.method === 'GET' ? null : await readBody(req);
+    if (req.method === 'POST' && (!data || typeof data !== 'object' || Array.isArray(data))) {
+      return error(res, 400, 'Informe as condições comerciais.', requestId());
+    }
+    try {
+      const result = await supabase.rpc('manage_contract_commercial_terms', { p_contract:params.id, p_data:data }, current.token);
+      return json(res, req.method === 'GET' ? 200 : 201, req.method === 'GET' ? { revisions:result } : result);
+    } catch (cause) { return rpcError(res, cause); }
+  }
   return {
+    'GET /api/contracts/:id/commercial-terms': commercialTerms,
+    'POST /api/contracts/:id/commercial-terms': commercialTerms,
+    'GET /api/contracts/:id/documents': async (req,res,params) => {
+      const current = await requirePermission(req,res,'documents.read');
+      if (!current || !await requirePermission(req,res,'contracts.read') || !await requireOrganization(current,res)) return;
+      try {
+        const agreement = await contract(current,params.id);
+        if (!agreement || agreement.status === 'archived') return error(res,404,'Contrato não encontrado.',requestId());
+        const documents = await supabase.table(
+          `documents?organization_id=eq.${q(current.organization.id)}&contract_id=eq.${q(agreement.id)}&status=neq.archived&select=id,title,status,updated_at&order=updated_at.desc`,
+          {token:current.token}
+        );
+        return json(res,200,{documents});
+      } catch(cause) { return failure(res,cause); }
+    },
+    'PATCH /api/contracts/:id/summary': async (req,res,params) => {
+      const current = await requirePermission(req,res,'contracts.manage');
+      if (!current || !await requireOrganization(current,res)) return;
+      const data = payload(await readBody(req));
+      try {
+        const contract = await supabase.rpc('update_contract_summary',{p_contract:params.id,p_data:data},current.token);
+        return json(res,200,{contract});
+      } catch(cause) { return rpcError(res,cause); }
+    },
     'GET /api/contracts': async (req, res) => {
       const current = await requirePermission(req, res, 'contracts.read'); if (!current) return;
       const organization = await requireOrganization(current, res); if (!organization) return;

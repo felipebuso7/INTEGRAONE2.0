@@ -48,6 +48,10 @@ O incremento adiciona diagnóstico agregado do legado, indicadores centrais e a 
 - O editor reúne esses recursos no contexto da estrutura. A prévia oferece busca e filtros por fase, processo e papel, linha do tempo do kit, bibliotecas de evidências e NCs e acesso separado à jornada de auditoria. A indicação de completude do kit usa a configuração da versão selecionada.
 - A Etapa 4 integra esses recursos à auditoria real do tenant, ao cálculo de prontidão, à evidência registrada, ao PAC, à verificação de eficácia e à entrega do relatório. O contrato de origem pela versão e pelo nó está na matriz.
 
-## Preparação da Etapa 3
+## Etapa 3 · Comercial, serviços e contratos
 
-Quando iniciada, partir dos contratos e serviços existentes, verificar preço, vigência, aditivos e idempotência da ativação com as evidências da Etapa 1. A regularização do legado permanece uma pendência controlada.
+- CRM oferece lista e quadro por etapa com os mesmos registros e filtros. Cadastro, edição e conversão usam a API comercial existente.
+- O detalhe contratual organiza resumo, serviços, condições financeiras, documentos do GED, aditivos, execução e histórico. A edição do resumo usa uma operação própria que preserva itens e preços contratados.
+- A migration 143 acrescenta condições comerciais versionadas. Confere a soma em decimal no banco, aceita vencimentos independentes da vigência e bloqueia alteração retroativa de cliente, início ou total após o registro do cronograma. As parcelas são previsões contratuais. A elegibilidade do BM continua dependente dos lançamentos próprios da medição.
+- A ativação segue usando o provisionamento dedicado da migration 127 e seus vínculos de origem. A Etapa 4 permanece aguardando início.
+- Pendências de aceite integral incluem proposta comercial estruturada, motivos de perda, aditivos estruturais sobre escopo e valor e homologação integral da jornada comercial pela interface. A classificação do legado por titularidade exige evidência por cadastro.
