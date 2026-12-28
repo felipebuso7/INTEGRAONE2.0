@@ -9,6 +9,7 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
     #gi-catalog [hidden]{display:none!important}
     #gi-catalog [aria-pressed=true]{background:#103832;color:white}
     #gi-catalog article{padding:12px 0}
+    body.auth-ready #app .io-phase1-content #standards.gi-global > :is(.io-heading-row,h1,p.muted),
     #standards.gi-global > :is(.io-heading-row,h1,p.muted){display:none!important}
     #standards.gi-editor-view #gi-catalog > :is(#gi-open,#gi-local){display:none}
     #gi-work{--gi-line:var(--io-line,var(--io-color-border,#d6e2df));--gi-green:var(--io-color-brand,#096550);--gi-surface:var(--io-color-surface,#fff);--gi-muted:var(--io-color-text-subtle,#486861);--gi-radius:var(--io-radius-card,8px)}
@@ -16,9 +17,9 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
     #gi-work .gi-heading h2{font-size:clamp(1.25rem,2vw,1.65rem);line-height:1.25;margin:0}
     #gi-work .gi-heading p{margin:4px 0 0}
     #gi-work .gi-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-    #gi-work button[data-tone=primary]{background:var(--gi-green);border-color:var(--gi-green);color:#fff}
-    #gi-work button[data-tone=tertiary]{background:transparent;border-color:transparent;color:var(--gi-green)}
-    #gi-work button[data-tone=tertiary]:hover{background:#eef5f2}
+    #gi-work button[data-tone=primary],#gi-work .gi-save-actions button[type=submit]{background:var(--gi-green)!important;border-color:var(--gi-green)!important;color:#fff!important}
+    #gi-work button[data-tone=tertiary]{background:transparent!important;border-color:transparent!important;color:var(--gi-green)!important}
+    #gi-work button[data-tone=tertiary]:hover{background:#eef5f2!important}
     #gi-work .gi-filters{padding:0;margin-block:16px}
     #gi-work .gi-filters label:first-child{flex:1 1 220px}
     #gi-results{border:1px solid var(--gi-line);border-radius:var(--gi-radius);background:var(--gi-surface)}
@@ -39,7 +40,7 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
     #gi-work .gi-menu summary{min-height:40px;padding:8px;color:var(--gi-green)}
     #gi-work .gi-menu > div{position:absolute;right:0;z-index:4;display:grid;gap:4px;width:max-content;max-width:min(230px,80vw);padding:8px;border:1px solid var(--gi-line);border-radius:8px;background:var(--gi-surface)}
     #gi-work .gi-menu button{text-align:left}
-    #gi-work :is(.gi-location,.gi-breadcrumb,.gi-outline nav,.gi-form-tabs){position:static;max-height:none;width:auto;background:transparent;border:0}
+    #gi-work :is(.gi-location,.gi-breadcrumb,.gi-tree-navigation,.gi-form-tabs){position:static;max-height:none;width:auto;background:transparent;border:0}
     #gi-work .gi-location,#gi-work .gi-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.875rem}
     #gi-work .gi-location button{padding-inline:8px}
     #gi-work .gi-editor-tools{align-items:center}
@@ -48,7 +49,7 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
     #gi-work .gi-outline-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px}
     #gi-work .gi-outline-head h3{margin:0}
     #gi-work .gi-tree-tools{display:grid;gap:8px;padding:0 12px 12px;border-bottom:1px solid var(--gi-line)}
-    #gi-work .gi-outline nav{display:block;padding:8px;overflow:auto;flex:1;min-height:0;align-self:stretch}
+    #gi-work .gi-tree-navigation{display:block;padding:8px;overflow:auto;flex:1;min-height:0;align-self:stretch}
     #gi-work .gi-context{min-width:0;padding:20px;overflow:auto}
     #gi-work .gi-context-head{display:flex;flex-wrap:wrap;align-items:start;justify-content:space-between;gap:12px}
     #gi-work .gi-context-head h3{margin:0;font-size:1.25rem}
@@ -62,9 +63,10 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
     #gi-work .gi-facts dd{margin:0;font-weight:600}
     #gi-work .gi-breadcrumb{color:var(--io-color-text-muted,#486861);margin-bottom:12px}
     #gi-work .gi-workspace ul{list-style:none;padding-inline-start:12px;margin:4px 0}
-    #gi-work .gi-outline nav > ul{padding:0}
-    #gi-work .gi-outline button[data-gi-select]{width:100%;display:block;text-align:start;border:0;padding:8px;background:transparent}
-    #gi-work .gi-outline button[aria-current=true]{font-weight:700;background:#d7eee7;color:#103832;box-shadow:inset 3px 0 var(--gi-green)}
+    #gi-work .gi-tree-navigation > ul{padding:0}
+    #gi-work .gi-outline button[data-gi-select]{width:100%;display:block;text-align:start;border:0!important;padding:8px;background:transparent!important}
+    #gi-work .gi-outline button[data-gi-select]:hover{background:#e9f2ef!important}
+    #gi-work .gi-outline button[aria-current=true]{font-weight:700;background:#d7eee7!important;color:#103832!important;box-shadow:inset 3px 0 var(--gi-green)}
     #gi-work .gi-outline button small{display:block;color:#486861}
     #gi-work .gi-branch{position:relative;padding-inline-start:26px}
     #gi-work .gi-branch > details{margin:0;border:0}
@@ -93,7 +95,7 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
       #gi-results td:last-child{grid-column:2}
       #gi-results .gi-col-label{display:block;font-weight:400;color:var(--gi-muted)}
       #gi-work .gi-outline{border-inline-end:0;border-bottom:1px solid var(--gi-line)}
-      #gi-work .gi-outline nav{max-height:34dvh}
+      #gi-work .gi-tree-navigation{max-height:34dvh}
       #gi-work .gi-context{overflow:visible;padding:12px}
       #gi-work .gi-menu > div{position:static}
     }
@@ -309,6 +311,7 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
           (draft?'<div class="gi-actions">'+kinds.map(kind=>btn('asset','Adicionar '+assetLabels[kind].toLowerCase(),kind+':'+n.id)).join('')+'</div>':'')+'</section>';
       };
       const work=n.kind.endsWith('requirement')||n.kind==='rite';
+      const childCount=(children.get(n.id)||[]).length;
       const facts=items=>'<dl class="gi-facts">'+items.filter(([,value])=>value!==''&&value!=null).map(([label,value])=>
         '<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>';
       const execution=facts([
@@ -320,7 +323,8 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
       const tabs={
         geral:['Geral',facts([['Referência',n.reference_code],['Obrigatoriedade',work?(n.mandatory?'Obrigatório':'Opcional'):''],['Peso',work?n.progress_weight:'']])+
           [n.summary,n.interpretation===n.summary?'':n.interpretation,n.note].filter(Boolean).map(value=>'<p>'+esc(value)+'</p>').join('')+
-          (n.source?'<details><summary>Fonte e referência</summary><p>'+esc(n.source)+'</p></details>':'')]
+          (n.source?'<details><summary>Fonte e referência</summary><p>'+esc(n.source)+'</p></details>':'')+
+          (!work?'<p>'+childCount+(childCount===1?' item vinculado':' itens vinculados')+'</p>':'')]
       };
       if(work){
         tabs.execucao=[n.kind==='rite'?'Recorrência':'Execução',execution+materialGroup('Recursos de execução',['question','form_field','task'])];
@@ -372,7 +376,7 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
     roots.forEach(mark);
     const unplaced=rows.filter(node=>!valid.has(node.id));
     const active=byId.get(selectedNode)||roots[0]||unplaced[0];
-    panel.innerHTML=`<nav class="gi-location" aria-label="Localização">${btn('list','Banco de Normas')} <span aria-hidden="true">›</span> Editor da norma</nav>
+    panel.innerHTML=`<div role="navigation" class="gi-location" aria-label="Localização">${btn('list','Banco de Normas','','tertiary')} <span aria-hidden="true">›</span> Editor da norma</div>
       <div class="gi-heading"><div><h2 tabindex="-1">${esc(subtitle)}</h2><p class="muted">${esc(v?.edition_label||'Edição a definir')} · ${kinds[v?.kind]||'Modelo'} global${v?' · v'+esc(v.revision)+' '+esc(states[v.state]):''}${draft?' · A VALIDAR':''}</p></div>
       <div class="gi-actions">${v?btn('preview',actions.preview,'',draft?'secondary':'primary'):''}${draft?btn('publish',actions.publish,'','primary'):''}</div></div>
       <div class="tools gi-editor-tools">${v?'<label>Versão<select id="gi-version">'+options(Object.fromEntries(record.versions.map(x=>[x.id,'v'+x.revision+' · '+states[x.state]])),v.id)+'</select></label>':''}
@@ -387,7 +391,7 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
       <section id="gi-tree" class="gi-workspace" aria-label="Editor do modelo">
         <aside class="gi-outline"><div class="gi-outline-head"><h3>Estrutura</h3>${draft?btn('phase','Adicionar fase'):''}</div>
         <div class="gi-tree-tools"><label>Buscar na estrutura<input type="search" id="gi-term" placeholder="Título, descrição ou referência"></label><label>Tipo<select id="gi-kind"><option value="">Todos</option>${options(types,'')}</select></label></div>
-        <nav aria-label="Fases, cláusulas e requisitos"></nav></aside>
+        <div role="navigation" class="gi-tree-navigation" aria-label="Fases, cláusulas e requisitos"></div></aside>
         <div class="gi-context" tabindex="-1"></div>
       </section>
       <div class="gi-editor-meta">
@@ -396,13 +400,13 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
       ${coverageHtml}
       <details id="gi-history"><summary>Histórico de alterações</summary>${record.history.map(h=>'<p>'+new Date(h.at).toLocaleString('pt-BR')+' · '+esc(actions[h.action]||h.action)+' '+esc(h.title)+' '+(h.revision?'v'+h.revision:'')+'</p>').join('')||'<p>Nenhuma alteração registrada.</p>'}</details>
       </div>`;
-    const outline=find('.gi-outline nav'),pane=find('.gi-context'),term=find('#gi-term'),kind=find('#gi-kind');
+    const outline=find('.gi-tree-navigation'),pane=find('.gi-context'),term=find('#gi-term'),kind=find('#gi-kind');
     for(const node of ancestry(active))expanded.add(node.id);
     const pick=node=>'<button type="button" class="secondary" data-gi-select="'+esc(node.id)+'" aria-current="'+(node.id===selectedNode)+'"><small>'+esc(types[node.kind])+'</small> '+esc(node.title+(node.enabled?'':' · Inativo'))+'</button>';
     const contextual=node=>{
       selectedNode=node?.id;
       address(s.id,v?.id,selectedNode);
-      pane.innerHTML=node?'<nav class="gi-breadcrumb" aria-label="Caminho do item">'+ancestry(node).map(entry=>'<span>'+esc(entry.title)+'</span>').join('<span aria-hidden="true">›</span>')+'</nav>'+nodeDetail(node):'<h3>Nenhuma fase cadastrada</h3><p>Adicione uma fase para começar a estrutura deste modelo.</p>';
+      pane.innerHTML=node?'<div role="navigation" class="gi-breadcrumb" aria-label="Caminho do item">'+ancestry(node).map(entry=>'<span>'+esc(entry.title)+'</span>').join('<span aria-hidden="true">›</span>')+'</div>'+nodeDetail(node):'<h3>Nenhuma fase cadastrada</h3><p>Adicione uma fase para começar a estrutura deste modelo.</p>';
       pane.querySelector('.gi-tabs')?.addEventListener('click',event=>{
         const tab=event.target.closest('[data-detail-tab]');
         if(!tab)return;
@@ -510,7 +514,7 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
       list.push(item);kit.set(item.audit_lead_days,list);
     }
     address(record.model.id,version.id,selectedNode,'previa');
-    panel.innerHTML=`<nav class="gi-location" aria-label="Localização">${btn('list','Banco de Normas')} <span aria-hidden="true">›</span> ${btn('editor','Voltar ao editor')}</nav>
+    panel.innerHTML=`<div role="navigation" class="gi-location" aria-label="Localização">${btn('list','Banco de Normas','','tertiary')} <span aria-hidden="true">›</span> ${btn('editor','Voltar ao editor','','tertiary')}</div>
       <div class="gi-heading"><div><h2 tabindex="-1">Prévia da implantação</h2><p class="muted">${esc(version.title)} · v${esc(version.revision)} · ${esc(states[version.state])}</p></div></div>
       <p class="muted">As datas e os responsáveis individuais são definidos na implantação.</p>
       <section class="gi-preview" aria-label="Jornada que será aplicada">${journey?'<ol>'+journey+'</ol>':'<p>Nenhuma fase ativa.</p>'}</section>
@@ -559,7 +563,7 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
           ['Responsabilidades',field('responsible','Papel responsável padrão')+field('approver','Papel aprovador','text',kind==='rite')+
             '<p class="wide muted">As pessoas são atribuídas na implantação do cliente. Um papel aprovador torna a validação obrigatória.</p>']
         ];
-        fields='<nav class="wide gi-form-tabs" aria-label="Seções de edição">'+sections.map(([label],index)=>'<button type="button" class="secondary" data-edit-section="'+index+'" aria-pressed="'+(index===0)+'">'+esc(label)+'</button>').join('')+'</nav>'+
+        fields='<div role="group" class="wide gi-form-tabs" aria-label="Seções de edição">'+sections.map(([label],index)=>'<button type="button" class="secondary" data-edit-section="'+index+'" aria-pressed="'+(index===0)+'">'+esc(label)+'</button>').join('')+'</div>'+
           sections.map(([label,content],index)=>'<fieldset class="wide" '+(index?'hidden':'')+'><legend>'+esc(label)+'</legend><div class="gi-fields">'+content+'</div></fieldset>').join('');
       }else{
         fields+=field('summary','Descrição','area',false)+field('source','Referência ou fonte','text',false);
