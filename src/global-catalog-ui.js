@@ -439,13 +439,6 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
       selectedNode=node?.id;
       address(s.id,v?.id,selectedNode);
       pane.innerHTML=node?'<div role="navigation" class="gi-breadcrumb" aria-label="Caminho do item">'+ancestry(node).map(entry=>'<span>'+esc(entry.title)+'</span>').join('<span aria-hidden="true">›</span>')+'</div>'+nodeDetail(node):'<h3>Nenhuma fase cadastrada</h3><p>Adicione uma fase para começar a estrutura deste modelo.</p>';
-      pane.querySelector('.gi-tabs')?.addEventListener('click',event=>{
-        const tab=event.target.closest('[data-detail-tab]');
-        if(!tab)return;
-        detailTab=tab.dataset.detailTab;
-        for(const control of pane.querySelectorAll('[data-detail-tab]'))control.setAttribute('aria-pressed',String(control===tab));
-        for(const group of pane.querySelectorAll('[data-detail-panel]'))group.hidden=group.dataset.detailPanel!==detailTab;
-      });
     };
     const search=()=>{
       const query=normalize(term.value),filtering=Boolean(query||kind.value);
@@ -746,6 +739,14 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
   }
   dialog.oncancel=e=>{e.preventDefault();cancel()};
   box.onclick=e=>{
+    const tab=e.target.closest('button[data-detail-tab]');
+    if(tab){
+      const pane=tab.closest('.gi-context');
+      detailTab=tab.dataset.detailTab;
+      for(const control of pane.querySelectorAll('[data-detail-tab]'))control.setAttribute('aria-pressed',String(control===tab));
+      for(const group of pane.querySelectorAll('[data-detail-panel]'))group.hidden=group.dataset.detailPanel!==detailTab;
+      return;
+    }
     const b=e.target.closest('button[data-do]');if(!b||busy)return;
     const {do:a,value}=b.dataset;
     if(a==='reset-filters')return;
