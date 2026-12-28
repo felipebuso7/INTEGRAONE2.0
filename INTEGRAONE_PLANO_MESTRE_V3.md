@@ -50,8 +50,10 @@ O incremento adiciona diagnóstico agregado do legado, indicadores centrais e a 
 
 ## Etapa 3 · Comercial, serviços e contratos
 
-- CRM oferece lista e quadro por etapa com os mesmos registros e filtros. Cadastro, edição e conversão usam a API comercial existente.
+- CRM oferece lista e quadro por etapa com os mesmos registros e filtros. O detalhe permite consultar e registrar interações, incluindo propostas, negociações e anotações de perda. Cadastro, edição e conversão usam a API comercial existente.
 - O detalhe contratual organiza resumo, serviços, condições financeiras, documentos do GED, aditivos, execução e histórico. A edição do resumo usa uma operação própria que preserva itens e preços contratados.
 - A migration 143 acrescenta condições comerciais versionadas. Confere a soma em decimal no banco, aceita vencimentos independentes da vigência e bloqueia alteração retroativa de cliente, início ou total após o registro do cronograma. As parcelas são previsões contratuais. A elegibilidade do BM continua dependente dos lançamentos próprios da medição.
 - A ativação segue usando o provisionamento dedicado da migration 127 e seus vínculos de origem. A Etapa 4 permanece aguardando início.
-- Pendências de aceite integral incluem proposta comercial estruturada, motivos de perda, aditivos estruturais sobre escopo e valor e homologação integral da jornada comercial pela interface. A classificação do legado por titularidade exige evidência por cadastro.
+- Em Production, o navegador confirmou o lead em negociação e a persistência das dez parcelas após recarga. O banco confirmou ativação bilateral em dois tenants de teste, reenvio idempotente e preservação das condições anteriores em ensaios revertidos.
+- O inventário encontrou 330 clientes legados, 298 arquivados e nenhum CNPJ válido ou vínculo com ambiente dedicado. Os nomes dos ambientes indicam uso de testes, com titularidade dos cadastros ainda por confirmar. A regularização permanece controlada.
+- Pendências de aceite integral incluem proposta comercial estruturada, motivo de perda dedicado, aditivos estruturais sobre escopo e valor e homologação contínua desde a conversão até a implantação pela interface.

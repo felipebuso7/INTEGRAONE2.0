@@ -86,7 +86,44 @@ export const phase2LeadsScript = (`<script>
     const phoneInput = section.querySelector('[name="phone"]'); if (phoneInput && !phoneInput.parentElement.querySelector('[data-error-for="phone"]')) phoneInput.insertAdjacentHTML('afterend','<span class="io-field-error" data-error-for="phone"></span>');
     const q = selector => section.querySelector(selector); const drawer = q('[data-lead-drawer]'); const form = q('#io-lead-form'); const search = q('#io-lead-search'); const status = q('#io-lead-status'); const stage = q('#io-lead-stage'); const origin = q('#io-lead-origin'); const results = q('#io-lead-results'); const toast = q('#io-lead-toast'); const conversionDialog = document.createElement('dialog'); conversionDialog.id = 'io-lead-conversion'; conversionDialog.className = 'io-dialog'; conversionDialog.setAttribute('aria-labelledby','io-lead-conversion-title'); conversionDialog.innerHTML = '<form method="dialog" data-conversion-form><h2 id="io-lead-conversion-title">Converter lead em cliente</h2><p data-conversion-summary></p><div class="io-form-grid"><div class="io-field"><label for="io-conversion-legal-name">Razão social ou nome <em>*</em></label><input id="io-conversion-legal-name" name="legalName" required></div><div class="io-field"><label for="io-conversion-trade-name">Nome fantasia</label><input id="io-conversion-trade-name" name="tradeName"></div><div class="io-field"><label for="io-conversion-contact">Contato</label><input id="io-conversion-contact" name="contactName"></div><div class="io-field"><label for="io-conversion-email">E-mail</label><input id="io-conversion-email" name="email" type="email"></div><div class="io-field"><label for="io-conversion-phone">Telefone</label><input id="io-conversion-phone" name="phone" inputmode="tel"></div><div class="io-field"><label for="io-conversion-tax-id">CNPJ</label><input id="io-conversion-tax-id" name="taxId"></div></div><p class="io-field-error" data-conversion-error></p><div class="io-dialog-actions"><button type="button" class="io-button secondary" data-conversion-cancel>Cancelar</button><button type="submit" class="io-button" data-conversion-submit>Confirmar conversão</button></div></form>'; section.append(conversionDialog);
     const notify = (message, kind='success') => { toast.textContent = message; toast.className = 'io-toast '+kind; toast.hidden = false; window.setTimeout(() => { toast.hidden = true; }, 3600); };
-    let opener;const openDrawer = (lead) => { opener=document.activeElement; state.editingId = lead?.id || null; q('#io-lead-drawer-title').textContent = lead ? 'Editar lead' : 'Novo lead'; form.reset(); form.querySelector('[name="stage"]').value = lead?.stage || 'new'; if (lead) { Object.entries({ companyName:lead.company_name, contactName:lead.contact_name, phone:lead.phone, email:lead.email, serviceInterest:lead.service_interest, estimatedValue:lead.estimated_value === null || lead.estimated_value === undefined ? '' : Number(lead.estimated_value).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}).replace(/\u00a0/g,' '), source:lead.source, nextFollowUp:lead.next_follow_up ? String(lead.next_follow_up).slice(0,16) : '', notes:lead.notes }).forEach(([key,value]) => { const field = form.querySelector('[name="'+key+'"]'); if (field) field.value = value ?? ''; }); } drawer.removeAttribute('inert'); drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); q('[data-drawer-backdrop]').classList.add('open'); form.querySelector('[name="companyName"]').focus(); };
+    const interactions=document.createElement('div');
+    interactions.className='io-lead-interactions';
+    form.after(interactions);
+    function loadInteractions(lead) {
+      interactions.replaceChildren();
+      if(!lead)return;
+      const path='/api/crm/leads/'+encodeURIComponent(lead.id)+'/activities';
+      const history=document.createElement('div');
+      history.innerHTML='<h3>Histórico comercial</h3><p role="status"></p><ul></ul>';
+      const activity=document.createElement('form');
+      activity.innerHTML='<label>Interação<select name="type"><option value="note">Anotação ou motivo de perda</option><option value="call">Ligação</option><option value="meeting">Reunião</option><option value="proposal">Proposta</option><option value="negotiation">Negociação</option></select></label><label>Título<input name="title" minlength="2" required></label><label>Detalhes<textarea name="description"></textarea></label><button type="submit">Registrar interação</button>';
+      interactions.append(history,activity);
+      const notice=history.querySelector('p'),list=history.querySelector('ul');
+      async function read() {
+        const response=await fetch(path,{credentials:'same-origin'});
+        const data=await response.json();
+        if(!response.ok)throw new Error(data.error?.message||'Histórico indisponível.');
+        list.replaceChildren();
+        for(const item of data.activities||[]){
+          const row=document.createElement('li');
+          row.textContent=new Date(item.scheduled_at).toLocaleDateString('pt-BR')+' · '+item.title+(item.description?' · '+item.description:'');
+          list.append(row);
+        }
+        notice.textContent=list.children.length?'':'Nenhuma interação registrada.';
+      }
+      read().catch(error=>{notice.textContent=error.message;});
+      activity.onsubmit=window.ioForms.guarded(async event=>{
+        event.preventDefault();
+        const data=Object.fromEntries(new FormData(activity));
+        try{
+          const response=await fetch(path,{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},
+            body:JSON.stringify({...data,scheduledAt:new Date().toISOString(),status:'completed'})});
+          if(!response.ok)throw new Error((await response.json()).error?.message||'Não foi possível registrar a interação.');
+          activity.reset();window.ioForms.clean(activity);await read();notice.textContent='Interação registrada.';
+        }catch(error){notice.textContent=error.message;}
+      });
+    }
+    let opener;const openDrawer = (lead) => { opener=document.activeElement; state.editingId = lead?.id || null; loadInteractions(lead); q('#io-lead-drawer-title').textContent = lead ? 'Editar lead' : 'Novo lead'; form.reset(); form.querySelector('[name="stage"]').value = lead?.stage || 'new'; if (lead) { Object.entries({ companyName:lead.company_name, contactName:lead.contact_name, phone:lead.phone, email:lead.email, serviceInterest:lead.service_interest, estimatedValue:lead.estimated_value === null || lead.estimated_value === undefined ? '' : Number(lead.estimated_value).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}).replace(/\u00a0/g,' '), source:lead.source, nextFollowUp:lead.next_follow_up ? String(lead.next_follow_up).slice(0,16) : '', notes:lead.notes }).forEach(([key,value]) => { const field = form.querySelector('[name="'+key+'"]'); if (field) field.value = value ?? ''; }); } drawer.removeAttribute('inert'); drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); q('[data-drawer-backdrop]').classList.add('open'); form.querySelector('[name="companyName"]').focus(); };
     const closeDrawer = () => { (opener?.isConnected?opener:q('[data-new-lead]')).focus(); drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); drawer.setAttribute('inert',''); q('[data-drawer-backdrop]').classList.remove('open'); state.editingId = null; };
     const money = value => { if (value === null || value === undefined || String(value).trim() === '') return ''; if (typeof value === 'number' && Number.isFinite(value)) return value.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}).replace(/\u00a0/g,' '); const digits = String(value).replace(/\D/g,''); return digits ? (Number(digits)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}).replace(/\u00a0/g,' ') : ''; };
     const moneyNumber = value => Number(String(value ?? '').replace(/[^0-9,.-]/g,'').replace(/\./g,'').replace(',','.')) || 0;
