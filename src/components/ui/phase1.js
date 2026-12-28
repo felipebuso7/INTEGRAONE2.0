@@ -182,7 +182,7 @@ export const phase1LoginScript = `<script>
   const form = document.querySelector('form#login');
   if (!form) return;
   if (!form.querySelector('.phase1-auth-heading')) {
-    form.insertAdjacentHTML('afterbegin', '<h1 class="phase1-auth-heading">Entrar no Integral One</h1><p class="phase1-auth-description">Acesse sua organização e acompanhe suas operações em um só lugar.</p>');
+    form.insertAdjacentHTML('afterbegin', '<h1 class="phase1-auth-heading">Bem-vindo ao IntegraOne</h1><p class="phase1-auth-description">Acesse o ambiente da sua organização.</p>');
   }
   const toggle = form.querySelector('.auth-password-toggle');
   if (toggle) { toggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>'; toggle.setAttribute('aria-label', 'Mostrar senha'); toggle.setAttribute('title', 'Mostrar senha'); }
