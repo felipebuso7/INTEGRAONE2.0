@@ -7,25 +7,10 @@ nav.insertAdjacentHTML('afterend','<section id="standards"><h1>Modelos de normas
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const typeLabel={phases:'Fase',clauses:'Cláusula',requirements:'Requisito',items:'Item',tasks:'Tarefa padrão',documents:'Documento esperado'};
 const childForms={phases:{label:'fase',endpoint:'phases',fields:'<input name="name" placeholder="Nome da fase" required>'},clauses:{label:'cláusula',endpoint:'clauses',fields:'<input name="title" placeholder="Título da cláusula" required><input name="code" placeholder="Código">'},requirements:{label:'requisito',endpoint:'requirements',fields:'<input name="title" placeholder="Título do requisito" required><input name="code" placeholder="Código">'},items:{label:'item',endpoint:'items',fields:'<input name="title" placeholder="Título do item" required><input name="code" placeholder="Código">'},tasks:{label:'tarefa padrão',endpoint:'tasks',fields:'<input name="title" placeholder="Título da tarefa" required>'},documents:{label:'documento esperado',endpoint:'documents',fields:'<input name="title" placeholder="Título do documento" required>'}};
-const importModel=document.createElement('button');
-importModel.dataset.modelShortcut='';importModel.type='button';importModel.hidden=true;importModel.className='secondary';
-importModel.textContent='Abrir ou criar ISO/IEC 20000-1';
 const feedback=document.createElement('p');feedback.setAttribute('role','status');
-q('#standards>p').after(importModel,feedback);
+q('#standards>p').after(feedback);
 const globalCatalog=(${mountGlobalCatalog.toString()})({root:q('#standards'),api:(...args)=>api(...args),esc,refresh:list});
-importModel.onclick=async()=>{
-  if(importModel.disabled||!confirm('Abrir o modelo existente ou cadastrar um rascunho de seis fases nesta empresa? A publicação exige revisão da fonte licenciada.'))return;
-  importModel.disabled=true;feedback.textContent='Consultando o banco de normas…';
-  try{
-    const result=await api('/api/standards/import/iso-20000-1',{method:'POST',body:'{}'});
-    if(!result.standard?.id)throw Error('O servidor não confirmou o cadastro.');
-    const search=q('#standardSearch')||q('#standard-search');if(search)search.value='';
-    await list();await openStandard(result.standard.id);
-    feedback.textContent='Modelo localizado. Confira as referências e a versão antes de atribuir a clientes.';
-  }catch(e){feedback.textContent=e.message||'Não foi possível abrir o modelo.'}
-  finally{importModel.disabled=false}
-};
-let revision=0;async function list(){const ticket=++revision;const listRoot=q('#standardList');if(!listRoot)return;listRoot.innerHTML='<p class="loading">Carregando normas…</p>';try{const p=new URLSearchParams();const search=q('#standardSearch')||q('#standard-search');if(search?.value)p.set('search',search.value);const b=await api('/api/standards?'+p);if(ticket!==revision)return;importModel.hidden=!b.canManage;if(!search?.value)void globalCatalog.access(b.canManage);listRoot.innerHTML=b.standards.length?'<div class="table-wrap"><table><tr><th>Código</th><th>Nome</th><th>Escopo</th><th>Versão</th><th>Status</th><th>Ação</th></tr>'+b.standards.map(s=>'<tr><td>'+esc(s.code)+'</td><td>'+esc(s.name)+'</td><td>'+esc(s.scope==='global'?'Global':'Organização')+'</td><td>'+esc(s.version)+'</td><td>'+esc(s.status==='active'?'Ativa':s.status==='inactive'?'Inativa':s.status||'—')+'</td><td><button class="secondary" data-standard-open="'+s.id+'">Visualizar</button>'+(s.scope==='global'&&s.status==='active'&&b.canManage?'<button type="button" data-gi-adopt="'+s.id+'">Usar na empresa</button>':'')+'</td></tr>').join('')+'</table></div>':'<p class="muted">'+(search?.value?'Nenhum modelo encontrado. Revise a busca.':'Nenhuma norma cadastrada.')+'</p>';qa('[data-standard-open]').forEach(button=>button.onclick=()=>{
+let revision=0, canManageModels=false;async function list(){const ticket=++revision;const listRoot=q('#standardList');if(!listRoot)return;listRoot.innerHTML='<p class="loading">Carregando normas…</p>';try{const p=new URLSearchParams();const search=q('#standardSearch')||q('#standard-search');if(search?.value)p.set('search',search.value);const b=await api('/api/standards?'+p);if(ticket!==revision)return;canManageModels=b.canManage===true;if(!search?.value)void globalCatalog.access(b.canManage);listRoot.innerHTML=b.standards.length?'<div class="table-wrap"><table><tr><th>Código</th><th>Nome</th><th>Escopo</th><th>Versão</th><th>Status</th><th>Ação</th></tr>'+b.standards.map(s=>'<tr><td>'+esc(s.code)+'</td><td>'+esc(s.name)+'</td><td>'+esc(s.scope==='global'?'Global':'Organização')+'</td><td>'+esc(s.version)+'</td><td>'+esc(s.status==='active'?'Ativa':s.status==='inactive'?'Inativa':s.status||'—')+'</td><td><button class="secondary" data-standard-open="'+s.id+'">Visualizar</button>'+(s.scope==='global'&&s.status==='active'&&b.canManage?'<button type="button" data-gi-adopt="'+s.id+'">Usar na empresa</button>':'')+'</td></tr>').join('')+'</table></div>':'<p class="muted">'+(search?.value?'Nenhum modelo encontrado. Revise a busca.':'Nenhuma norma cadastrada.')+'</p>';qa('[data-standard-open]').forEach(button=>button.onclick=()=>{
   const item=b.standards.find(x=>x.id===button.dataset.standardOpen);
   if(item?.scope==='global'&&globalCatalog.view(item.id))return;
   openStandard(button.dataset.standardOpen);
@@ -64,7 +49,7 @@ if(q('#standardMetaEdit')){
 }
 if(q('#standardMetaEdit'))q('#standardMetaEdit').onsubmit=window.ioForms.guarded(async e=>{e.preventDefault();const button=e.target.querySelector('button');button.disabled=true;try{await api('/api/standards/'+s.id,{method:'PATCH',body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});window.ioForms.clean(e.target);await openStandard(s.id);await list();show(q('#standardMetaMessage'),'Dados da norma salvos.','notice success')}catch(error){show(q('#standardMetaMessage'),error.message||'Não foi possível salvar os metadados.','notice error')}finally{button.disabled=false}});
 if(q('#phaseCreate'))q('#phaseCreate').onsubmit=window.ioForms.guarded(async e=>{e.preventDefault();const button=e.target.querySelector('button');button.disabled=true;try{await api('/api/standards/'+s.id+'/phases',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});window.ioForms.clean(e.target);show(q('#phaseMessage'),'Fase adicionada.','notice success');await openStandard(s.id)}catch(e){show(q('#phaseMessage'),e.message||'Não foi possível adicionar a fase.','notice error')}finally{button.disabled=false}});
-if(q('#standardArchive')&&!importModel.hidden){
+if(q('#standardArchive')&&canManageModels){
   const remove=document.createElement('button');
   remove.type='button';remove.className='danger';remove.textContent='Excluir norma';
   q('#standardArchive').after(remove);

@@ -278,7 +278,7 @@ function createImplementationRoutes({ supabase, requirePermission, requireOrgani
         const context = { customer: customerRows[0] || null, standard: standardRows[0] || null, contract: contractRows[0] || null, responsible: profileRows[0] || null };
         const currentPhase = phases.find(phase => mappedItems.some(item => item.phase_id === phase.id && !['approved', 'completed', 'archived'].includes(item.execution_status))) || phases[phases.length - 1] || null;
         const nextItem = mappedItems.find(item => item.execution_status === 'needs_correction') || mappedItems.find(item => ['awaiting_customer', 'awaiting_consultant'].includes(item.execution_status)) || mappedItems.find(item => !['approved', 'completed', 'archived'].includes(item.execution_status)) || null;
-        return json(res, 200, { implementation: (await addProgress(current, [implementation]))[0], context, phases, items: mappedItems, currentPhaseId: currentPhase?.id || null, nextItemId: nextItem?.id || null, tasks, documents, responses, evidence, questions, nonconformities, actionPlans, approvals, history: historyRows });
+        return json(res, 200, { implementation: (await addProgress(current, [implementation]))[0], context, phases, items: mappedItems, clauses, requirements, currentPhaseId: currentPhase?.id || null, nextItemId: nextItem?.id || null, tasks, documents, responses, evidence, questions, nonconformities, actionPlans, approvals, history: historyRows });
       } catch (cause) { return failure(res, cause); }
     },
     'GET /api/implementations/:implementationId/events': async (req, res, params) => {
@@ -340,6 +340,21 @@ function createImplementationRoutes({ supabase, requirePermission, requireOrgani
         return json(res,200,{workflow});
       }catch(cause){
         if(['42501','P0002'].includes(cause.details?.code))return error(res,404,'Requisito indisponível no seu contexto.',requestId());
+        return failure(res,cause);
+      }
+    }])),
+    ...Object.fromEntries(['GET','POST'].map(method=>[method+' /api/implementations/:implementationId/items/:itemId/evidence-references',async(req,res,params)=>{
+      const current=await requirePermission(req,res,'implementations.manage');
+      if(!current)return;
+      const body=method==='POST'?await readBody(req):{};
+      const operation=method==='GET'?'list':body.operation;
+      if(!['list','link','approve','reject'].includes(operation))return error(res,400,'Operação inválida.',requestId());
+      try{
+        const references=await supabase.rpc('iso_evidence_reference',{p_impl:params.implementationId,p_item:params.itemId,
+          p_operation:operation,p_evidence:body.evidenceId||null,p_comment:body.comment||null},current.token);
+        return json(res,200,{references});
+      }catch(cause){
+        if(['42501','P0002'].includes(cause.details?.code))return error(res,404,'Vínculo indisponível neste contexto.',requestId());
         return failure(res,cause);
       }
     }])),
@@ -516,6 +531,32 @@ function createImplementationRoutes({ supabase, requirePermission, requireOrgani
         await history(current, params.implementationId, 'action_plan', row.id, null, row, 'action_plan_created'); return json(res, 201, { actionPlan: row });
       } catch (cause) { return failure(res, cause); }
     },
+    'GET /api/implementations/:implementationId/context-team/candidates': async(req,res,params)=>{
+      const current=await requirePermission(req,res,'implementations.manage');
+      if(!current||!await requireOrganization(current,res))return;
+      try{
+        const candidates=await supabase.rpc('iso_context_team_candidates',{p_impl:params.implementationId},current.token);
+        return json(res,200,{candidates});
+      }catch(cause){
+        if(['42501','P0002'].includes(cause.details?.code))return error(res,404,'Equipe indisponível neste contexto.',requestId());
+        return failure(res,cause);
+      }
+    },
+    ...Object.fromEntries(['GET','POST'].map(method=>[method+' /api/implementations/:implementationId/context-team',async(req,res,params)=>{
+      const current=await requirePermission(req,res,method==='GET'?'implementations.read':'implementations.manage');
+      if(!current||!await requireOrganization(current,res))return;
+      const body=method==='POST'?await readBody(req):{};
+      try {
+        const result=method==='GET'
+          ?await supabase.rpc('iso_context_team',{p_impl:params.implementationId},current.token)
+          :await supabase.rpc('iso_assign_context',{p_impl:params.implementationId,p_kind:body.kind,p_context:body.contextId,
+            p_role:body.responsibility,p_assignee:body.assigneeId},current.token);
+        return json(res,200,method==='GET'?{assignments:result}:{id:result});
+      }catch(cause){
+        if(['42501','P0002'].includes(cause.details?.code))return error(res,404,'Equipe indisponível neste contexto.',requestId());
+        return failure(res,cause);
+      }
+    }])),
     'GET /api/implementations/:implementationId/assignments': async (req, res, params) => {
       const current = await requirePermission(req, res, 'implementations.read'); if (!current) return;
       const organization = await requireOrganization(current, res); if (!organization) return;
@@ -587,6 +628,38 @@ function createImplementationRoutes({ supabase, requirePermission, requireOrgani
       }catch(cause){return failure(res,cause);}
     },
     'GET /api/implementations': async (req, res) => { const current = await requirePermission(req, res, 'implementations.read'); if (!current) return; const organization = await requireOrganization(current, res); if (!organization) return; const url = new URL(req.url, 'http://localhost'); const requestedStatus = url.searchParams.get('status'); const params = [`organization_id=eq.${q(organization.id)}`, requestedStatus ? `status=eq.${q(requestedStatus)}` : 'status=neq.cancelled', 'select=*', 'order=updated_at.desc']; if (url.searchParams.get('search')) params.push(`name=ilike.*${q(url.searchParams.get('search'))}*`); try { const rows = await supabase.table(`implementations?${params.join('&')}`, { token: current.token }); const visible = []; for (const row of rows) if (await canAccessImplementation(current, row)) visible.push(row); return json(res, 200, { implementations: await addProgress(current, visible) }); } catch (cause) { return failure(res, cause); } },
+    'POST /api/implementations/:id/apply-edition-wording': async(req,res,params)=>{
+      const current=await requirePermission(req,res,'implementations.manage');
+      if(!current||!await requireOrganization(current,res))return;
+      const {editionId,nodeIds}=await readBody(req);
+      const uuid=value=>typeof value==='string'&&/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(value);
+      if(!uuid(editionId)||!Array.isArray(nodeIds)||!nodeIds.length||nodeIds.length>100||!nodeIds.every(uuid))
+        return error(res,400,'Selecione os requisitos a atualizar.',requestId());
+      try{
+        const count=await supabase.rpc('apply_iso_editorial_wording',{p_impl:params.id,p_edition:editionId,p_nodes:nodeIds},current.token);
+        return json(res,200,{count});
+      }catch(cause){
+        if(cause.details?.code==='23514')return error(res,409,cause.message,requestId());
+        if(['42501','P0002'].includes(cause.details?.code))return error(res,404,'Atualização indisponível neste contexto.',requestId());
+        return failure(res,cause);
+      }
+    },
+    'POST /api/implementations/:id/edition-preview': async (req,res,params) => {
+      const current=await requirePermission(req,res,'implementations.manage');
+      if(!current||!await requireOrganization(current,res))return;
+      const {editionId}=await readBody(req);
+      if(editionId!=null&&(typeof editionId!=='string'||!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(editionId))) {
+        return error(res,400,'Informe o identificador da edição publicada.',requestId());
+      }
+      try {
+        const preview=await supabase.rpc('preview_iso_edition_update',{p_implementation:params.id,p_edition:editionId??null},current.token);
+        return json(res,200,{preview});
+      }catch(cause){
+        if(cause?.details?.code==='P0002')return error(res,404,'Implantação ou edição publicada não encontrada.',requestId());
+        if(cause?.details?.code==='23514')return error(res,409,cause.message,requestId());
+        return failure(res,cause);
+      }
+    },
     'POST /api/implementations': async (req, res) => { const current = await requirePermission(req, res, 'implementations.manage'); if (!current) return; const organization = await requireOrganization(current, res); if (!organization) return; const body = await readBody(req); if (!text(body.name) || !body.customerId || !body.standardId || !body.responsibleUserId) return error(res, 400, 'Cliente, norma, nome e responsável são obrigatórios.', requestId()); if ((body.contractItemId && !body.contractId) || (body.startDate && body.dueDate && body.dueDate < body.startDate)) return error(res, 400, body.contractItemId && !body.contractId ? 'O serviço contratado exige um contrato.' : 'O prazo final não pode ser anterior ao início.', requestId()); try { const functionName = body.contractId ? 'create_implementation_from_standard_with_contract' : 'create_implementation_from_standard'; const payload = { p_customer_id: body.customerId, p_project_id: body.projectId || null, p_standard_id: body.standardId, p_name: body.name.trim(), p_responsible_user_id: body.responsibleUserId, p_start_date: body.startDate || null, p_due_date: body.dueDate || null, ...(body.contractId ? { p_contract_id: body.contractId, p_contract_item_id: body.contractItemId || null } : {}) }; const result = await supabase.rpc(functionName, payload, current.token); const created = Array.isArray(result) ? result[0] : result; const progress = await recalculate(current, created.id); return json(res, 201, { implementation: { ...created, ...progress, task_count: 0, completed_task_count: 0 } }); } catch (cause) { return failure(res, cause); } },
     'GET /api/implementations/:id': async (req, res, params) => { const current = await requirePermission(req, res, 'implementations.read'); if (!current) return; const organization = await requireOrganization(current, res); if (!organization) return; try { const implementation = await getImplementation(current, params.id); if (!implementation) return error(res, 404, 'Implantação não encontrada.', requestId()); const [phases, items, tasks, documents, responses, evidence] = await Promise.all([supabase.table(`implementation_phases?implementation_id=eq.${q(params.id)}&organization_id=eq.${q(organization.id)}&status=neq.archived&select=*&order=sort_order.asc`, { token: current.token }), supabase.table(`implementation_items?implementation_id=eq.${q(params.id)}&organization_id=eq.${q(organization.id)}&status=neq.archived&select=*&order=sort_order.asc`, { token: current.token }), supabase.table(`implementation_tasks?implementation_id=eq.${q(params.id)}&organization_id=eq.${q(organization.id)}&select=*&order=due_date.asc.nullslast,created_at.asc`, { token: current.token }), supabase.table(`implementation_documents?implementation_id=eq.${q(params.id)}&organization_id=eq.${q(organization.id)}&select=*&order=due_date.asc.nullslast,created_at.asc`, { token: current.token }), supabase.table(`implementation_item_responses?implementation_id=eq.${q(params.id)}&organization_id=eq.${q(organization.id)}&select=*`, { token: current.token }), supabase.table(`implementation_evidence?implementation_id=eq.${q(params.id)}&organization_id=eq.${q(organization.id)}&status=neq.archived&select=id,item_id,file_name,file_size,mime_type,version,status,uploaded_at,review_comment`, { token: current.token })]); return json(res, 200, { implementation: (await addProgress(current, [implementation]))[0], phases, items, tasks, documents, responses, evidence }); } catch (cause) { return failure(res, cause); } },
     'PATCH /api/implementations/:id': async (req, res, params) => { const current = await requirePermission(req, res, 'implementations.manage'); if (!current) return; const organization = await requireOrganization(current, res); if (!organization) return; const body = await readBody(req); if (body.status !== undefined && !statuses.has(body.status)) return error(res, 400, 'Status de implantação inválido.', requestId()); if (body.startDate && body.dueDate && body.dueDate < body.startDate) return error(res, 400, 'O prazo final não pode ser anterior ao início.', requestId()); try { const existing = await getImplementation(current, params.id); if (!existing) return error(res, 404, 'Implantação não encontrada.', requestId()); if (body.responsibleUserId && !await member(current, body.responsibleUserId)) return error(res, 400, 'Responsável inválido para a organização ativa.', requestId()); const updated = (await supabase.table(`implementations?id=eq.${q(params.id)}&organization_id=eq.${q(organization.id)}`, { method: 'PATCH', token: current.token, prefer: 'return=representation', body: { ...(body.name === undefined ? {} : { name: body.name.trim() }), ...(body.status === undefined ? {} : { status: body.status }), ...(body.responsibleUserId === undefined ? {} : { responsible_user_id: body.responsibleUserId }), ...(body.startDate === undefined ? {} : { start_date: body.startDate || null }), ...(body.dueDate === undefined ? {} : { due_date: body.dueDate || null }), updated_by: current.user.id, updated_at: now() } }))[0]; return json(res, 200, { implementation: (await addProgress(current, [updated]))[0] }); } catch (cause) { return failure(res, cause); } },

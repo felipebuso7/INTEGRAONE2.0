@@ -20,7 +20,7 @@ function createPortalRoutes({ supabase, readBody, error, failure, requestId, now
     try {
       const user = await supabase.currentUser(token);
       const members = await supabase.table(`customer_portal_members?user_id=eq.${q(user.id)}&status=eq.active&select=*`, { token });
-      if (!members[0]) return null;
+      if (members.length !== 1) return null;
       return { token, user, member: members[0] };
     } catch (cause) { console.warn(JSON.stringify({ event: 'portal_session_lookup_failed', status: cause.status || null })); return null; }
   }
@@ -46,6 +46,23 @@ function createPortalRoutes({ supabase, readBody, error, failure, requestId, now
   return {
     'POST /api/portal/login': async (req, res) => { const body = await readBody(req); try { const result = await supabase.signIn(String(body.email || '').trim().toLowerCase(), String(body.password || '')); const members = await supabase.table(`customer_portal_members?user_id=eq.${q(result.user.id)}&status=eq.active&select=id,organization_id,customer_id,role_key`, { token: result.access_token }); if (!members[0]) return error(res, 403, 'Usuário sem acesso ao portal.', requestId()); res.setHeader('set-cookie', portalCookie(result.access_token, result.expires_in || 3600)); return json(res, 200, { user: { id: result.user.id, email: result.user.email }, memberships: members }); } catch (cause) { return error(res, cause.status === 400 ? 401 : 503, cause.status === 400 ? 'Credenciais inválidas.' : 'Portal indisponível.', requestId()); } },
     'POST /api/portal/logout': async (req, res) => { const current = await context(req); if (current) { try { await supabase.signOut(current.token); } catch (cause) { console.warn(JSON.stringify({ event: 'portal_logout_failed', status: cause.status || null })); } } res.setHeader('set-cookie', portalCookie('', 0)); return json(res, 200, { ok: true }); },
+    'GET /api/portal/dedicated-services': async (req,res) => {
+      const current=await requirePortal(req,res);if(!current)return;
+      try {
+        const services=await supabase.rpc('portal_dedicated_services',{p_org:current.member.organization_id},current.token);
+        return json(res,200,{services,canRequestAccess:current.member.role_key==='manager'});
+      } catch(cause){return failure(res,cause);}
+    },
+    'POST /api/portal/access-requests': async (req,res) => {
+      const current=await requirePortal(req,res);if(!current)return;
+      if(current.member.role_key!=='manager')return error(res,403,'Somente o responsável do cliente pode solicitar acessos.',requestId());
+      const body=await readBody(req);
+      if(!['access','responsible'].includes(body.kind)||typeof body.email!=='string'||body.email.length>254||!/^\S+@\S+\.\S+$/.test(body.email.trim()))return error(res,400,'Informe o tipo da solicitação e o e-mail.',requestId());
+      try {
+        const id=await supabase.rpc('request_customer_access',{p_member:current.member.id,p_email:body.email,p_kind:body.kind},current.token);
+        return json(res,201,{id,status:'pending'});
+      } catch(cause){return failure(res,cause);}
+    },
     'GET /api/portal/session': async (req, res) => { const current = await requirePortal(req, res); if (!current) return; await audit(current, 'session_viewed'); return json(res, 200, { user: { id: current.user.id, email: current.user.email }, membership: current.member }); },
     'GET /api/portal/branding': async (req, res) => { const current = await requirePortal(req, res); if (!current) return; try { const branding = (await supabase.table(`organizations?id=eq.${q(current.member.organization_id)}&select=name,display_name,logo_path,primary_color,secondary_color,document_settings`, { token: current.token }))[0] || null; if (branding?.logo_path) { const signed = await supabase.storageSignedUrl(BUCKET, branding.logo_path, 300, current.token); branding.logo_url = absoluteSignedUrl(signed.signedURL || signed.signedUrl); branding.logo_url_expires_in = 300; } return json(res, 200, { branding }); } catch (cause) { return failure(res, cause); } },
     'GET /api/portal/projects': async (req, res) => { const current = await requirePortal(req, res); if (!current) return; try { const access = await supabase.table(`customer_portal_project_access?portal_member_id=eq.${q(current.member.id)}&organization_id=eq.${q(current.member.organization_id)}&select=project_id`, { token: current.token }); const projects = []; for (const row of access) { const project = (await supabase.table(`projects?id=eq.${q(row.project_id)}&organization_id=eq.${q(current.member.organization_id)}&select=*`, { token: current.token }))[0]; if (project) projects.push(project); } await audit(current, 'projects_viewed'); return json(res, 200, { projects }); } catch (cause) { return failure(res, cause); } },
@@ -155,12 +172,21 @@ function createPortalRoutes({ supabase, readBody, error, failure, requestId, now
       try{
         const raw=await supabase.rpc('read_iso_client_overview',{p_id:params.implementationId},current.token);
         const overview=summarize(raw);
+        const scope='implementations?id=eq.'+q(params.implementationId)+'&organization_id=eq.'+q(current.member.organization_id)+'&customer_id=eq.'+q(current.member.customer_id)+'&select=progress,progress_metrics,pre_audit_ready_at';
+        const [implementation]=await supabase.table(scope,{token:current.token});
+        const basis=implementation?.progress_metrics;
+        const advance=basis?.basis==='required_applicable_requirements'
+          ? [{name:'Avanço dos requisitos obrigatórios aplicáveis',numerator:basis.completed,denominator:basis.total,percent:basis.total?Number(implementation.progress):null}]
+          : [];
         return json(res,200,{
           consultant:raw.consultant,
-          metrics:overview.metrics.slice(0,6).filter((_,index)=>index!==1).map(({name,numerator,denominator,percent})=>({name,numerator,denominator,percent})),
+          metrics:[...advance,...overview.metrics.slice(0,6).filter((_,index)=>index!==1).map(({name,numerator,denominator,percent})=>({name,numerator,denominator,percent}))],
+          auditReady:Boolean(implementation?.pre_audit_ready_at),
           clauses:overview.clauses,
           trend:overview.trend.slice(-12),
           evidencePending:[...overview.files,...overview.documents].filter(file=>['submitted','pending','under_review'].includes(file.status)).length,
+          overdueTasks:overview.tasks.filter(task=>task.status!=='done'&&task.due&&task.due<new Date().toISOString().slice(0,10)).length,
+          upcomingRites:overview.rites.filter(rite=>rite.starts&&!rite.finished&&Date.parse(rite.starts)>Date.now()).length,
           nextMeeting:overview.rites.filter(rite=>rite.starts&&!rite.finished&&Date.parse(rite.starts)>Date.now()).map(rite=>rite.starts).sort()[0]||null
         });
       }catch(cause){

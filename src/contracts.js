@@ -5,6 +5,9 @@ const statuses = new Set(['draft', 'active', 'suspended', 'completed', 'cancelle
 function createContractRoutes({ supabase, requirePermission, requireOrganization, readBody, error, failure, requestId }) {
   function rpcError(res, cause) {
     const message = String(cause?.details?.message || cause?.message || '');
+    if ((cause?.details?.code || cause?.code) === '42501') return error(res, 403, 'Você não tem permissão para concluir esta operação.', requestId());
+    if ((cause?.details?.code || cause?.code) === 'P0002') return error(res, 404, 'Contrato, serviço ou configuração operacional não encontrado.', requestId());
+    if ((cause?.details?.code || cause?.code) === '23514') return error(res, 409, message, requestId());
     if (/serviço não encontrado|cliente|vigência inválida|obrigat|ao menos um serviço|desconto|quantidade/i.test(message)) return error(res, 400, message || 'Dados do contrato inválidos.', requestId());
     if (/duplicate|já existe|unique/i.test(message)) return error(res, 409, 'Já existe um contrato com estes dados.', requestId());
     if (/permission|permissão|not authorized/i.test(message)) return error(res, 403, 'Você não tem permissão para concluir esta operação.', requestId());
@@ -45,6 +48,38 @@ function createContractRoutes({ supabase, requirePermission, requireOrganization
       const body = await readBody(req); const p = payload(body); const items = normalizeItems(body.items); const invalid = validate(p, items); if (invalid) return error(res, 400, invalid, requestId());
       try { if (!await customer(current, p.customer_id)) return error(res, 400, 'Cliente inválido para a organização ativa.', requestId()); const result = await supabase.rpc('create_contract_with_items', { p_payload: p, p_items: items }, current.token); if (Number(p.installment_count) > 1 && result?.contract?.installment_count === undefined) return error(res, 503, 'A configuração de parcelas ainda não foi aplicada neste ambiente. Aplique a migration 045_contract_payment_terms.sql e tente novamente.', requestId()); return json(res, 201, result); } catch (cause) { return rpcError(res, cause); }
     },
+    'POST /api/contracts/:id/items/:itemId/activate': async (req, res, params) => {
+      const current = await requirePermission(req, res, 'contracts.manage'); if (!current) return;
+      if (!await requireOrganization(current, res)) return;
+      try {
+        const activation = await supabase.rpc('activate_contracted_service', { p_contract: params.id, p_item: params.itemId }, current.token);
+        return json(res, activation.reused ? 200 : 201, { activation });
+      } catch (cause) { return rpcError(res, cause); }
+    },
+    'POST /api/contracts/:id/status': async (req, res, params) => {
+      const current = await requirePermission(req,res,'contracts.manage'); if (!current) return;
+      if (!await requireOrganization(current,res)) return;
+      const body = await readBody(req);
+      try {
+        const contract = await supabase.rpc('change_dedicated_contract_status',{
+          p_contract:params.id,p_state:body.status,p_reason:body.reason
+        },current.token);
+        return json(res,200,{contract});
+      } catch (cause) { return rpcError(res,cause); }
+    },
+    'GET /api/contracts/:id/activations': async (req, res, params) => {
+      const current = await requirePermission(req, res, 'contracts.read'); if (!current) return;
+      if (!await requireOrganization(current, res)) return;
+      try {
+        const row = await contract(current, params.id);
+        if (!row || row.status === 'archived') return error(res, 404, 'Contrato não encontrado.', requestId());
+        const [activations,environmentStatus] = await Promise.all([
+          supabase.rpc('get_contracted_service_activations',{p_contract:row.id},current.token),
+          supabase.rpc('customer_environment_readiness',{p_customer:row.customer_id},current.token)
+        ]);
+        return json(res,200,{activations,environmentStatus});
+      } catch (cause) { return rpcError(res, cause); }
+    },
     'POST /api/contracts/:id/items/:itemId/start-implementation': async (req, res, params) => {
       const current = await requirePermission(req, res, 'implementations.manage'); if (!current) return;
       const organization = await requireOrganization(current, res); if (!organization) return;
@@ -55,6 +90,14 @@ function createContractRoutes({ supabase, requirePermission, requireOrganization
         if (!item) return error(res, 404, 'Serviço contratado não encontrado.', requestId());
         const service = (await supabase.table(`services?id=eq.${q(item.service_id)}&organization_id=eq.${q(organization.id)}&status=eq.active&select=id,name,standard_id`, { token: current.token }))[0];
         if (!service?.standard_id) return error(res, 400, 'O serviço contratado não possui uma norma ISO ativa vinculada.', requestId());
+        const environment = (await supabase.table(
+          `customer_environments?organization_id=eq.${q(organization.id)}&customer_id=eq.${q(row.customer_id)}&select=environment_id`,
+          {token:current.token}
+        ))[0];
+        if (environment) {
+          const activation = await supabase.rpc('activate_contracted_service',{p_contract:row.id,p_item:item.id},current.token);
+          return json(res,activation.reused?200:201,{activation,alreadyStarted:activation.reused});
+        }
         const existing = (await supabase.table(`implementations?contract_id=eq.${q(row.id)}&contract_item_id=eq.${q(item.id)}&organization_id=eq.${q(organization.id)}&status=neq.cancelled&select=*`, { token: current.token }))[0];
         if (existing) return json(res, 200, { implementation: existing, alreadyStarted: true });
         const created = await supabase.rpc('create_implementation_from_standard_with_contract', { p_customer_id: row.customer_id, p_project_id: null, p_standard_id: service.standard_id, p_name: `${service.name} — ${row.contract_number}`, p_responsible_user_id: current.user.id, p_start_date: row.start_date, p_due_date: row.end_date, p_contract_id: row.id, p_contract_item_id: item.id }, current.token);

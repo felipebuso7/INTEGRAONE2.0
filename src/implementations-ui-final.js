@@ -30,7 +30,67 @@ function renderHistory(rows){
  return '<ol class="iso-history">'+rows.map(row=>'<li><strong>'+esc(Object.hasOwn(actions,row.action)?actions[row.action]:'Alteração registrada')+'</strong> <time>'+esc(row.changed_at?new Date(row.changed_at).toLocaleString('pt-BR'):'Data indisponível')+'</time></li>').join('')+'</ol>';
 }
 let opened=0;
+function mountContextTeam(detail,data,id){
+ const root=document.createElement('details');
+ root.innerHTML="<summary>Responsabilidades por contexto</summary><p role='status'></p><ul></ul>";
+ detail.querySelector('h2').after(root);
+ const path='/api/implementations/'+encodeURIComponent(id)+'/context-team';
+ const labels={project:'Projeto',phase:'Fase',clause:'Cláusula',requirement:'Requisito',task:'Tarefa',consultant:'Consultor',auditor:'Auditor',responsible:'Responsável',collaborator:'Colaborador'};
+ const groups={project:[{id:data.implementation.project_id||id,title:data.implementation.name}],phase:data.phases||[],clause:data.clauses||[],requirement:data.requirements||[],task:data.tasks||[]};
+ const notice=root.querySelector('p'),list=root.querySelector('ul');
+ const populate=(select,options)=>{select.replaceChildren();for(const [key,label] of options)select.add(new Option(label,key));};
+ const refresh=async()=>{
+  const {assignments}=await api(path);
+  list.replaceChildren();
+  for(const record of assignments){
+   const li=document.createElement('li');
+   const title=groups[record.context_kind]?.find(entry=>entry.id===record.context_id);
+   li.textContent=labels[record.context_kind]+' · '+(title?.title||title?.name||'Item anterior')+' · '+labels[record.responsibility]+' · '+(record.name||'Pessoa atribuída')+(record.superseded_at?' · Substituída':'');
+   list.append(li);
+  }
+  notice.textContent=assignments.length?'':'Nenhuma responsabilidade cadastrada.';
+ };
+ let mounted=false;
+ root.ontoggle=async()=>{
+  if(!root.open||mounted)return;
+  notice.textContent='Carregando responsabilidades…';
+  try{
+   await refresh();
+   if(['admin','manager','organization_admin','master_admin'].includes(window.__ioSession?.organization?.role)){
+    const {candidates}=await api(path+'/candidates');
+    const form=document.createElement('form');form.className='form-grid';
+    form.innerHTML="<label>Nível<select name='kind' required></select></label><label>Contexto<select name='contextId' required></select></label><label>Responsabilidade<select name='responsibility' required></select></label><label>Pessoa<select name='assigneeId' required></select></label><button type='submit'>Atribuir</button>";
+    root.append(form);
+    const fields=form.elements;
+    populate(fields.kind,Object.entries(groups).filter(([,records])=>records.length).map(([kind])=>[kind,labels[kind]]));
+    populate(fields.responsibility,['consultant','auditor','responsible','collaborator'].map(key=>[key,labels[key]]));
+    fields.responsibility.onchange=()=>{
+     const eligible=candidates.filter(person=>person.roles.includes(fields.responsibility.value));
+     populate(fields.assigneeId,eligible.map(person=>[person.userId,(person.name||'Pessoa da equipe')+(person.portal?' · Portal':'')]));
+     if(!eligible.length)fields.assigneeId.add(new Option('Nenhuma pessoa elegível',''));
+    };
+    fields.responsibility.onchange();
+    fields.kind.onchange=()=>populate(fields.contextId,groups[fields.kind.value].map(entry=>[entry.id,entry.title||entry.name]));
+    fields.kind.onchange();
+    form.onsubmit=async event=>{
+     event.preventDefault();const button=form.querySelector('button');if(button.disabled)return;
+     button.disabled=true;
+     try{await api(path,{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(form)))});await refresh();notice.textContent='Responsabilidade registrada.';}
+     catch(error){notice.textContent=error.message;}
+     finally{button.disabled=false;}
+    };
+   }
+   mounted=true;
+  }catch(error){notice.textContent=error.message;}
+ };
+}
 async function open(id){const ticket=++opened;try{const b=await api('/api/implementations/'+encodeURIComponent(id)),x=b.implementation,d=q('#implementationDetail');if(ticket!==opened)return;d.dataset.implementationId=id;d.dataset.isoGeneration=String(ticket);delete d.dataset.operationObserver;d.hidden=false;d.innerHTML="<div class='row'><div><h2>"+esc(x.name)+"</h2><p class='muted'>"+esc(label(x.status))+" · progresso da implantação</p></div><button type='button' class='secondary' id='kitClose'>Fechar</button></div><button type='button' class='secondary' aria-expanded='false' data-sgq='"+esc(id)+"'>Jornada de consultoria</button><div class='sgq'></div><button type='button' class='secondary' aria-expanded='false' data-audit-center='"+esc(id)+"'>Central de Auditoria</button><div class='sgq sgq-center'></div><button type='button' class='secondary' aria-expanded='false' data-iso-audits='"+esc(id)+"'>Plano, checklist e PAC</button><div class='sgq'></div><div class='kit-summary'><div class='card'><strong>Status</strong><div>"+esc(label(x.status))+"</div></div><div class='card'><strong>Progresso</strong><div>"+esc(x.progress)+"%</div></div><div class='card'><strong>Tarefas</strong><div>"+esc(x.completed_task_count)+"/"+esc(x.task_count)+"</div></div><div class='card'><strong>Próxima ação</strong><div>"+esc((b.tasks||[]).find(t=>!['done','cancelled'].includes(t.status))?.title||'Nenhuma pendência')+"</div></div></div><div class='kit-tabs'><button type='button' data-tab='overview' aria-selected='true'>Resumo</button><button type='button' data-tab='timeline' aria-selected='false'>Cronograma</button><button type='button' data-tab='tasks' aria-selected='false'>Checklist</button><button type='button' data-tab='documents' aria-selected='false'>Documentos</button><button type='button' data-tab='audit' aria-selected='false'>Pré-auditoria</button><button type='button' data-tab='history' aria-selected='false'>Histórico</button></div><section data-panel='overview'><div class='project-meta'><div><strong>Cliente</strong><br>"+esc(b.context?.customer?.trade_name||b.context?.customer?.legal_name||"Cliente não informado")+"</div><div><strong>Projeto</strong><br>"+esc(x.project_id?'Vinculado':'Não vinculado')+"</div><div><strong>Início</strong><br>"+esc(x.start_date||'Não informado')+"</div><div><strong>Prazo</strong><br>"+esc(x.due_date||'Não informado')+"</div></div><form id='implementationEdit' class='form-grid'><label>Nome *<input name='name' value='"+esc(x.name)+"' required></label><label>Status<select name='status'><option value='pending'>Pendente</option><option value='in_progress'>Em andamento</option><option value='blocked'>Bloqueado</option><option value='waiting_customer'>Aguardando cliente</option><option value='completed'>Concluído</option><option value='cancelled'>Cancelado</option></select></label><label>Responsável<select name='responsibleUserId'>"+people.filter(p=>p.status==='active').map(p=>"<option value='"+esc(p.id)+"' "+(p.id===x.responsible_user_id?'selected':'')+">"+esc(p.name||p.email||'Usuário')+"</option>").join('')+"</select></label><label>Prazo<input name='dueDate' type='date' value='"+esc(x.due_date||'')+"'></label><button type='submit'>Salvar acompanhamento</button></form><p id='implementationEditMessage' class='notice'></p></section><section data-panel='timeline' hidden><h3>Cronograma</h3><ol>"+(b.tasks||[]).map((t,i)=>"<li><strong>Etapa "+(i+1)+" — "+esc(t.title)+"</strong> · "+esc(label(t.status))+" · "+esc(t.due_date||'sem prazo')+"</li>").join('')+"</ol></section><section data-panel='tasks' hidden><h3>Requisitos</h3><label>Buscar requisito<input type='search' id='isoWorkflowSearch'></label><ul id='isoWorkflowItems'>"+(b.items||[]).map(item=>"<li><button type='button' class='secondary' data-iso-workflow='"+esc(item.id)+"' data-title='"+esc(item.title)+"'>"+esc(item.title)+"</button></li>").join('')+"</ul><h3>Checklist operacional</h3>"+((b.tasks||[]).map(t=>taskCard(t,id)).join('')||"<div class='empty-state'>Nenhuma tarefa cadastrada nesta implantação.</div>")+"</section><section data-panel='documents' hidden><h3>Documentos e evidências</h3>"+((b.documents||[]).length?"<div class='table-wrap'><table><thead><tr><th>Documento</th><th>Status</th><th>Prazo</th></tr></thead><tbody>"+(b.documents||[]).map(doc=>"<tr><td>"+esc(doc.title)+"</td><td>"+esc(label(doc.status))+"</td><td>"+esc(doc.due_date||'Sem prazo')+"</td></tr>").join('')+"</tbody></table></div>":"<div class='empty-state'>Nenhum documento esperado.</div>")+"</section><section data-panel='audit' hidden></section><section data-panel='history' hidden><h3>Histórico da implantação</h3>"+renderHistory(b.history)+"</section>";q('#isoWorkflowSearch').oninput=e=>{const term=e.target.value.trim().toLowerCase();d.querySelectorAll('#isoWorkflowItems li').forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(term))};q('#implementationDetail [name=status]').value=x.status;q('#kitClose').focus();q('#kitClose').onclick=()=>{if(window.ioForms.discard(q('#implementationEdit'))){d.hidden=true;opened++;qa('[data-implementation-open]').find(el=>el.dataset.implementationOpen===id)?.focus()}};const tabs=[...d.querySelectorAll('.kit-tabs [data-tab]')];
+ if(['admin','manager','organization_admin','master_admin'].includes(window.__ioSession?.organization?.role)){
+  const compare=document.createElement('button');
+  compare.type='button';compare.className='secondary';compare.dataset.isoEditionPreview=id;
+  compare.textContent='Comparar edições';d.querySelector('h2').after(compare);
+ }
+ mountContextTeam(d,b,id);
  d.querySelector('.kit-tabs').setAttribute('role','tablist');
  tabs.forEach((tab,i)=>{
    const panel=d.querySelector('[data-panel='+tab.dataset.tab+']');

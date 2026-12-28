@@ -5,9 +5,67 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
   (root.querySelector('p.muted')||root.querySelector('h1')).after(box);
   box.innerHTML=`<style>
     #gi-catalog{overflow-wrap:anywhere;margin-block:12px}
+    #gi-catalog .gi-message:empty{display:none}
     #gi-catalog [hidden]{display:none!important}
     #gi-catalog [aria-pressed=true]{background:#103832;color:white}
     #gi-catalog article{padding:12px 0}
+    #standards.gi-global > :is(.io-heading-row,h1,p.muted){display:none!important}
+    #standards.gi-editor-view #gi-catalog > :is(#gi-open,#gi-local){display:none}
+    #gi-work{--gi-line:var(--io-color-border,#d6e2df);--gi-green:var(--io-color-primary,#096550);--gi-surface:var(--io-color-surface,#fff)}
+    #gi-work .gi-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:20px 0 12px}
+    #gi-work .gi-heading h2{font-size:clamp(1.25rem,2vw,1.65rem);line-height:1.25;margin:0}
+    #gi-work .gi-heading p{margin:4px 0 0}
+    #gi-work .gi-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+    #gi-work :is([data-do=create],[data-do=publish]){background:var(--gi-green);color:#fff}
+    #gi-work .gi-filters{padding:12px;background:var(--gi-surface);border:1px solid var(--gi-line);border-radius:8px}
+    #gi-work .gi-filters label:first-child{flex:1 1 220px}
+    #gi-results{list-style:none;padding:0;margin:0;border:1px solid var(--gi-line);border-radius:8px}
+    #gi-results .entry{display:grid;grid-template-columns:minmax(150px,2fr) minmax(105px,1fr) minmax(125px,1fr) auto;gap:16px}
+    #gi-results small,#gi-results strong{display:block}
+    #gi-results small{color:var(--io-color-text-muted,#486861);margin-block:2px}
+    #gi-work details.gi-menu{position:relative;border:0;margin:0}
+    #gi-work .gi-menu summary{padding:8px 4px;color:var(--gi-green)}
+    #gi-work .gi-menu > div{position:absolute;right:0;z-index:4;display:grid;gap:4px;width:max-content;max-width:min(230px,80vw);padding:8px;border:1px solid var(--gi-line);border-radius:8px;background:var(--gi-surface)}
+    #gi-work .gi-menu button{text-align:left}
+    #gi-work .gi-location,#gi-work .gi-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.875rem}
+    #gi-work .gi-location button{padding-inline:8px}
+    #gi-work .gi-editor-tools{align-items:center}
+    #gi-work .gi-workspace{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2fr);margin:12px 0;border:1px solid var(--gi-line);border-radius:8px;background:var(--gi-surface)}
+    #gi-work .gi-outline{min-width:0;display:flex;flex-direction:column;border-inline-end:1px solid var(--gi-line)}
+    #gi-work .gi-outline-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px}
+    #gi-work .gi-outline-head h3{margin:0}
+    #gi-work .gi-tree-tools{display:grid;gap:8px;padding:0 12px 12px;border-bottom:1px solid var(--gi-line)}
+    #gi-work .gi-outline nav{padding:8px;overflow:auto;flex:1}
+    #gi-work .gi-context{min-width:0;padding:16px;overflow:auto}
+    #gi-work .gi-breadcrumb{color:var(--io-color-text-muted,#486861);margin-bottom:12px}
+    #gi-work .gi-workspace ul{list-style:none;padding-inline-start:12px;margin:4px 0}
+    #gi-work .gi-outline nav > ul{padding:0}
+    #gi-work .gi-outline button[data-gi-select]{width:100%;display:block;text-align:start;border:0;padding:8px;background:transparent}
+    #gi-work .gi-outline button[aria-current=true]{font-weight:700;background:#d7eee7;color:#103832}
+    #gi-work .gi-outline button small{display:block;color:#486861}
+    #gi-work .gi-branch{position:relative;padding-inline-start:26px}
+    #gi-work .gi-branch > details{margin:0;border:0}
+    #gi-work .gi-branch > details > summary{position:absolute;top:4px;left:0;padding:8px 4px}
+    #gi-work .gi-context > details{border:0}
+    #gi-work .gi-context > details > summary{font-size:1.1rem;font-weight:650}
+    #gi-work .gi-editor-meta,#gi-work .gi-preview{background:var(--gi-surface);border:1px solid var(--gi-line);border-radius:8px;padding:4px 16px}
+    #gi-work .gi-preview dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px;margin:12px 0}
+    #gi-work .gi-preview dt{font-size:.86rem;font-weight:650}
+    #gi-work .gi-preview dd{margin:2px 0 0}
+    #gi-work .gi-preview :is(h3,h4){margin:12px 0 6px}
+    #gi-work .gi-preview-resource p{margin:4px 0 8px}
+    #gi-work .gi-preview-kit{margin-top:12px}
+    #gi-work .gi-preview ol{padding-inline-start:clamp(12px,2vw,24px)}
+    @media(min-width:761px){#gi-work :is(.gi-outline,.gi-context){height:clamp(310px,58dvh,650px)}}
+    @media(max-width:1000px){#gi-results .entry{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:760px){
+      #gi-work .gi-heading{align-items:flex-start;flex-wrap:wrap}
+      #gi-work .gi-workspace,#gi-results .entry{grid-template-columns:minmax(0,1fr)}
+      #gi-work .gi-outline{border-inline-end:0;border-bottom:1px solid var(--gi-line)}
+      #gi-work .gi-outline nav{max-height:34dvh}
+      #gi-work .gi-context{overflow:visible}
+      #gi-work .gi-menu > div{position:static}
+    }
     #gi-catalog details p{white-space:pre-line}
     #gi-catalog summary{cursor:pointer;padding:10px 0}
     #gi-catalog details{border-bottom:1px solid #ccd9de}
@@ -20,6 +78,12 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
     #gi-catalog label{display:grid;gap:4px;min-width:0}
     #gi-catalog :is(input,textarea,select){width:100%;min-width:0}
     #gi-catalog :is(textarea,button){height:auto;white-space:normal}
+    #gi-catalog fieldset{margin:0;padding:12px;border:1px solid var(--io-color-border,#ccd9de);min-width:0}
+    #gi-catalog .gi-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:12px}
+    #gi-catalog .gi-form-tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--io-color-border,#ccd9de)}
+    #gi-catalog .gi-form-tabs button{margin-bottom:4px}
+    #gi-catalog .gi-materials{margin-top:16px;padding:12px;background:var(--io-color-surface,#fff);border:1px solid var(--io-color-border,#ccd9de)}
+    #gi-catalog .gi-materials li{padding:6px 0}
     #gi-catalog .wide{grid-column:1/-1}
     #gi-catalog :focus-visible{outline:2px solid #087477;outline-offset:3px}
     #gi-catalog .entry{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:10px;border-bottom:1px solid #d6dfe2}
@@ -31,51 +95,54 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
     #gi-catalog .tools [data-do=create]{background:#096550;color:white}
     #standards #standardDetail:focus{outline:none}
   </style><button type="button" id="gi-open" hidden>Modelos globais</button><button type="button" class="secondary" id="gi-local" hidden>Modelos da empresa</button>
-  <p role="status"></p><div id="gi-work"></div>
+  <p class="gi-message" role="status"></p><div id="gi-work"></div>
   <dialog aria-labelledby="gi-heading"><h2 id="gi-heading"></h2><form></form><p role="alert"></p></dialog>`;
-  const find=s=>box.querySelector(s), panel=find('#gi-work'), msg=find('[role=status]'), dialog=find('dialog'), form=find('form'), open=find('#gi-open');
+  const find=s=>box.querySelector(s), panel=find('#gi-work'), msg=find('[role=status]'), dialog=find('dialog'), modalForm=find('form'), open=find('#gi-open');
+  let form=modalForm, treeFilter={term:'',kind:''};
   const states={active:'Ativa',inactive:'Inativa',archived:'Arquivada',draft:'Rascunho',published:'Publicada',withdrawn:'Retirada'};
   const types={phase:'Fase',clause:'Cláusula',criterion:'Critério',requirement:'Requisito',subrequirement:'Subrequisito',rite:'Rito'};
   const responses={text:'Texto',number:'Número',date:'Data',selection:'Seleção',checklist:'Checklist',upload:'Upload',external_link:'Link',text_evidence:'Texto e evidência',document_approval:'Documento e aprovação',indicator:'Indicador numérico',justification:'Resposta com justificativa'};
-  const actions={seed_loaded:'Arquivo de catálogo carregado',seed_audit_plan:'Plano de auditoria de referência',asset:'Salvar material',import_file:'Importar XLSX ou CSV',library_review:"Revisão da biblioteca",checklist_import:'Importação do checklist',create:'Nova norma',new:'Nova versão em branco',save:'Editar',duplicate:'Duplicar versão como rascunho',copy:'Duplicar modelo',publish:'Publicar versão',withdraw:'Retirar de circulação',archive:'Arquivar modelo',deactivate:'Inativar modelo',remove:'Excluir modelo',adopt:'Usar na empresa atual',node:'Salvar estrutura',import:'Importação',baseline_103:'Estrutura anterior à revisão',draft_103:'Jornada de dez fases',award_104:'Cadastro do programa'};
+  const actions={preview:'Visualizar como cliente',audit_stages:'Inserir Stage 1 e Stage 2',journey_defaults:'Inserir fases padrão',seed_loaded:'Arquivo de catálogo carregado',seed_audit_plan:'Plano de auditoria de referência',asset:'Salvar material',import_file:'Importar XLSX ou CSV',library_review:"Revisão da biblioteca",checklist_import:'Importação do checklist',create:'Nova norma',new:'Nova versão em branco',save:'Editar',duplicate:'Duplicar versão como rascunho',copy:'Duplicar modelo',publish:'Publicar versão',withdraw:'Retirar de circulação',archive:'Arquivar modelo',deactivate:'Inativar modelo',remove:'Excluir modelo',adopt:'Usar na empresa atual',node:'Salvar estrutura',import:'Importação',baseline_103:'Estrutura anterior à revisão',draft_103:'Jornada de dez fases',award_104:'Cadastro do programa'};
   const kinds={standard:'Norma',award:'Programa de premiação'};
   const btn=(a,label,value='')=>`<button type="button" class="secondary" data-do="${a}" data-value="${esc(value)}">${esc(label)}</button>`;
   const options=(dict,v)=>Object.entries(dict).map(([k,t])=>`<option value="${esc(k)}" ${String(v)===k?'selected':''}>${esc(t)}</option>`).join('');
-  const assetLabels={question:'Pergunta',evidence:'Evidência',document:'Documento'};
-  let epoch=0,busy=false,record,version,context,request,baseline,rows,authorized=false;
+  const assetLabels={question:'Pergunta',task:'Tarefa',form_field:'Campo de formulário',evidence:'Evidência',document:'Documento'};
+  let epoch=0,busy=false,record,version,context,request,baseline,rows,selectedNode,authorized=false;
   const call=(action,data={})=>api('/api/global-catalog',{method:'POST',body:JSON.stringify({action,data})});
   const local=find('#gi-local');
-  function address(model,edition){
+  function address(model,edition,node,view){
     const url=new URL(window.location.href);
-    for(const [key,value] of [['modelo',model],['edicao',edition]]){
+    for(const [key,value] of [['modelo',model],['edicao',edition],['item',node],['visao',view]]){
       if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
     }
     url.pathname='/normas';
+    root.classList.toggle('gi-editor-view',Boolean(model));
     window.history.replaceState(window.history.state,'',url);
   }
   function selection(){
     const params=new URLSearchParams(window.location.search);
     const uuid=value=>/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(value||'')?value:null;
-    return [uuid(params.get('modelo')),uuid(params.get('edicao'))];
+    return [uuid(params.get('modelo')),uuid(params.get('edicao')),uuid(params.get('item')),params.get('visao')==='previa'?'previa':null];
   }
   function mode(global){
     root.classList.toggle('gi-global',global);
+    if(!global)root.classList.remove('gi-editor-view');
     local.hidden=open.hidden=!authorized;
     open.setAttribute('aria-pressed',String(global));
     local.setAttribute('aria-pressed',String(!global));
     if(!global){panel.replaceChildren();msg.textContent=''}
   }
-  local.onclick=()=>{if(!busy){epoch++;address();mode(false)}};
+  local.onclick=()=>{if(!busy&&(form===modalForm||cancel())){epoch++;address();mode(false)}};
   function clear(){
     epoch++; accessCheck=null; authorized=false; mode(false); panel.replaceChildren(); msg.textContent='';
-    record=version=context=request=rows=null; dialog.close(); form.replaceChildren();
+    record=version=context=request=rows=null; dialog.close(); form=modalForm; form.replaceChildren();
   }
   let accessCheck=null;
   async function access(admin){
     if(admin&&accessCheck) return accessCheck;
     if(admin&&authorized){
       const [model,edition]=selection();
-      if(model&&record?.model.id!==model){mode(true);await load(model,edition);}
+      if(model&&(record?.model.id!==model||version?.id!==edition)){mode(true);await load(...selection());}
       return;
     }
     clear();
@@ -88,10 +155,12 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
     accessCheck=pending;
     try{await pending}finally{if(accessCheck===pending)accessCheck=null}
   }
-  async function load(id,selected,focusNode){
-    if(!authorized||busy)return;
+  async function load(id,selected,focusNode,view){
+    if(!authorized||busy||(form!==modalForm&&!cancel()))return;
+    const sameModel=record?.model.id===id;
+    if(!sameModel)treeFilter={term:'',kind:''};
     const turn=++epoch;
-    address(id,selected);
+    address(id,selected,focusNode,view);
     msg.textContent='Carregando catálogo…';panel.replaceChildren();
     try{
       const {result}=await call(id?'get':'list',{model:id});
@@ -99,23 +168,40 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
       msg.textContent='';
       if(!id){
         record=version=context=rows=null;
-        panel.innerHTML=`<p>Publicações disponíveis para todas as empresas. Rascunhos restritos à G Integral.</p>
-        <div class="tools">${btn('create',actions.create)}<label>Busca<input type="search"></label><label>Situação<select>${options({'':'Todas',active:'Ativa',inactive:'Inativa',archived:'Arquivada'})}</select></label></div><div id="gi-results"></div>`;
-        const filter=()=>{find('#gi-results').innerHTML=result.filter(m=>(!find('#gi-work select').value||m.status===find('#gi-work select').value)&&(m.code+' '+m.name).toLowerCase().includes(find('#gi-work input').value.toLowerCase())).map(m=>`<div class="entry"><strong>${esc(m.name)}</strong> ${esc(m.code)} · ${states[m.status]}${m.revision?' · v'+esc(m.revision)+' '+esc(states[m.edition_status]||''):''} ${m.requirements!=null?'<span class="muted">'+esc(m.phases)+' fases · '+esc(m.complete)+' de '+esc(m.requirements)+' requisitos completos</span>':''} ${btn('get','Visualizar',m.id)}</div>`).join('')||'<p>Nenhum modelo encontrado.</p>'};
-        find('#gi-work input').oninput=filter;find('#gi-work select').onchange=filter;filter();return;
+        panel.innerHTML=`<div class="gi-heading"><div><h2>Banco de Normas</h2><p class="muted">Modelos globais para novas implantações</p></div>${btn('create',actions.create)}</div>
+          <div class="tools gi-filters"><label>Pesquisar norma<input type="search" placeholder="Nome, código ou edição"></label>
+          <label>Situação do modelo<select>${options({'':'Todas',active:'Ativa',inactive:'Inativa',archived:'Arquivada'})}</select></label>
+          <label>Situação editorial<select>${options({'':'Todas',draft:'Rascunho',published:'Publicada',withdrawn:'Retirada'})}</select></label></div>
+          <p class="gi-result-count muted" role="status"></p><ul id="gi-results"></ul>`;
+        const [status,editorial]=panel.querySelectorAll('select'),search=panel.querySelector('input');
+        const filter=()=>{
+          const models=result.filter(m=>(!status.value||m.status===status.value)&&(!editorial.value||m.edition_status===editorial.value)&&
+            [m.code,m.name,m.edition_label].join(' ').toLocaleLowerCase('pt-BR').includes(search.value.trim().toLocaleLowerCase('pt-BR')));
+          find('.gi-result-count').textContent=models.length+' modelos';
+          find('#gi-results').innerHTML=models.map(m=>`<li class="entry"><div><small>${esc(m.code)}${m.edition_label?' · '+esc(m.edition_label):''}</small><strong>${esc(m.name)}</strong></div>
+            <div><strong>${m.revision?'v'+esc(m.revision)+' · '+esc(states[m.edition_status]):'Sem versão'}</strong><small>${esc(states[m.status])}</small></div>
+            <div><strong>${m.phases??'—'} fases · ${m.requirements??'—'} requisitos</strong><small>${m.complete==null?'Configuração indisponível':esc(m.complete)+' requisitos configurados'}</small></div>
+            <div class="gi-actions">${btn('get','Abrir editor',m.id)}<details class="gi-menu"><summary>Ações</summary><div>
+              ${m.revision?btn('open-preview','Prévia da implantação',m.id):''}${btn('open-history','Histórico',m.id)}
+            </div></details></div></li>`).join('')||'<li class="entry">Nenhum modelo encontrado.</li>';
+        };
+        search.oninput=status.onchange=editorial.onchange=filter;
+        filter();return;
       }
       record=result;version=result.versions.find(x=>x.id===selected)||result.versions[0];
       context={model:id,edition:version?.id,lock:version?.lock_number};
-      address(id,version?.id);
       rows=record.nodes.filter(x=>x.edition===version?.id);
+      selectedNode=rows.some(node=>node.id===focusNode)?focusNode:undefined;
+      if(view==='previa'&&version){renderPreview();return}
       render();
+      if(view==='historico'){find('#gi-history').open=true;find('#gi-history summary').focus();return}
       if(focusNode){
         const detail=Array.from(panel.querySelectorAll('[data-gi-node]')).find(el=>el.dataset.giNode===focusNode);
         if(detail){
           for(let ancestor=detail;ancestor&&ancestor!==panel;ancestor=ancestor.parentElement){
             if(ancestor.tagName==='DETAILS')ancestor.open=true;
           }
-          detail.querySelector('summary')?.focus();
+          detail.querySelector('button')?.focus();
         }
       }
     }catch(e){
@@ -136,7 +222,8 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
     const coverageByPhase=new Map(rows.filter(node=>node.kind==='phase'&&node.enabled).map(node=>[node.id,{title:node.title,total:0,gaps:[]}]));
     for(const requirement of requirements){
       let parent=byId.get(requirement.parent);
-      while(parent&&parent.kind!=='phase')parent=byId.get(parent.parent);
+      const visited=new Set();
+      while(parent&&parent.kind!=='phase'&&!visited.has(parent.id)){visited.add(parent.id);parent=byId.get(parent.parent)}
       const phase=coverageByPhase.get(parent?.id);
       if(!phase)continue;
       phase.total++;
@@ -156,208 +243,262 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
     const lastChange=record.history[0]?.at;
     const title=v?.title||s.name;
     const subtitle=title.toLowerCase().startsWith(s.code.toLowerCase())?title:s.code+' · '+title;
-    const imported=rows.filter(n=>n.kind==='requirement'&&n.source.startsWith('checklist-auditoria-interna-iso-9001.xlsx'));
-    const groups=rows.filter(c=>c.kind==='clause'&&imported.some(n=>n.parent===c.id))
-      .sort((a,b)=>a.title.localeCompare(b.title,'pt-BR',{numeric:true}));
+    const materialsByNode=new Map();
+    for(const asset of assets){
+      const grouped=materialsByNode.get(asset.requirement)||[];
+      grouped.push(asset);
+      materialsByNode.set(asset.requirement,grouped);
+    }
     const nodeDetail=n=>{
       const next={phase:v.kind==='award'?'criterion':'clause',clause:'requirement',criterion:'requirement',requirement:'subrequirement'}[n.kind];
-      const materials=(record.assets||[]).filter(a=>a.edition===v.id&&a.requirement===n.id);
-      const materialActions=draft&&n.kind.endsWith('requirement')?Object.entries(assetLabels).map(([kind,label])=>btn('asset','Adicionar '+label.toLowerCase(),kind+':'+n.id)).join(''):'';
+      const materials=materialsByNode.get(n.id)||[];
+      const materialGroup=(title,kinds)=>{
+        const list=materials.filter(asset=>kinds.includes(asset.kind));
+        return '<section class="gi-materials"><h4>'+title+'</h4>'+
+          (list.length?'<ul>'+list.map(a=>'<li><strong>'+esc(assetLabels[a.kind])+'</strong> · '+esc(a.title)+
+            (a.instructions&&a.kind!=='form_field'?'<p>'+esc(a.instructions)+'</p>':'')+
+            (draft?btn('asset','Editar '+assetLabels[a.kind].toLowerCase(),a.kind+':'+n.id+':'+a.id):'')+'</li>').join('')+'</ul>':
+            '<p class="muted">Nenhum recurso vinculado.</p>')+
+          (draft?'<div class="gi-actions">'+kinds.map(kind=>btn('asset','Adicionar '+assetLabels[kind].toLowerCase(),kind+':'+n.id)).join('')+'</div>':'')+'</section>';
+      };
       return `<details data-gi-node="${esc(n.id)}"><summary>${n.position} · ${types[n.kind]} — ${esc(n.title)}${n.enabled?'':' (inativo)'}</summary>
-      ${n.summary&&n.summary!==n.interpretation?'<p>'+esc(n.summary)+'</p>':''}${(n.responsible||(n.kind.endsWith('requirement')||n.kind==='rite'))?`<p>${esc(n.responsible||'Responsável a definir')} · ${responses[n.response]} · ${n.mandatory?'Obrigatório':'Opcional'} · ${n.deadline??'Prazo a definir'} dias</p><p>Aprovador — ${esc(n.approver||'A definir')}</p><p>${esc(n.interpretation)}</p><p>Evidência — ${esc(n.evidence||"Definir na revisão técnica")}</p><p>Validação — ${esc(n.acceptance)}</p><p>Periodicidade — ${({none:'Na abertura',monthly:'Mensal',quarterly:'Trimestral',semiannual:'Semestral',annual:'Anual',custom:'Personalizada'})[n.frequency]||'A definir'}</p>
+      ${n.summary&&n.summary!==n.interpretation?'<p>'+esc(n.summary)+'</p>':''}${(n.responsible||(n.kind.endsWith('requirement')||n.kind==='rite'))?`<p>${esc(n.responsible||'Responsável a definir')} · ${responses[n.response]} · ${n.mandatory?'Obrigatório':'Opcional'} · ${n.deadline==null?'Prazo a definir':n.deadline+(n.deadline===1?' dia':' dias')}</p><p>Aprovador — ${esc(n.approver||'A definir')}</p><p>${esc(n.interpretation)}</p><p>Evidência — ${esc(n.evidence||"Definir na revisão técnica")}</p><p>Validação — ${esc(n.acceptance)}</p><p>Periodicidade — ${({none:'Na abertura',monthly:'Mensal',quarterly:'Trimestral',semiannual:'Semestral',annual:'Anual',custom:'Personalizada'})[n.frequency]||'A definir'}</p>
       <p>Depende de — ${esc(rows.find(x=>x.id===n.dependency)?.title||'Sem pré-requisito')}</p>
+      ${n.audit_lead_days!=null?'<p>Preparação · '+(n.audit_lead_days===0?'Dia da auditoria':esc(n.audit_lead_days)+' dias antes')+'</p>':''}
+      ${n.rite_schedule?.anchor?'<p>Próxima ocorrência · '+(n.rite_schedule.anchor==='fixed'?'Calendário fixo':'Após a conclusão')+' · Lembrete '+esc(n.rite_schedule.noticeDays)+' dias antes</p>':''}
       <p>${esc(n.note)}</p><p>Fonte — ${esc(n.source)}</p>`:''}
-      ${materials.map(a=>'<p>'+assetLabels[a.kind]+' · '+esc(a.title)+(a.instructions?' · '+esc(a.instructions):'')+(draft?btn('asset','Editar '+assetLabels[a.kind].toLowerCase(),a.kind+':'+n.id+':'+a.id):'')+'</p>').join('')}${materialActions}
-      ${draft?btn('edit','Editar',n.id)+(next?btn(next,'Adicionar '+types[next].toLowerCase(),n.id):'')+(n.kind==='requirement'?btn('rite','Adicionar rito',n.id):''):''}</details>`;
+      ${(n.kind.endsWith('requirement')||n.kind==='rite')?materialGroup('Execução',['question','form_field','task'])+materialGroup('Documentos e evidências',['document','evidence']):''}
+      ${draft?btn('edit','Editar',n.id)+(next?btn(next,'Adicionar '+types[next].toLowerCase(),n.id):'')+(n.kind==='phase'?btn('requirement','Adicionar item da fase',n.id):'')+(['phase','requirement'].includes(n.kind)?btn('rite','Adicionar rito',n.id):'')+(n.kind==='clause'?btn('clause','Adicionar subcláusula',n.id):'')+(n.kind==='phase'&&n.title.trim().toLowerCase()==='auditoria externa'?btn('audit_stages',actions.audit_stages,n.id):''):''}</details>`;
     };
     const operation=a=>btn(a,actions[a]);
-    const hierarchy=()=>{
-      const children=new Map();
-      for(const node of rows){
-        const peers=children.get(node.parent)||[];
-        peers.push(node);
-        children.set(node.parent,peers);
-      }
-      const branch=node=>{
-        const descendants=children.get(node.id)||[];
-        return '<li><details><summary>'+esc(types[node.kind]+' · '+node.title)+
-          ' <span class="muted">'+(descendants.length?' · '+descendants.length+' filhos':'')+
-          (node.enabled?'':' · Inativo')+'</span></summary>'+
-          nodeDetail(node)+(descendants.length?'<ul>'+descendants.map(branch).join('')+'</ul>':'')+'</details></li>';
-      };
-      return '<details id="gi-tree"><summary>Árvore de fases e requisitos</summary><ul>'+
-        (children.get(null)||[]).map(branch).join('')+'</ul></details>';
+    const preparation=new Map();
+    for(const item of requirements){
+      if(item.audit_lead_days==null)continue;
+      const group=preparation.get(item.audit_lead_days)||[];
+      group.push(item);
+      preparation.set(item.audit_lead_days,group);
+    }
+    const preparationHtml=preparation.size?'<details><summary>Kit de pré-auditoria</summary>'+
+      [...preparation].sort(([a],[b])=>b-a).map(([days,items])=>'<section><h3>'+
+        (days?esc(days)+(days===1?' dia antes':' dias antes'):'Dia da auditoria')+'</h3><ul>'+
+        items.map(item=>'<li>'+btn('locate',item.title,item.id)+'</li>').join('')+'</ul></section>').join('')+'</details>':'';
+    const children=new Map();
+    const parentKinds={clause:['phase','clause'],criterion:['phase'],requirement:['clause','criterion','phase'],subrequirement:['requirement'],rite:['requirement','phase']};
+    for(const node of rows){
+      if(node.kind!=='phase'&&!parentKinds[node.kind]?.includes(byId.get(node.parent)?.kind))continue;
+      if(node.kind==='phase'&&node.parent!==null)continue;
+      const siblings=children.get(node.parent)||[];
+      siblings.push(node);
+      children.set(node.parent,siblings);
+    }
+    for(const siblings of children.values())siblings.sort((a,b)=>a.position-b.position||a.title.localeCompare(b.title,'pt-BR'));
+    const ancestry=node=>{
+      const path=[];
+      for(let parent=node;parent&&!path.includes(parent);parent=byId.get(parent.parent))path.unshift(parent);
+      return path;
     };
-    panel.innerHTML=`<div class="tools">${btn('list','Voltar ao catálogo')}</div>
-    <h2 tabindex="-1">${esc(subtitle)}</h2><p>${states[s.status]} · ${kinds[v?.kind]||'Modelo'} global</p>
-    <p class="muted">${isAward?'Programa de excelência · pontuação de referência nos critérios':'Modelo administrativo para novas implantações'}${draft?' · A VALIDAR':''}</p>
-    <p><strong>${requirements.length}</strong> requisitos ativos · <strong>${complete} de ${requirements.length}</strong> com responsável, evidência e critério de aceite${lastChange?' · Última alteração em '+esc(new Date(lastChange).toLocaleDateString('pt-BR')):''}</p>
-    ${coverageHtml}
-    <div class="tools">${v?'<label>Versão<select id="gi-version">'+options(Object.fromEntries(record.versions.map(x=>[x.id,'v'+x.revision+' · '+states[x.state]])),v.id)+'</select></label>':''}
-    ${draft?operation('save')+operation('publish')+operation('import_file'):''}
-    ${editable&&v?operation('copy'):''}
-    ${editable&&!record.versions.some(x=>x.state==='draft')?operation('new')+(v?operation('duplicate'):''):''}
-    ${v?.state==='published'?operation('withdraw'):''}</div>
-    <details><summary>Finalidade e referências</summary><p>${esc(v?.edition_label||'Edição da fonte a definir')}</p><p>${esc(v?.objective||'Defina o objetivo do modelo.')}</p><p>${esc(v?.summary||'Defina o escopo do modelo.')}</p><p>${esc(v?.source)} ${esc(v?.notice)} ${esc(v?.notice_date)}</p></details>
-    ${imported.length?`<section aria-label="Cobertura do checklist"><h3>Cobertura do checklist</h3>
-    <p>${imported.length} perguntas · ${groups.length} grupos · ${imported.filter(n=>n.enabled).length} ativas</p>
-    <p>${s.code==='ISO 9001:2015'?'A fonte não cobre 9.2. Revisar as reclassificações de 9.3.3 e 10.2 e a emenda de 2024.':'Preparação para transição. Confirmar referências na edição oficial.'}</p>
-    <div class="tools"><label>Buscar pergunta<input type="search" id="gi-question"></label>
-    <label>Cláusula<select id="gi-clause"><option value="">Todas</option>${groups.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.title)+' ('+imported.filter(n=>n.parent===g.id).length+')</option>').join('')}</select></label></div>
-    <p id="gi-count" role="status"></p></section>`:''}
-    <h3>Biblioteca de normas</h3>${draft?btn('phase','Adicionar fase'):''}<div class="tools"><label>Tipo<select id="gi-kind"><option value="">Todos</option>${options(types,'')}</select></label><label>Pesquisar na biblioteca<input type="search" id="gi-term"></label></div><div id="gi-grid"></div>${rows.length?hierarchy():''}
-    <details><summary>Histórico de alterações</summary>${record.history.map(h=>'<p>'+new Date(h.at).toLocaleString('pt-BR')+' · '+esc(actions[h.action]||h.action)+' '+esc(h.title)+' '+(h.revision?'v'+h.revision:'')+'</p>').join('')}</details>
-    <div class="tools">${editable?(s.status==='active'?operation('deactivate'):'')+operation('archive')+operation('remove'):''}</div>`;
-    if(v)find('#gi-version').onchange=e=>load(s.id,e.target.value);
-    const grid=find('#gi-grid'),term=find('#gi-term'),kind=find('#gi-kind')
-    const parents=new Map(rows.map(n=>[n.id,n.title]))
-    if(v && /^ISO 9001:(2015|2026)$/.test(s.code)){
-      const tabs=['Visão geral','Requisitos','Banco de perguntas','Evidências','Modelos de documentos','Ritos','Histórico de versões']
-      const history=grid.nextElementSibling, controls=term.closest('.tools'), heading=controls.previousElementSibling
-      const intro=find('#gi-count')?.closest('section')
-      const phase=find('[data-do="phase"]')
-      const section=document.createElement('section')
-      ;(intro||phase||controls).before(section)
-      section.innerHTML='<nav aria-label="Biblioteca ISO 9001" class="tools">'+tabs.map((label,i)=>'<button type="button" class="secondary" data-section="'+i+'">'+label+'</button>').join('')+'</nav><div id="gi-summary"></div>'
-      const buttons=section.querySelectorAll('button'), summary=find('#gi-summary')
-      const meta=(n,key)=>n.note?.split('\n').find(line=>line.startsWith(key+': '))?.slice(key.length+2)||''
-      const refs=rows.filter(n=>['clause','criterion'].includes(n.kind))
-      const ref=n=>refs.find(c=>c.id===n.parent||c.id===n.id||c.id===rows.find(r=>r.id===n.parent)?.parent)
-      const filter=(label,dict)=>{
-        const el=document.createElement('label')
-        el.innerHTML=label+'<select>'+options({'':'Todas',...dict},'')+'</select>'
-        controls.append(el)
-        return el.querySelector('select')
-      }
-      const clauseFilter=filter('Cláusula',Object.fromEntries(refs.map(c=>[c.id,c.title])))
-      const byMeta=key=>filter(key,Object.fromEntries(rows.map(n=>meta(n,key)||'A definir').map(x=>[x,x])))
-      const validation=byMeta('Validação'),scope=byMeta('Aplicabilidade')
-      const edition=filter('Edição',{2015:'2015',2026:'Preparação 2026'})
-      edition.options[0].remove()
-      edition.value=s.code.slice(-4)
-      edition.onchange=async()=>{
-        const requestId=++epoch
-        try{
-          const {result}=await call('list')
-          if(requestId!==epoch)return
-          const other=result.find(x=>x.code==='ISO 9001:'+edition.value)
-          if(!other)throw new Error('Edição indisponível.')
-          await load(other.id)
-        }catch(e){edition.value=s.code.slice(-4);msg.textContent=e.message}
-      }
-      let active=0
-      const matches=n=>{
-        if(active===2&&!n.kind.endsWith('requirement'))return false
-        if(active===3&&!n.evidence)return false
-        if(active===4&&!['upload','document_approval','text_evidence'].includes(n.response))return false
-        if(active===5&&n.kind!=='rite'&&!meta(n,'Rito'))return false
-        return (!clauseFilter.value||ref(n)?.id===clauseFilter.value)&&(!validation.value||(meta(n,'Validação')||'A definir')===validation.value)&&(!scope.value||(meta(n,'Aplicabilidade')||'A definir')===scope.value)
-      }
-      function show(page=0){
-        const subset=rows.filter(n=>matches(n)&&(!kind.value||kind.value===n.kind)&&[n.title,n.summary,n.note,n.evidence,n.responsible,n.acceptance,ref(n)?.title].join(' ').toLowerCase().includes(term.value.trim().toLowerCase()))
-        grid.innerHTML='<p role="status">'+(subset.length?subset.length+' itens encontrados':'Nenhum item para esta seleção.')+'</p>'+
-          (active===4?'<p>Solicitações de documentos. A evidência sugerida não é um arquivo de modelo anexado.</p>':'')+
-          subset.slice(page*10,page*10+10).map(n=>'<article><small>'+esc(ref(n)?.title||types[n.kind])+' · '+esc(meta(n,'Validação')||'A definir')+'</small>'+
-            (active===5?'<strong> '+esc(meta(n,'Rito')||n.title)+'</strong>':active===3||active===4?'<strong> '+esc(n.evidence)+'</strong>':active===2?'<p>'+esc(meta(n,'Diagnóstico'))+'</p>':'')+nodeDetail(n)+'</article>').join('')
-        for(const [label,target] of [['Anterior',page-1],['Próxima',page+1]]){
-          if(target<0||target*10>=subset.length)continue
-          const b=document.createElement('button')
-          b.type='button';b.textContent=label;b.onclick=()=>{show(target);grid.tabIndex=-1;grid.focus()};grid.append(b)
-        }
-      }
-      for(const el of [term,kind,clauseFilter,validation,scope])el.oninput=()=>show()
-      if(intro)intro.querySelector('.tools').remove()
-      function select(i){
-        active=i
-        buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)))
-        history.hidden=i!==6;history.open=i===6
-        if(intro)intro.hidden=i!==0
-        controls.hidden=grid.hidden=i===0||i===6
-        const tree=find('#gi-tree');
-        if(tree)tree.hidden=i!==1
-        if(phase)phase.hidden=i!==1
-        if(heading.tagName==='H3')heading.hidden=true
-        summary.innerHTML='<h3>'+tabs[i]+'</h3>'
-        if(!i)summary.innerHTML+=refs.map(c=>'<p>'+esc(c.title)+' · '+rows.filter(n=>n.parent===c.id).length+' itens diretos</p>').join('')||'<p>Sem cláusulas cadastradas.</p>'
-        term.value=kind.value=clauseFilter.value=validation.value=scope.value=''
-        if(!grid.hidden)show()
-      }
-      buttons.forEach((b,i)=>{b.onclick=()=>select(i)})
-      select(0)
-      find('#gi-work h2').focus()
-      return
-    }
-    const filters=document.createElement('nav');
-    filters.className='tools';
-    filters.setAttribute('aria-label','Explorar estrutura do modelo');
-    const sections=[
-      ['Estrutura',()=>true],
-      ['Fases',n=>n.kind==='phase'],
-      ['Ritos',n=>n.kind==='rite'],
-      ['Requisitos',n=>n.kind.endsWith('requirement')],
-      ['Evidências',n=>Boolean(n.evidence)],
-      ['Responsáveis',n=>Boolean(n.responsible)]
-    ];
-    let scope=sections[0][1];
-    const sectionButtons=sections.map(([label,predicate],index)=>{
-      const button=document.createElement('button');
-      button.type='button';
-      button.className='secondary';
-      button.textContent=label;
-      button.setAttribute('aria-pressed',String(index===0));
-      button.onclick=()=>{
-        scope=predicate;
-        for(const other of sectionButtons)other.setAttribute('aria-pressed',String(other===button));
-        kind.value='';
-        draw();
+    const roots=children.get(null)||[];
+    const valid=new Set();
+    const mark=node=>{valid.add(node.id);for(const child of children.get(node.id)||[])mark(child)};
+    roots.forEach(mark);
+    const unplaced=rows.filter(node=>!valid.has(node.id));
+    const active=byId.get(selectedNode)||roots[0]||unplaced[0];
+    panel.innerHTML=`<nav class="gi-location" aria-label="Localização">${btn('list','Banco de Normas')} <span aria-hidden="true">›</span> Editor da norma</nav>
+      <div class="gi-heading"><div><h2 tabindex="-1">${esc(subtitle)}</h2><p class="muted">${esc(v?.edition_label||'Edição a definir')} · ${kinds[v?.kind]||'Modelo'} global${v?' · v'+esc(v.revision)+' '+esc(states[v.state]):''}${draft?' · A VALIDAR':''}</p></div>
+      <div class="gi-actions">${v?operation('preview'):''}${draft?operation('publish'):''}</div></div>
+      <div class="tools gi-editor-tools">${v?'<label>Versão<select id="gi-version">'+options(Object.fromEntries(record.versions.map(x=>[x.id,'v'+x.revision+' · '+states[x.state]])),v.id)+'</select></label>':''}
+      <span class="muted">${states[s.status]} · ${requirements.length} requisitos ativos · ${complete} configurados${lastChange?' · '+esc(new Date(lastChange).toLocaleDateString('pt-BR')):''}</span>
+      <details class="gi-menu"><summary>Ações do modelo</summary><div>
+      ${draft?operation('save')+operation('import_file')+(!isAward?operation('journey_defaults'):''):''}
+      ${editable&&v?operation('copy'):''}
+      ${editable&&!record.versions.some(x=>x.state==='draft')?operation('new')+(v?operation('duplicate'):''):''}
+      ${v?.state==='published'?operation('withdraw'):''}
+      ${editable?(s.status==='active'?operation('deactivate'):'')+operation('archive')+operation('remove'):''}
+      </div></details></div>
+      <section id="gi-tree" class="gi-workspace" aria-label="Editor do modelo">
+        <aside class="gi-outline"><div class="gi-outline-head"><h3>Estrutura</h3>${draft?btn('phase','Adicionar fase'):''}</div>
+        <div class="gi-tree-tools"><label>Buscar na estrutura<input type="search" id="gi-term" placeholder="Título, descrição ou referência"></label><label>Tipo<select id="gi-kind"><option value="">Todos</option>${options(types,'')}</select></label></div>
+        <nav aria-label="Fases, cláusulas e requisitos"></nav></aside>
+        <div class="gi-context" tabindex="-1"></div>
+      </section>
+      <div class="gi-editor-meta">
+      <details><summary>Finalidade e referências</summary><p>${esc(v?.objective||'Objetivo a definir')}</p><p>${esc(v?.summary||'Escopo a definir')}</p><p>${esc(v?.source)} ${esc(v?.notice)} ${esc(v?.notice_date)}</p></details>
+      ${preparationHtml}
+      ${coverageHtml}
+      <details id="gi-history"><summary>Histórico de alterações</summary>${record.history.map(h=>'<p>'+new Date(h.at).toLocaleString('pt-BR')+' · '+esc(actions[h.action]||h.action)+' '+esc(h.title)+' '+(h.revision?'v'+h.revision:'')+'</p>').join('')||'<p>Nenhuma alteração registrada.</p>'}</details>
+      </div>`;
+    const outline=find('.gi-outline nav'),pane=find('.gi-context'),term=find('#gi-term'),kind=find('#gi-kind');
+    const expanded=new Set(ancestry(active).map(node=>node.id));
+    const pick=node=>'<button type="button" class="secondary" data-gi-select="'+esc(node.id)+'" aria-current="'+(node.id===selectedNode)+'"><small>'+esc(types[node.kind])+'</small> '+esc(node.title+(node.enabled?'':' · Inativo'))+'</button>';
+    const contextual=node=>{
+      selectedNode=node?.id;
+      address(s.id,v?.id,selectedNode);
+      pane.innerHTML=node?'<nav class="gi-breadcrumb" aria-label="Caminho do item">'+ancestry(node).map(entry=>'<span>'+esc(entry.title)+'</span>').join('<span aria-hidden="true">›</span>')+'</nav>'+nodeDetail(node):'<h3>Nenhuma fase cadastrada</h3><p>Adicione uma fase para começar a estrutura deste modelo.</p>';
+      if(node)pane.querySelector('details').open=true;
+    };
+    const search=()=>{
+      const query=term.value.trim().toLocaleLowerCase('pt-BR'),filtering=Boolean(query||kind.value);
+      const matches=node=>(!kind.value||kind.value===node.kind)&&[node.title,node.summary,node.note,node.source,node.evidence,node.responsible].join(' ').toLocaleLowerCase('pt-BR').includes(query);
+      const branch=node=>{
+        const nested=(children.get(node.id)||[]).map(branch).join('');
+        if(filtering&&!nested&&!matches(node))return '';
+        return '<li data-gi-node="'+esc(node.id)+'">'+(nested?
+          '<div class="gi-branch">'+pick(node)+'<details data-branch="'+esc(node.id)+'" '+(filtering||expanded.has(node.id)?'open':'')+'><summary aria-label="'+esc('Expandir ou recolher '+node.title)+'"></summary><ul>'+nested+'</ul></details></div>':pick(node))+'</li>';
       };
-      filters.append(button);
-      return button;
-    });
-    grid.before(filters);
-    function draw(page=0){
-      const clause=find('#gi-clause')?.value,question=find('#gi-question')?.value.trim().toLowerCase()
-      const filtered=rows.filter(n=>scope(n)&&(!kind.value||n.kind===kind.value)&&(!clause||n.parent===clause)&&
-        (!question||imported.includes(n)&&(n.title+' '+n.summary+' '+n.evidence).toLowerCase().includes(question))&&
-        (n.title+' '+n.summary+' '+(parents.get(n.parent)||'')).toLowerCase().includes(term.value.trim().toLowerCase()))
-      if(find('#gi-count'))find('#gi-count').textContent=filtered.length+' itens encontrados'
-      grid.innerHTML=filtered.length?'<div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Grupo</th><th>Conteúdo e ações</th></tr></thead><tbody>'+filtered.slice(page*12,page*12+12).map(n=>'<tr><td>'+esc(types[n.kind])+'</td><td>'+esc(parents.get(n.parent)||'—')+'</td><td>'+nodeDetail(n)+'</td></tr>').join('')+'</tbody></table></div>':'<p>Nenhum item encontrado.</p>'
-      if(filtered.length>12){
-        const tools=document.createElement('div');tools.className='tools'
-        for(const [label,offset] of [['Anterior',-1],['Próxima',1]]){
-          const button=document.createElement('button');button.type='button';button.textContent=label
-          button.disabled=page+offset<0||(page+offset)*12>=filtered.length
-          button.onclick=()=>draw(page+offset);tools.append(button)
-        }
-        tools.append('Página '+(page+1)+' de '+Math.ceil(filtered.length/12));grid.append(tools)
-      }
+      const tree=roots.map(branch).join('');
+      const detached=unplaced.filter(matches).map(node=>'<li>'+pick(node)+'</li>').join('');
+      outline.innerHTML=(tree?'<ul>'+tree+'</ul>':'')+(detached?'<details class="gi-unplaced" open><summary>A organizar · '+unplaced.length+'</summary><p>Itens sem caminho válido até uma fase.</p><ul>'+detached+'</ul></details>':'')+
+        (!tree&&!detached?'<p class="muted">'+(filtering?'Nenhum item encontrado.':'A estrutura ainda está vazia.')+'</p>':'');
+      outline.querySelectorAll('[data-branch]').forEach(el=>{el.ontoggle=()=>{if(!filtering){if(el.open)expanded.add(el.dataset.branch);else expanded.delete(el.dataset.branch)}}});
+    };
+    outline.onclick=e=>{
+      const button=e.target.closest('[data-gi-select]');
+      if(!button)return;
+      if(form!==modalForm&&!cancel())return;
+      contextual(byId.get(button.dataset.giSelect));
+      for(const other of outline.querySelectorAll('[data-gi-select]'))other.setAttribute('aria-current',String(other===button));
+      pane.focus();
+      if(matchMedia('(max-width: 760px)').matches)pane.scrollIntoView({block:'start'});
+    };
+    term.value=treeFilter.term;
+    kind.value=treeFilter.kind;
+    term.oninput=kind.onchange=()=>{
+      treeFilter={term:term.value,kind:kind.value};
+      search();
+    };
+    contextual(active);
+    search();
+    if(v)find('#gi-version').onchange=e=>{const other=e.target.value;e.target.value=v.id;load(s.id,other,selectedNode)};
+    panel.querySelector('h2').focus();
+  }
+  function renderPreview(){
+    const groups=new Map(), materialsByNode=new Map();
+    for(const item of rows.filter(item=>item.enabled)){
+      const siblings=groups.get(item.parent)||[];
+      siblings.push(item);groups.set(item.parent,siblings);
     }
-    for(const input of [term,kind,find('#gi-question'),find('#gi-clause')])if(input)input.oninput=()=>draw()
-    draw()
-    find('#gi-work h2').focus();
+    for(const siblings of groups.values())siblings.sort((a,b)=>a.position-b.position||a.title.localeCompare(b.title,'pt-BR'));
+    for(const asset of record.assets||[]){
+      if(asset.edition!==version.id)continue;
+      const list=materialsByNode.get(asset.requirement)||[];
+      list.push(asset);materialsByNode.set(asset.requirement,list);
+    }
+    const periods={none:'Sem recorrência',monthly:'Mensal',quarterly:'Trimestral',semiannual:'Semestral',annual:'Anual',custom:'Personalizada'};
+    const fieldTypes={text:'Texto',select:'Seleção',multiple:'Múltipla escolha',date:'Data',number:'Número',checklist:'Checklist',attachment:'Anexo'};
+    const used=[], phases=groups.get(null)||[];
+    const branch=(item,opened=false)=>{
+      used.push(item);
+      const materials=materialsByNode.get(item.id)||[];
+      const work=item.kind.endsWith('requirement')||item.kind==='rite';
+      const expected=work?[
+        ['Responsável',item.responsible||'A definir na implantação'],
+        ['Resposta',(responses[item.response]||'A definir')+' · '+(item.mandatory?'Obrigatória':'Opcional')],
+        ['Prazo',item.audit_lead_days!=null?(item.audit_lead_days===0?'Dia da auditoria':item.audit_lead_days+' dias antes da auditoria'):
+          (item.deadline==null?'A definir':item.deadline+' dias após o início')],
+        ['Evidência esperada',item.evidence],
+        ['Critério de aceite',item.acceptance],
+        ['Aprovação',item.approver]
+      ]:[];
+      if(item.kind==='rite'){
+        const sequence=item.rite_schedule||{};
+        expected.push(['Periodicidade',periods[item.frequency]],['Próxima ocorrência',
+          item.frequency&&item.frequency!=='none'?(sequence.anchor==='fixed'?'Data planejada anterior':'Após a conclusão anterior'):''],
+          ['Lembrete',sequence.noticeDays>0?sequence.noticeDays+' dias antes':''],
+          ['Registro previsto',({minutes:'Ata',report:'Relatório'})[sequence.output]]);
+      }
+      const fields=kind=>materials.filter(a=>a.kind===kind||(kind==='document'&&a.kind==='evidence'));
+      const section=(label,list)=>list.length?'<section class="gi-preview-resource"><h4>'+label+'</h4><ul>'+list.map(a=>{
+        let note=a.instructions||'';
+        if(a.kind==='form_field'){
+          try{
+            const field=JSON.parse(note);
+            note=[fieldTypes[field.type],field.required?'Obrigatório':'Opcional',...(field.options||[])].filter(Boolean).join(' · ');
+          }catch{note='Configuração pendente';}
+        }
+        return '<li><strong>'+esc(assetLabels[a.kind]+' · '+a.title)+'</strong>'+(note?'<p>'+esc(note)+'</p>':'')+'</li>';
+      }).join('')+'</ul></section>':'';
+      const checklist=['checklist','selection'].includes(item.response)&&item.choices?'<section class="gi-preview-resource"><h4>'+esc(responses[item.response])+'</h4><ul>'+
+        item.choices.split('\n').filter(Boolean).map(choice=>'<li>'+esc(choice)+'</li>').join('')+'</ul></section>':'';
+      const child=(groups.get(item.id)||[]).map(n=>branch(n)).join('');
+      return '<li><details '+(opened?'open':'')+'><summary>'+esc(types[item.kind]+' · '+item.title)+'</summary>'+
+        (item.interpretation||item.summary?'<p>'+esc(item.interpretation||item.summary)+'</p>':'')+
+        (expected.length?'<dl>'+expected.filter(([,value])=>value).map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>':'')+
+        section('Perguntas',fields('question'))+section('Formulário',fields('form_field'))+section('Tarefas',fields('task'))+checklist+
+        section('Documentos e evidências',fields('document'))+(child?'<ol>'+child+'</ol>':'')+'</details></li>';
+    };
+    const journey=phases.filter(item=>item.kind==='phase').map((phase,index)=>branch(phase,index===0)).join('');
+    const kit=new Map();
+    for(const item of used){
+      if(item.audit_lead_days==null)continue;
+      const list=kit.get(item.audit_lead_days)||[];
+      list.push(item);kit.set(item.audit_lead_days,list);
+    }
+    address(record.model.id,version.id,selectedNode,'previa');
+    panel.innerHTML=`<nav class="gi-location" aria-label="Localização">${btn('list','Banco de Normas')} <span aria-hidden="true">›</span> ${btn('editor','Voltar ao editor')}</nav>
+      <div class="gi-heading"><div><h2 tabindex="-1">Prévia da implantação</h2><p class="muted">${esc(version.title)} · v${esc(version.revision)} · ${esc(states[version.state])}</p></div></div>
+      <p class="muted">Visualização do modelo. As datas e as pessoas responsáveis serão definidas na implantação.</p>
+      <section class="gi-preview" aria-label="Jornada que será aplicada">${journey?'<ol>'+journey+'</ol>':'<p>Nenhuma fase ativa.</p>'}</section>
+      ${kit.size?'<section class="gi-preview gi-preview-kit"><h3>Kit de pré-auditoria</h3>'+[...kit].sort(([a],[b])=>b-a).map(([days,list])=>
+        '<h4>'+(days?esc(days)+(days===1?' dia antes':' dias antes'):'Dia da auditoria')+'</h4><ul>'+list.map(i=>
+          '<li>'+esc(i.title)+'</li>').join('')+'</ul>').join('')+'</section>':''}`;
+    panel.querySelector('h2').focus();
   }
   function edit(a,value='',adoption){
+    if(form!==modalForm&&!cancel())return;
     const n=a==='edit'?rows.find(x=>x.id===value):null,kind=n?.kind||a;
     const node=Object.hasOwn(types,kind), op=node?'node':a;
-    const obj=n||(node||a==='copy'?{}:version)||{};
+    let sections;
+    const obj=n?{...n,anchor:n.rite_schedule?.anchor,noticeDays:n.rite_schedule?.noticeDays,output:n.rite_schedule?.output}:((node||a==='copy'?{}:version)||{});
     const field=(name,label,type='text',required=true,defaultValue='')=>{
       const v=obj[name]??defaultValue,attrs='name="'+name+'" '+(required?'required':'');
-      return '<label class="'+(type==='area'?'wide':'')+'">'+label+(required?' *':'')+(typeof type==='object'?'<select '+attrs+'>'+options(type,v)+'</select>':type==='area'?'<textarea rows="3" '+attrs+'>'+esc(v)+'</textarea>':'<input '+attrs+' type="'+type+'" value="'+esc(v)+'" '+(type==='number'?'min="'+(name==='position'?1:0)+'" max="'+(name==='position'?100000:3650)+'"':'')+'>')+'</label>';
+      return '<label class="'+(type==='area'?'wide':'')+'">'+label+(required?' *':'')+(typeof type==='object'?'<select '+attrs+'>'+options(type,v)+'</select>':type==='area'?'<textarea rows="3" '+attrs+'>'+esc(v)+'</textarea>':'<input '+attrs+' type="'+type+'" value="'+esc(v)+'" '+(type==='number'?'min="'+(name==='position'?1:name==='progress_weight'?0.001:0)+'" max="'+(name==='position'?100000:name==='progress_weight'?10000:name==='audit_lead_days'?365:name==='noticeDays'?999:3650)+'"'+(name==='progress_weight'?' step="0.001"':''):'')+'>')+'</label>';
     };
     request={op,data:adoption||{...context}};
     let fields='';
     if(node){
       const parent=n?n.parent:(value||null);
-      request.data={...context,id:n?.id||null,kind,parent,summary:'',interpretation:'',evidence:'',responsible:'',approver:'',frequency:'none',response:'text',mandatory:true,choices:'',note:'',acceptance:'',source:'',dependency:null,deadline:null};
+      request.data={...context,id:n?.id||null,kind,parent,summary:'',interpretation:'',evidence:'',responsible:'',approver:'',frequency:'none',response:'text',mandatory:true,choices:'',note:'',acceptance:'',source:'',dependency:null,deadline:null,...n,...context};
       fields=field('title','Título')+field('position','Ordem','number',true,1+Math.max(0,...rows.filter(x=>x.parent===parent).map(x=>x.position)))+field('enabled','Situação',{true:'Ativo',false:'Inativo'},true,true);
+      if(n&&kind!=='phase'){
+        const allowed={clause:['phase','clause'],criterion:['phase'],requirement:['clause','criterion','phase'],subrequirement:['requirement'],rite:['requirement','phase']}[kind];
+        const candidate=rows.filter(row=>row.id!==n.id&&allowed?.includes(row.kind));
+        const names=new Map(rows.map(row=>[row.id,row.title]));
+        const branches=Object.fromEntries([['','Escolha um grupo'],...candidate.map(row=>[row.id,(names.get(row.parent)?names.get(row.parent)+' › ':'')+row.title])]);
+        fields+=field('parent','Mover para',branches,true,branches[n.parent]?n.parent:'');
+      }
       if(kind.endsWith('requirement')||kind==='rite'){
-        fields+=field('summary','Descrição resumida','area')+field('interpretation','Interpretação operacional','area')+field('response','Tipo de resposta',responses)+field('mandatory','Obrigatoriedade',{true:'Obrigatório',false:'Opcional'},true,true)+field('choices','Opções, uma por linha para seleção ou checklist','area',false)+field('responsible','Perfil responsável')+field('approver','Perfil aprovador','text',kind==='rite')+field('deadline','Prazo em dias','number')+field('frequency','Revisão',{none:'Sem repetição',monthly:'Mensal',quarterly:'Trimestral',semiannual:'Semestral',annual:'Anual',custom:'Conforme orientação técnica'})+field('dependency','Depende de',{'':'Sem dependência',...Object.fromEntries(rows.filter(x=>x.enabled&&x.kind.endsWith('requirement')&&x.id!==n?.id).map(x=>[x.id,x.title]))},false)+field('evidence','Evidência esperada')+field('acceptance','Critério de aprovação','area')+field('source','Fonte ou referência','text',true,version.source)+field('note','Observação técnica','area',false);
+        sections=[
+          ['Geral',fields+field('reference_code','Código do item','text',false)+field('summary','Descrição resumida','area')+field('interpretation','Orientações ao cliente','area')+
+            field('source','Fonte ou referência normativa','text',true,version.source)+field('mandatory','Obrigatoriedade',{true:'Obrigatório',false:'Opcional'},true,true)+
+            field('progress_weight','Peso no progresso','number',true,1)+field('note','Observação técnica','area',false)],
+          ['Execução',field('response','Tipo de resposta',responses)+field('choices','Opções, uma por linha para seleção ou checklist','area',false)+
+            field('deadline','Prazo desde o início, em dias','number')+
+            (kind==='rite'?field('anchor','Calcular próxima ocorrência a partir de',{completion:'Conclusão anterior',fixed:'Data planejada anterior'},true,'completion')+
+              field('noticeDays','Antecedência do lembrete em dias','number',true,0)+field('output','Resultado documental previsto',{none:'Nenhum',minutes:'Ata',report:'Relatório'},true,'none'):
+              field('audit_lead_days','Dias antes da auditoria','number',false)+'<p class="wide muted">Para preparação de auditoria. Use 0 para o dia da auditoria.</p>')+
+            field('frequency',kind==='rite'?'Periodicidade do rito':'Periodicidade de revisão',{none:'Sem repetição',monthly:'Mensal',quarterly:'Trimestral',semiannual:'Semestral',annual:'Anual',custom:'Conforme orientação técnica'})+
+            field('dependency','Depende de',{'':'Sem dependência',...Object.fromEntries(rows.filter(x=>x.enabled&&x.kind.endsWith('requirement')&&x.id!==n?.id).map(x=>[x.id,x.title]))},false)],
+          ['Documentos e evidências',field('evidence','Documento ou evidência esperada')+field('acceptance','Critério de aceite e conclusão','area')+
+            '<p class="wide muted">Upload, texto com evidência e documento com aprovação exigem evidência no fluxo do cliente.</p>'],
+          ['Responsabilidades',field('responsible','Papel responsável padrão')+field('approver','Papel aprovador','text',kind==='rite')+
+            '<p class="wide muted">As pessoas são atribuídas na implantação do cliente. Um papel aprovador torna a validação obrigatória.</p>']
+        ];
+        fields='<nav class="wide gi-form-tabs" aria-label="Seções de edição">'+sections.map(([label],index)=>'<button type="button" class="secondary" data-edit-section="'+index+'" aria-pressed="'+(index===0)+'">'+esc(label)+'</button>').join('')+'</nav>'+
+          sections.map(([label,content],index)=>'<fieldset class="wide" '+(index?'hidden':'')+'><legend>'+esc(label)+'</legend><div class="gi-fields">'+content+'</div></fieldset>').join('');
+      }else{
+        fields+=field('summary','Descrição','area',false)+field('source','Referência ou fonte','text',false);
       }
     }else if(a==='asset'){
       const [assetKind,parent,id]=value.split(':');
       const existing=(record.assets||[]).find(item=>item.edition===version.id&&item.id===id);
       request.data={...context,kind:assetKind,parent,id:id||null};
       fields=field('title',assetLabels[assetKind],'text',true,existing?.title||'');
+      if(assetKind==='form_field'){
+        const cfg=existing?JSON.parse(existing.instructions):{};
+        fields+=field('fieldType','Tipo',{text:'Texto',select:'Seleção',multiple:'Múltipla escolha',date:'Data',number:'Número',checklist:'Checklist',attachment:'Anexo'},true,cfg.type||'text');
+        fields+=field('fieldRequired','Obrigatório',{true:'Sim',false:'Não'},true,cfg.required??true);
+        fields+=field('fieldOptions','Opções, uma por linha','area',false,(cfg.options||[]).join('\n'));
+      }else fields+=field('instructions','Instruções','area',false,existing?.instructions||'');
     }else if(a==='import_file'){
       fields='<label class="wide">Arquivo <input type="file" name="file" accept=".csv,.xlsx" required></label><p class="wide">Colunas obrigatórias: fase, clausula e requisito. Use conteúdo próprio ou autorizado. Os itens entram no rascunho como A VALIDAR.</p><div class="wide" data-import-preview role="status"></div>';
     }else if(a==='copy'){
@@ -367,20 +508,58 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
       fields+=field('edition_label','Edição da fonte')+field('source','Fonte')+field('summary','Escopo','area')+field('objective','Objetivo','area');
       if(a==='save')fields+=field('notice','Edital da premiação','text',false)+field('notice_date','Data do edital','date',false);
     }else{
+      if(a==='audit_stages')request.data.parent=value;
       if(a==='new')request.data.kind=version?.kind||'standard';
-      fields='<p class="wide">'+esc(adoption?.name||record.model.name)+' · '+esc(actions[a])+'? '+esc(({publish:'A versão ficará disponível a todas as empresas e substituirá a anterior.',remove:'A exclusão lógica só é aceita sem vínculos.',archive:'Não será possível editar este modelo.',adopt:'Cria uma cópia protegida na empresa ativa.'})[a])+'</p>';
+      fields='<p class="wide">'+esc(adoption?.name||record.model.name)+' · '+esc(actions[a])+'? '+esc(({audit_stages:'Use estas etapas quando forem aplicáveis ao programa de auditoria.',journey_defaults:'Insere apenas as fases padrão ausentes. Nenhum conteúdo normativo será gerado.',publish:'A nova edição fica disponível para adoção. As implantações preservam a edição adotada.',remove:'A exclusão lógica só é aceita sem vínculos.',archive:'Não será possível editar este modelo.',adopt:'Cria uma cópia protegida na empresa ativa.'})[a])+'</p>';
     }
     if(a==='publish')fields+='<label class="wide"><input type="checkbox" name="reviewed" value="true" required> Confirmo a revisão técnica do conteúdo desta edição.</label><label class="wide"><input type="checkbox" name="edition_confirmed" value="true" required> Conferi a edição e as fontes registradas.</label><label>Itens A VALIDAR<select name="review_status" required><option value="">Selecione</option><option value="resolved">Resolvidos</option><option value="accepted">Aceitos com justificativa</option></select></label><label class="wide">Decisão da revisão<textarea name="review_decision" minlength="12" maxlength="2000" required></textarea></label>';
+    const bindSections=()=>{
+      if(!sections)return;
+      const tabs=[...form.querySelectorAll('[data-edit-section]')],groups=[...form.querySelectorAll('fieldset')];
+      const show=index=>{
+        groups.forEach((group,i)=>{group.hidden=i!==index;tabs[i].setAttribute('aria-pressed',String(i===index))});
+      };
+      tabs.forEach((tab,i)=>{tab.onclick=()=>show(i)});
+      form.noValidate=true;
+      form.revealField=el=>{
+        const index=groups.indexOf(el.closest('fieldset'));
+        if(index>=0)show(index);
+        el.reportValidity();
+        el.focus();
+      };
+    };
+    if((node||a==='asset')&&find('.gi-context')?.offsetWidth){
+      const pane=find('.gi-context');
+      const previous=pane.innerHTML;
+      const path=pane.querySelector('.gi-breadcrumb')?.outerHTML||'';
+      const leaving=pane.querySelector('[data-do=edit]')||pane;
+      pane.innerHTML=path+'<h3>'+esc((n||request.data.id?'Editar ':'Adicionar ')+(node?types[kind]:assetLabels[request.data.kind]).toLowerCase())+'</h3><form></form><p role="alert"></p>';
+      form=pane.querySelector('form');
+      form.innerHTML=fields+'<div class="wide tools">'+btn('cancel','Cancelar')+'<button type="submit">Salvar</button></div>';
+      bindSections();
+      form.onsubmit=save;
+      restoreInline=()=>{pane.innerHTML=previous;form=modalForm;if(leaving!==pane)pane.querySelector('[data-do=edit]')?.focus();else pane.focus();};
+      baseline=new URLSearchParams(new FormData(form)).toString();
+      form.querySelector('input,textarea,select')?.focus();
+      return;
+    }
+    form=modalForm;
     dialog.classList.toggle('gi-node-editor',node);
     find('#gi-heading').textContent=node?types[kind]:a==='asset'?assetLabels[request.data.kind]:actions[a];find('[role=alert]').textContent='';
     form.innerHTML=fields+'<div class="wide tools">'+btn('cancel','Cancelar')+'<button type="submit">'+(fields.includes('<label')?'Salvar':esc(actions[a]))+'</button></div>';
+    bindSections();
     if(a==='import_file'){
       form.querySelector('[type=submit]').textContent='Gerar prévia';
       form.elements.file.onchange=()=>{delete request.importFile;form.querySelector('[data-import-preview]').replaceChildren();form.querySelector('[type=submit]').textContent='Gerar prévia';};
     }
     baseline=new URLSearchParams(new FormData(form)).toString();dialog.showModal();
   }
-  function cancel(){if(!busy&&(baseline===new URLSearchParams(new FormData(form)).toString()||confirm('Descartar alterações não salvas?')))dialog.close()}
+  let restoreInline;
+  function cancel(){
+    if(busy||(baseline!==new URLSearchParams(new FormData(form)).toString()&&!confirm('Descartar alterações não salvas?')))return false;
+    if(form===modalForm)dialog.close();else restoreInline();
+    return true;
+  }
   dialog.oncancel=e=>{e.preventDefault();cancel()};
   box.onclick=e=>{
     const b=e.target.closest('button[data-do]');if(!b||busy)return;
@@ -388,15 +567,36 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
     if(a==='cancel')return cancel();
     if(a==='close'){panel.replaceChildren();open.focus();return}
     if(a==='get'||a==='list')return load(value);
+    if(a==='open-preview'||a==='open-history')return load(value,null,null,a==='open-preview'?'previa':'historico');
+    if(a==='preview'){if(form===modalForm||cancel())renderPreview();return}
+    if(a==='editor'){render();return}
+    if(a==='locate'){
+      if(form!==modalForm&&!cancel())return;
+      treeFilter={term:'',kind:''};selectedNode=value;render();
+      find('.gi-context')?.scrollIntoView({block:'nearest'});
+      return;
+    }
     edit(a,value);
   };
-  form.onsubmit=async e=>{
-    e.preventDefault();if(busy)return;
+  async function save(e){
+    e.preventDefault();if(busy||request?.op==='preview')return;
+    const invalid=form.querySelector(':invalid');
+    if(invalid){if(form.revealField)form.revealField(invalid);else invalid.reportValidity();return}
     const turn=epoch,submit=form.querySelector('[type=submit]'),label=submit.textContent;
     const data={...request.data,...Object.fromEntries(new FormData(form))};
+    if(request.op==='asset'&&data.kind==='form_field'){
+      const options=['select','multiple','checklist'].includes(data.fieldType)?data.fieldOptions.split('\n').map(v=>v.trim()).filter(Boolean):[];
+      data.instructions=JSON.stringify({type:data.fieldType,required:data.fieldRequired==='true',options});
+      delete data.fieldType;delete data.fieldRequired;delete data.fieldOptions;
+    }
     if(request.op==='node'){
       data.dependency||=null;
-      if(['selection','checklist'].includes(data.response)&&!data.choices.trim()){find('[role=alert]').textContent='Preencha as opções disponíveis.';form.elements.choices.focus();return}
+      if(data.audit_lead_days==='')data.audit_lead_days=null;
+      if(data.kind==='rite'){
+        data.rite_schedule={anchor:data.anchor,noticeDays:Number(data.noticeDays),output:data.output};
+        delete data.anchor;delete data.noticeDays;delete data.output;
+      }
+      if(['selection','checklist'].includes(data.response)&&!data.choices.trim()){form.parentElement.querySelector('[role=alert]').textContent='Preencha as opções disponíveis.';if(form.revealField)form.revealField(form.elements.choices);else form.elements.choices.focus();return}
     }
     busy=true;submit.disabled=true;submit.textContent='Salvando…';
     try{
@@ -418,15 +618,20 @@ export function mountGlobalCatalog({root,api,esc,refresh}) {
       if(request.importFile)Object.assign(data,request.importFile,{file:undefined});
       const {result}=await call(request.op,data);
       if(turn!==epoch)return;
-      busy=false;dialog.close();
+      busy=false;if(form===modalForm)dialog.close();else restoreInline();
       if(request.op==='adopt'){await refresh();msg.textContent='Modelo disponível na empresa.';return}
       const operation=request.op;
-      await load(operation==='remove'?null:result.id,result.edition,result.node||data.parent||data.id);
+      await load(operation==='remove'?null:result.id,result.edition,result.node||(operation==='asset'?data.parent:data.id||data.parent)||selectedNode);
       if(!msg.textContent)msg.textContent=operation==='import_file'?(result.existing?'Este arquivo já foi importado nesta edição.':result.added+' requisitos adicionados ao rascunho.'):'Alteração salva.';
-    }catch(err){if(turn===epoch)find('[role=alert]').textContent=err.message||'Erro ao salvar. Tente novamente.'}
+    }catch(err){if(turn===epoch)form.parentElement.querySelector('[role=alert]').textContent=err.message||'Erro ao salvar. Tente novamente.'}
     finally{busy=false;submit.disabled=false;submit.textContent=request?.importFile?'Confirmar importação':label}
   };
-  open.onclick=()=>{mode(true);load()};
+  modalForm.onsubmit=save;
+  open.onclick=()=>{if(form!==modalForm&&!cancel())return;mode(true);load()};
+  window.addEventListener('beforeunload',event=>{
+    if(form===modalForm&&!dialog.open)return;
+    if(busy||baseline!==new URLSearchParams(new FormData(form)).toString()){event.preventDefault();event.returnValue=''}
+  });
   window.addEventListener('integralone:logout-start',clear);
   window.addEventListener('integralone:bootstrap-start',clear);
   window.addEventListener('integralone:unauthenticated',clear);

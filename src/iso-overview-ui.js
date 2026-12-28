@@ -25,8 +25,11 @@ export function isoOverviewUI(){
         facts.append(create('dt',metric.name),create('dd',metric.percent==null?'Sem base de cálculo':metric.percent.toLocaleString('pt-BR')+'% · '+metric.numerator+' de '+metric.denominator));
       }
       facts.append(create('dt','Evidências aguardando revisão'),create('dd',data.evidencePending));
+      if(data.overdueTasks!=null)facts.append(create('dt','Tarefas obrigatórias atrasadas'),create('dd',data.overdueTasks));
+      if(data.upcomingRites!=null)facts.append(create('dt','Ritos agendados'),create('dd',data.upcomingRites));
       if(data.nextMeeting)facts.append(create('dt','Próximo compromisso'),create('dd',new Date(data.nextMeeting).toLocaleString('pt-BR')));
-      box.append(facts);
+      facts.append(create('dt','Prontidão para auditoria'),create('dd',data.auditReady?'Prontidão registrada':'Prontidão ainda não registrada'));
+      box.append(facts,create('p','A certificação depende de decisão do organismo certificador.'));
       const clauses=create('details');
       clauses.append(create('summary','Farol por cláusula'));
       const list=create('ul');
@@ -50,7 +53,85 @@ export function isoOverviewUI(){
       box.append(retry);
     }
   }
+
+  async function editionPreview(trigger) {
+    const dialog=create('dialog');
+    dialog.setAttribute('aria-label','Comparar edições da norma');
+    const state=create('p','Consultando edições…');
+    state.role='status';
+    const select=create('select');
+    select.hidden=true;
+    select.setAttribute('aria-label','Edição publicada para comparar');
+    const list=create('ul');
+    const close=create('button','Fechar');
+    close.type='button';
+    close.onclick=()=>dialog.close();
+    dialog.append(create('h2','Comparar edições da norma'),state,select,list,close);
+    dialog.onclose=()=>{dialog.remove();if(trigger.isConnected)trigger.focus();};
+    document.body.append(dialog);
+    dialog.showModal();
+    const session=sessionStorage.getItem('integralone.tenantSession');
+    const compare=async editionId=>{
+      const response=await fetch('/api/implementations/'+encodeURIComponent(trigger.dataset.isoEditionPreview)+'/edition-preview',{
+        method:'POST',headers:{'content-type':'application/json',...(session?{'x-integral-tenant-session':session}:{})},
+        body:JSON.stringify({editionId})
+      });
+      const body=await response.json();
+      if(!response.ok)throw new Error(body.error?.message||'Comparação indisponível.');
+      return body.preview;
+    };
+    try{
+      const data=await compare(null);
+      state.textContent='Edição atual v'+data.currentRevision+(data.editions.length?' · Selecione uma edição para comparar.':' · Nenhuma edição publicada mais recente.');
+      if(data.editions.length){
+        select.hidden=false;
+        select.add(new Option('Selecione a edição',''));
+        for(const edition of data.editions)select.add(new Option('v'+edition.revision+' · '+edition.title,edition.id));
+        select.onchange=async()=>{
+          list.replaceChildren();
+          if(!select.value)return;
+          select.disabled=true;
+          try{
+            const diff=await compare(select.value);
+            const status={added:'Novo',removed:'Removido',changed:'Alterado'};
+            state.textContent='v'+diff.currentRevision+' → v'+diff.targetRevision+' · '+diff.changes.length+' mudanças. A implantação atual foi preservada.';
+            const options=[];
+            for(const change of diff.changes){
+              const item=create('li'),label=create('label',status[change.status]+' · '+change.title);
+              if(change.applyState==='eligible'){
+                const input=create('input');input.type='checkbox';input.value=change.id;label.prepend(input);options.push(input);
+              }
+              const impact={eligible:'Redação aplicável',applied:'Já aplicada',execution_exists:'Execução ou evidência existente',requires_review:'Requer revisão manual'};
+              item.append(label,create('small',' · '+(impact[change.applyState]||'Requer revisão manual')));list.append(item);
+            }
+            if(options.length){
+              list.append(create('li','A redação será aplicada apenas aos requisitos selecionados. O servidor confere novamente os impactos ao salvar.'));
+              const apply=create('button','Aplicar alterações de redação');apply.type='button';list.append(apply);
+              apply.onclick=async()=>{
+                const nodeIds=options.filter(input=>input.checked).map(input=>input.value);
+                if(!nodeIds.length){state.textContent='Selecione ao menos um requisito.';return;}
+                if(!confirm('Aplicar a redação selecionada? Os registros de execução serão preservados.'))return;
+                apply.disabled=true;
+                try{
+                  const response=await fetch('/api/implementations/'+encodeURIComponent(trigger.dataset.isoEditionPreview)+'/apply-edition-wording',{
+                    method:'POST',headers:{'content-type':'application/json',...(session?{'x-integral-tenant-session':session}:{})},
+                    body:JSON.stringify({editionId:select.value,nodeIds})
+                  });
+                  const body=await response.json();
+                  if(!response.ok)throw new Error(body.error?.message||'Não foi possível aplicar.');
+                  state.textContent=body.count+' requisitos confirmados. Reabra a implantação para consultar a nova redação.';
+                }catch(error){state.textContent=error.message;apply.disabled=false;}
+              };
+            }
+          }catch(error){state.textContent=error.message;}
+          finally{select.disabled=false;}
+        };
+      }
+    }catch(error){state.textContent=error.message;}
+  }
   document.addEventListener('click',event=>{
+    const compare=event.target.closest('[data-iso-edition-preview]');
+    if(compare)void editionPreview(compare);
     const trigger=event.target.closest('#portalApp [data-sgq]');
     if(trigger)void loadClientOverview(trigger);
   });

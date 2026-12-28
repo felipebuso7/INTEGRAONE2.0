@@ -1,0 +1,67 @@
+import { test, expect } from '@playwright/test';
+import { randomUUID } from 'node:crypto';
+
+test.use({ trace: 'off', screenshot: 'off', video: 'off' });
+
+test('Catálogo · preços em reais e norma publicada persistem após edição', async ({ page, request }) => {
+  const code = 'QA-BRL-' + randomUUID().slice(0, 12);
+  const title = 'QA serviço ' + code;
+  const fixture = process.env.E2E_CATALOG_STANDARD_CODE;
+  expect(fixture, 'Informe o código da norma publicada e adotada em QA').toBeTruthy();
+  await page.goto('/');
+  await page.locator('#io-login-email').fill(process.env.E2E_USER_A_EMAIL);
+  await page.locator('#io-login-password').fill(process.env.E2E_USER_A_PASSWORD);
+  await page.locator('#login button[type=submit]').click();
+  const catalog = page.getByRole('button', { name: 'Catálogo e LPU', exact: true });
+  await catalog.click();
+  await page.getByRole('button', { name: 'Novo serviço', exact: true }).click();
+  const form = page.locator('#catalogServiceCreate');
+  const reference = form.locator('[name="referencePrice"]');
+  const minimum = form.locator('[name="minimumPrice"]');
+  await form.locator('[name="name"]').fill(title);
+  await form.locator('[name="code"]').fill(code);
+  await form.locator('[name="billingUnit"]').selectOption({ label: 'Unidade' });
+  await form.locator('[name="executionModelCode"]').selectOption({ label: 'Implantação ISO' });
+  await reference.fill('10000');
+  await minimum.fill('2500,50');
+  await minimum.blur();
+  await expect(reference).toHaveValue(/R\$\s10\.000,00/);
+  await expect(minimum).toHaveValue(/R\$\s2\.500,50/);
+  await form.getByRole('searchbox', { name: 'Buscar norma' }).fill(fixture);
+  const option = form.getByRole('option').filter({ hasText: fixture });
+  await expect(option).toHaveCount(1);
+  const standardId = await option.getAttribute('value');
+  await form.locator('[name="standardId"]').selectOption(standardId);
+  const response = page.waitForResponse(r => r.url().endsWith('/api/catalog/services') && r.request().method() === 'POST');
+  await form.getByRole('button', { name: 'Criar serviço' }).click();
+  const created = await response;
+  expect(created.status()).toBe(201);
+  const { service } = await created.json();
+  expect(service.standard_id).toBe(standardId);
+  await page.reload();
+  await catalog.click();
+  const row = page.getByRole('row').filter({ hasText: code });
+  await expect(row).toContainText(fixture);
+  await expect(row).toContainText(/R\$\s2\.500,50/);
+  await row.getByRole('button', { name: 'Ver / editar' }).click();
+  const edit = page.locator('#catalogServiceEdit');
+  await expect(edit.locator('[name="standardId"]')).toHaveValue(standardId);
+  await expect(edit.locator('[name="referencePrice"]')).toHaveValue(/R\$\s10\.000,00/);
+  await expect(edit.locator('[name="minimumPrice"]')).toHaveValue(/R\$\s2\.500,50/);
+  await edit.locator('[name="minimumPrice"]').fill('3000,80');
+  const edited=page.waitForResponse(r=>r.url().endsWith('/api/catalog/services/'+service.id)&&r.request().method()==='PATCH');
+  await edit.locator('button[type="submit"]').click();
+  expect((await edited).ok()).toBe(true);
+  const session = await page.evaluate(() => sessionStorage.getItem('integralone.tenantSession'));
+  const headers = {'x-integral-tenant-session':session};
+  const url='/api/catalog/services/'+service.id;
+  for (const [data, expected] of [[{minimumPrice:'-1,00'},400],[{minimumPrice:'10001,00'},422],[{standardId:randomUUID()},422]]) {
+    expect((await page.request.patch(url,{headers,data:{billingUnit:'unidade',...data}})).status()).toBe(expected);
+  }
+  const detail=await page.request.get(url,{headers});
+  expect(detail.ok()).toBe(true);
+  const persisted=await detail.json();
+  expect(Number(persisted.service.minimum_price)).toBe(3000.80);
+  expect(persisted.standard.id).toBe(standardId);
+  expect((await request.get('/api/catalog/service-standards')).status()).toBe(401);
+});
