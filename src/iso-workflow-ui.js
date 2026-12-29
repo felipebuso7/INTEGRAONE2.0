@@ -149,11 +149,15 @@ export function mountIsoWorkflow(){
        for(const option of f.options)control.add(new Option(option,option,false,control.multiple?(response.fields?.[f.id]||[]).includes(option):response.fields?.[f.id]===option));
        field(f.label+(f.required?' *':''),control);
       }else{
-       control=el('input');control.type=['date','number'].includes(f.type)?f.type:'text';
+       control=el(f.format==='long'?'textarea':'input');
+       if(control.tagName==='INPUT')control.type=f.format==='url'?'url':['date','number'].includes(f.type)?f.type:'text';
+       if(f.type==='text'&&f.format)control.maxLength=({short:200,long:4000,url:2000})[f.format]||4000;
        if(f.type==='number')control.step='any';
        control.value=response.fields?.[f.id]??'';
        field(f.label+(f.required?' *':''),control);
       }
+      const hints=[f.description,f.guidance].filter(Boolean);
+      if(hints.length)(f.type==='checklist'?control:control.parentElement).append(el('small',hints.join(' · ')));
       inputs.push({f,control});
      }
      const attachment=configured.find(x=>x.type==='attachment');

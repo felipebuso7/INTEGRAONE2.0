@@ -48,6 +48,13 @@ O incremento adiciona diagnóstico agregado do legado, indicadores centrais e a 
 - O editor reúne esses recursos no contexto da estrutura. A prévia oferece busca e filtros por fase, processo e papel, linha do tempo do kit, bibliotecas de evidências e NCs e acesso separado à jornada de auditoria. A indicação de completude do kit usa a configuração da versão selecionada.
 - A Etapa 4 integra esses recursos à auditoria real do tenant, ao cálculo de prontidão, à evidência registrada, ao PAC, à verificação de eficácia e à entrega do relatório. O contrato de origem pela versão e pelo nó está na matriz.
 
+## Etapa 2.2 · Usabilidade do Banco de Normas
+
+- O catálogo reúne variantes da mesma família ISO sem modificar os códigos, IDs ou vínculos. O atalho de adoção foi retirado da listagem.
+- O editor apresenta cinco grupos de navegação, busca estrutural, árvore recolhível e ações do elemento selecionado. Cada fase e requisito conserva sua posição, tipo e referência no modelo.
+- A migration 145 acrescenta configurações editoriais aos campos de formulário. Campos ocultos ou inativos ficam fora das novas implantações. Os snapshots já gerados são preservados.
+- O aceite inclui navegação, edição e recarga, leitura de versões publicadas, permissões, preservação da estrutura e responsividade.
+
 ## Etapa 3 · Comercial, serviços e contratos
 
 - CRM oferece lista e quadro por etapa com os mesmos registros e filtros. O detalhe permite consultar e registrar interações, incluindo propostas, negociações e anotações de perda. Cadastro, edição e conversão usam a API comercial existente.
