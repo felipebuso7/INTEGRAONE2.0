@@ -55,6 +55,13 @@ O incremento adiciona diagnóstico agregado do legado, indicadores centrais e a 
 - A migration 145 acrescenta configurações editoriais aos campos de formulário. Campos ocultos ou inativos ficam fora das novas implantações. Os snapshots já gerados são preservados.
 - O aceite inclui navegação, edição e recarga, leitura de versões publicadas, permissões, preservação da estrutura e responsividade.
 
+## Etapa 2.3 · Catálogo mestre e editor da jornada
+
+- O catálogo apresenta uma entrada por norma e edição identificável. Registros vinculados permanecem consultáveis em segundo nível, com os identificadores, contratos e versões originais.
+- O editor usa cartões de fase, árvore de largura integral e recuo limitado, painel recolhível e visão contextual de grupos, questões e documentos. A seleção é conservada por fase.
+- A edição contextual apresenta prévia de coleta conforme o enunciado, a orientação e os campos configurados. Campos de texto e anexo podem coexistir no requisito usando os mesmos endpoints versionados. Nenhuma migration integra este release.
+- O ensaio Chromium com PostgreSQL descartável verificou criação, edição, reordenação, recarga, prévia combinada, pesquisa em 250 requisitos e proteção editorial. A verificação do domínio publicado abrange navegação autenticada, console, rede, leitura e responsividade.
+
 ## Etapa 3 · Comercial, serviços e contratos
 
 - CRM oferece lista e quadro por etapa com os mesmos registros e filtros. O detalhe permite consultar e registrar interações, incluindo propostas, negociações e anotações de perda. Cadastro, edição e conversão usam a API comercial existente.

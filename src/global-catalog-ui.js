@@ -1,5 +1,5 @@
 // Mounted inside the authenticated standards page. Only persisted data comes from the RPC.
-export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,standardPhaseTabs,standardFamilies}) {
+export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,standardPhaseTabs,standardFamilies,standardIcon,standardOverview}) {
   const box=document.createElement('div');
   box.id='gi-catalog';
   (root.querySelector('p.muted')||root.querySelector('h1')).after(box);
@@ -145,7 +145,7 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
     #gi-catalog [aria-pressed]{margin-right:6px}
     #gi-catalog [aria-pressed=false]{background:white;color:#096550;border:1px solid #a2bcb5}
     #standards #standardDetail:focus{outline:none}
-  </style><button type="button" id="gi-open" hidden>Modelos globais</button><button type="button" class="secondary" id="gi-local" hidden>Modelos da empresa</button>
+  </style><button type="button" id="gi-open" hidden>Catálogo mestre</button><button type="button" class="secondary" id="gi-local" hidden>Consultar acervo vinculado</button>
   <p class="gi-message" role="status"></p><div id="gi-work"></div>
   <dialog aria-labelledby="gi-heading"><h2 id="gi-heading"></h2><form></form><p role="alert"></p></dialog>`;
   const find=s=>box.querySelector(s), panel=find('#gi-work'), msg=find('[role=status]'), dialog=find('dialog'), modalForm=find('form'), open=find('#gi-open');
@@ -196,7 +196,7 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
   function mode(global){
     root.classList.toggle('gi-global',global);
     if(!global)root.classList.remove('gi-editor-view');
-    local.hidden=open.hidden=!authorized;
+    open.hidden=local.hidden=true;
     open.setAttribute('aria-pressed',String(global));
     local.setAttribute('aria-pressed',String(!global));
     if(!global){panel.replaceChildren();msg.textContent=''}
@@ -243,7 +243,7 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
           <label>Situação editorial<select>${options({'':'Todas',draft:'Rascunho',published:'Publicada',withdrawn:'Retirada',archived:'Arquivada'})}</select></label>
           <label>Contratação<select>${options({'':'Todas',available:'Disponível',unavailable:'Indisponível'})}</select></label>
           ${btn('reset-filters','Limpar filtros','','tertiary')}</div>
-          <p class="gi-result-count muted" role="status"></p><div id="gi-results"></div>`;
+          <p class="gi-result-count muted" role="status"></p><div id="gi-results"></div><button type="button" class="secondary" data-do="legacy">Consultar acervo vinculado</button>`;
         const [editorial,contracting]=panel.querySelectorAll('select'),search=panel.querySelector('input');
         search.value=catalogFilter.search;editorial.value=catalogFilter.editorial;contracting.value=catalogFilter.availability;
         const filter=()=>{
@@ -252,19 +252,19 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
           const models=result.filter(m=>(!editorial.value||state(m)===editorial.value)&&
             (!contracting.value||(m.status==='active')===(contracting.value==='available'))&&
             normalize([m.code,m.name,m.edition_label].join(' ')).includes(normalize(search.value)));
-          find('.gi-result-count').textContent=models.length+(models.length===1?' modelo':' modelos')+' de '+result.length;
           const groups=standardFamilies(models);
-          const renderRows=variants=>variants.map(m=>`<tr class="entry"><td><small>${esc(m.code)}</small>
-            ${btn('get',m.name,m.id,'tertiary','gi-open-editor')}<small>${esc(m.edition_label||'Edição a definir')}</small></td>
+          find('.gi-result-count').textContent=groups.length+(groups.length===1?' cadastro':' cadastros');
+          const renderRow=(m,variants=[],family=m.code)=>`<tr class="entry"><td><small>${esc(family)}</small>
+            ${btn('get',m.name,m.id,'tertiary','gi-open-editor')}<small>${esc(m.edition_label||'Edição a definir')}</small>${variants.length>1?'<details class="norm-variants"><summary>Revisões vinculadas ('+variants.length+')</summary>'+variants.filter(item=>item.id!==m.id).map(item=>btn('get',item.name,item.id,'tertiary')).join('')+'</details>':''}</td>
             <td><strong>${m.revision?'v'+esc(m.revision):'Sem versão'}</strong><small>${esc(states[state(m)]||'Sem situação editorial')}</small></td>
             <td class="${m.status==='active'?'gi-available':''}"><small class="gi-col-label">Contratação</small>${availability(m)}</td>
             <td>${count(m.phases,'fase')} · ${count(m.requirements,'requisito')}</td>
-            <td><div class="gi-actions"><details class="gi-menu"><summary aria-label="${esc('Ações de '+m.name)}">Ações</summary><div>
+            <td><div class="gi-actions"><details class="gi-menu"><summary aria-label="${esc('Ações de '+m.name)}">⋯</summary><div>
               ${btn('get','Abrir editor',m.id,'tertiary')}${m.revision?btn('open-preview','Prévia da implantação',m.id,'tertiary'):''}${btn('open-history','Histórico',m.id,'tertiary')}
-            </div></details></div></td></tr>`).join('');
+            </div></details></div></td></tr>`;
           find('#gi-results').innerHTML=groups.length?`<table aria-label="Modelos do Banco de Normas"><thead><tr>
             <th scope="col">Norma e edição</th><th scope="col">Versão e situação</th><th scope="col">Contratação</th><th scope="col">Estrutura</th><th scope="col">Ações</th>
-            </tr></thead><tbody>${groups.map(({family,models:variants})=>variants.length===1?renderRows(variants):'<tr><td colspan="5"><details class="gi-family"><summary>'+esc(family)+' · '+variants.length+' modelos</summary><table aria-label="'+esc(family)+'"><thead><tr><th>Norma e edição</th><th>Versão e situação</th><th>Contratação</th><th>Estrutura</th><th>Ações</th></tr></thead><tbody>'+renderRows(variants)+'</tbody></table></details></td></tr>').join('')}</tbody></table>`:
+            </tr></thead><tbody>${groups.map(({family,models:variants})=>renderRow(variants.find(model=>model.edition_status==='published')||variants[0],variants,family)).join('')}</tbody></table>`:
             '<p class="gi-empty">'+(result.length?'Nenhum modelo corresponde aos filtros.':'Nenhuma norma cadastrada. Use Nova norma para começar.')+'</p>';
         };
         search.oninput=contracting.onchange=editorial.onchange=filter;
@@ -414,25 +414,38 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
     roots.forEach(mark);
     const unplaced=rows.filter(node=>!valid.has(node.id));
     const active=byId.get(selectedNode)||roots[0]||unplaced[0];
+    const descendants=node=>[node,...(children.get(node.id)||[]).flatMap(descendants)];
     const phaseGroups=standardPhaseGroups(roots);
+    for(const group of phaseGroups)group.content=group.phases.flatMap(descendants).filter(node=>node.kind.endsWith('requirement')||node.kind==='rite').length;
+    const overview=node=>{
+      if(!['phase','clause','criterion'].includes(node.kind))return '';
+      const elements=descendants(node);
+      const ids=new Set(elements.map(item=>item.id));
+      const resources=assets.filter(asset=>ids.has(asset.requirement));
+      return standardOverview({
+        groups:elements.filter(item=>item!==node&&['clause','criterion'].includes(item.kind)).length,
+        questions:resources.filter(asset=>asset.kind==='question').length,
+        documents:resources.filter(asset=>asset.kind==='document').length
+      },(children.get(node.id)||[]).map(item=>({id:item.id,title:item.title,icon:standardIcon(item.kind),count:descendants(item).length-1})),esc);
+    };
     const groupOf=node=>phaseGroups.findIndex(group=>group.phases.includes(ancestry(node)[0]));
     let phaseIndex=Math.max(0,groupOf(active));
     const picksByPhase=new Map();
-    panel.innerHTML=`<div role="navigation" class="gi-location" aria-label="Localização">${btn('list','Banco de Normas','','tertiary')} <span aria-hidden="true">›</span> Editor da norma</div>
+    panel.innerHTML=`<div role="navigation" class="gi-location" aria-label="Localização">${btn('list','Banco de Normas','','tertiary')} <span aria-hidden="true">›</span> ${esc(s.code)}</div>
       <div class="gi-heading"><div><h2 tabindex="-1">${esc(subtitle)}</h2><p class="muted">${esc(v?.edition_label||'Edição a definir')} · ${kinds[v?.kind]||'Modelo'} global${v?' · v'+esc(v.revision)+' '+esc(states[v.state]):''}${draft?' · A VALIDAR':''}</p></div>
       <div class="gi-actions">${v?btn('preview',actions.preview,'',draft?'secondary':'primary'):''}${draft?btn('publish',actions.publish,'','primary'):''}</div></div>
       <div class="tools gi-editor-tools">${v?'<label>Versão<select id="gi-version">'+options(Object.fromEntries(record.versions.map(x=>[x.id,'v'+x.revision+' · '+states[x.state]])),v.id)+'</select></label>':''}
       <span class="muted">Contratação: ${availability(s).toLowerCase()} · ${complete} de ${requirements.length} requisitos configurados${lastChange?' · '+esc(new Date(lastChange).toLocaleDateString('pt-BR')):''}</span>
-      <details class="gi-menu"><summary>Ações do modelo</summary><div>
+      <details class="gi-menu"><summary aria-label="Ações do modelo">⋯</summary><div>
       ${draft?operation('save')+operation('import_file')+(!isAward?operation('journey_defaults'):''):''}
       ${editable&&v?operation('copy'):''}
       ${editable&&!record.versions.some(x=>x.state==='draft')?operation('new')+(v?operation('duplicate'):''):''}
       ${v?.state==='published'?operation('withdraw'):''}
       ${editable?(s.status==='active'?operation('deactivate'):'')+operation('archive')+operation('remove'):''}
-      </div></details></div>
+      </div></details><button type="button" class="secondary" data-norm-toggle aria-expanded="true" aria-controls="gi-tree">Recolher estrutura</button></div>
       <div data-gi-phases></div>
       <section id="gi-tree" class="gi-workspace" aria-label="Editor do modelo">
-        <aside class="gi-outline"><div class="gi-outline-head"><h3>Estrutura</h3><details class="gi-menu"><summary aria-label="Ações da estrutura">⋯</summary><div><button type="button" class="secondary" data-gi-expand>Expandir tudo</button><button type="button" class="secondary" data-gi-collapse>Recolher tudo</button>${draft?btn('phase','Adicionar fase'):''}</div></details></div>
+        <aside class="gi-outline"><div class="gi-outline-head"><h3>Estrutura da jornada</h3><details class="gi-menu"><summary aria-label="Ações da estrutura">⋯</summary><div><button type="button" class="secondary" data-gi-expand>Expandir tudo</button><button type="button" class="secondary" data-gi-collapse>Recolher tudo</button>${draft?btn('phase','Adicionar fase'):''}</div></details></div>
         <div class="gi-tree-tools"><label>Buscar na estrutura<input type="search" id="gi-term" placeholder="Título, descrição ou referência"></label><label>Tipo<select id="gi-kind"><option value="">Todos</option>${options(types,'')}</select></label></div>
         <div role="navigation" class="gi-tree-navigation" aria-label="Fases, cláusulas e requisitos"></div></aside>
         <div class="gi-context" tabindex="-1"></div>
@@ -444,26 +457,28 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
       <details id="gi-history"><summary>Histórico de alterações</summary>${record.history.map(h=>'<p>'+new Date(h.at).toLocaleString('pt-BR')+' · '+esc(actions[h.action]||h.action)+' '+esc(h.title)+' '+(h.revision?'v'+h.revision:'')+'</p>').join('')||'<p>Nenhuma alteração registrada.</p>'}</details>
       </div>`;
     const outline=find('.gi-tree-navigation'),pane=find('.gi-context'),term=find('#gi-term'),kind=find('#gi-kind');
-    for(const node of ancestry(active))expanded.add(node.id);
-    const pick=node=>'<button type="button" class="secondary" data-gi-select="'+esc(node.id)+'" aria-current="'+(node.id===selectedNode)+'"><small>'+esc(types[node.kind])+'</small> '+esc(node.title+(node.enabled?'':' · Inativo'))+'</button>';
+    for(const node of ancestry(active).slice(0,-1))expanded.add(node.id);
+    const pick=node=>'<button type="button" class="secondary" data-gi-select="'+esc(node.id)+'" aria-current="'+(node.id===selectedNode)+'">'+
+      standardIcon(node.kind)+'<span>'+esc(node.title+(node.enabled?'':' · Inativo'))+'</span>'+
+      ((children.get(node.id)||[]).length?'<small>'+children.get(node.id).length+'</small>':'')+'</button>';
     const contextual=node=>{
       selectedNode=node?.id;
       if(node&&groupOf(node)>=0)picksByPhase.set(groupOf(node),node.id);
       address(s.id,v?.id,selectedNode);
-      pane.innerHTML=node?'<div role="navigation" class="gi-breadcrumb" aria-label="Caminho do item">'+ancestry(node).map(entry=>'<span>'+esc(entry.title)+'</span>').join('<span aria-hidden="true">›</span>')+'</div>'+nodeDetail(node):'<h3>Nenhuma fase neste grupo</h3><p>Escolha uma etapa com fases cadastradas ou busque na estrutura.</p>';
+      pane.innerHTML=node?'<div role="navigation" class="gi-breadcrumb" aria-label="Caminho do item">'+ancestry(node).map(entry=>'<span>'+esc(entry.title)+'</span>').join('<span aria-hidden="true">›</span>')+'</div>'+nodeDetail(node)+overview(node):'<h3>Nenhuma fase neste grupo</h3><p>Escolha uma etapa com fases cadastradas ou busque na estrutura.</p>';
     };
     const phaseNav=find('[data-gi-phases]');
-    const renderPhases=()=>{phaseNav.innerHTML=standardPhaseTabs(phaseGroups,phaseIndex,esc)};
+    const renderPhases=()=>{phaseNav.innerHTML=standardPhaseTabs(phaseGroups,phaseIndex,esc,standardIcon)};
     const search=()=>{
       const query=normalize(term.value),filtering=Boolean(query||kind.value);
       const matches=node=>(!kind.value||kind.value===node.kind)&&normalize([node.title,node.reference_code,node.summary,node.note,node.source,node.evidence,node.responsible].join(' ')).includes(query);
-      const branch=node=>{
-        const nested=(children.get(node.id)||[]).map(branch).join('');
+      const branch=(node,depth=0)=>{
+        const nested=(children.get(node.id)||[]).map(child=>branch(child,depth+1)).join('');
         if(filtering&&!nested&&!matches(node))return '';
-        return '<li data-gi-node="'+esc(node.id)+'">'+(nested?
+        return '<li data-gi-node="'+esc(node.id)+'" style="--indent:'+Math.min(depth,6)*11+'px">'+(nested?
           '<div class="gi-branch">'+pick(node)+'<details data-branch="'+esc(node.id)+'" '+(filtering||expanded.has(node.id)?'open':'')+'><summary aria-label="'+esc('Expandir ou recolher '+node.title)+'"></summary><ul>'+nested+'</ul></details></div>':pick(node))+'</li>';
       };
-      const tree=(filtering?roots:phaseGroups[phaseIndex].phases).map(branch).join('');
+      const tree=(filtering?roots:phaseGroups[phaseIndex].phases).map(node=>branch(node)).join('');
       const detached=unplaced.filter(matches).map(node=>'<li>'+pick(node)+'</li>').join('');
       outline.innerHTML=(tree?'<ul>'+tree+'</ul>':'')+(detached?'<details class="gi-unplaced" open><summary>A organizar · '+unplaced.length+'</summary><p>Itens sem caminho válido até uma fase.</p><ul>'+detached+'</ul></details>':'')+
         (!tree&&!detached?'<p class="muted">'+(filtering?'Nenhum item encontrado.':'A estrutura ainda está vazia.')+'</p>':'');
@@ -481,6 +496,20 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
       for(const other of outline.querySelectorAll('[data-gi-select]'))other.setAttribute('aria-current',String(other===button));
       pane.focus();
       if(matchMedia('(max-width: 760px)').matches)pane.scrollIntoView({block:'start'});
+    };
+    pane.addEventListener('click',event=>{
+      const button=event.target.closest('[data-norm-locate]');
+      if(!button||(form!==modalForm&&!cancel()))return;
+      const node=byId.get(button.dataset.normLocate);
+      if(!node)return;
+      for(const entry of ancestry(node).slice(0,-1))expanded.add(entry.id);
+      detailTab='geral';contextual(node);search();pane.focus();
+    });
+    find('[data-norm-toggle]').onclick=event=>{
+      const button=event.currentTarget;
+      const collapsed=find('#gi-tree').classList.toggle('norm-outline-closed');
+      button.setAttribute('aria-expanded',String(!collapsed));
+      button.textContent=collapsed?'Mostrar estrutura':'Recolher estrutura';
     };
     phaseNav.onclick=e=>{
       const button=e.target.closest('[data-standard-phase]');
@@ -731,6 +760,30 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
       fields='<p class="wide">'+esc(adoption?.name||record.model.name)+' · '+esc(actions[a])+'? '+esc(({audit_stages:'Use estas etapas quando forem aplicáveis ao programa de auditoria.',journey_defaults:'Insere apenas as fases padrão ausentes. Nenhum conteúdo normativo será gerado.',publish:'A nova edição fica disponível para adoção. As implantações preservam a edição adotada.',remove:'A exclusão lógica só é aceita sem vínculos.',archive:'Não será possível editar este modelo.',adopt:'Cria uma cópia protegida na empresa ativa.'})[a])+'</p>';
     }
     if(a==='publish')fields+='<label class="wide gi-check"><input type="checkbox" name="reviewed" value="true" required> Confirmo a revisão técnica do conteúdo desta edição.</label><label class="wide gi-check"><input type="checkbox" name="edition_confirmed" value="true" required> Conferi a edição e as fontes registradas.</label><label>Itens A VALIDAR<select name="review_status" required><option value="">Selecione</option><option value="resolved">Resolvidos</option><option value="accepted">Aceitos com justificativa</option></select></label><label class="wide">Decisão da revisão<textarea name="review_decision" minlength="12" maxlength="2000" required></textarea></label>';
+    function bindCustomerPreview(target){
+      if(!target)return;
+      const input=name=>form.elements.namedItem(name)?.value||'';
+      const skeleton=type=>{
+        if(['attachment','document','upload','document_approval'].includes(type))return '<input type="file" disabled aria-label="Anexo">';
+        if(['long','legacy_text','justification'].includes(type))return '<textarea rows="3" disabled aria-label="Resposta longa"></textarea>';
+        if(['select','multiple','boolean','checklist'].includes(type))return '<p class="muted">'+esc(({boolean:'Sim / Não',checklist:'Itens do checklist',multiple:'Múltipla escolha',select:'Selecione uma opção'})[type])+'</p>';
+        return '<input type="'+esc(({number:'number',date:'date',url:'url',link:'url',external_link:'url',indicator:'number'})[type]||'text')+'" disabled aria-label="Resposta">';
+      };
+      const update=()=>{
+        const current=(record.assets||[]).filter(asset=>asset.edition===version?.id&&asset.requirement===(n?.id||request.data.parent)&&asset.kind==='form_field'&&asset.id!==request.data.id)
+          .map(asset=>({...readForm(asset),label:asset.title})).filter(cfg=>cfg.enabled!==false&&cfg.visible!==false)
+          .sort((a,b)=>(a.position||0)-(b.position||0));
+        const choice=input('fieldType')||input('response')||n?.response||'text';
+        const isField=request.data.kind==='form_field';
+        target.innerHTML='<h4>Prévia para o cliente</h4><p><strong>'+esc(input('title')||'Enunciado da questão')+'</strong></p>'+
+          (input('reference_code')?'<small>'+esc(input('reference_code'))+'</small>':'')+
+          (input('interpretation')||input('fieldGuidance')?'<p>'+esc(input('interpretation')||input('fieldGuidance'))+'</p>':'')+
+          (current.length?current.map(cfg=>'<p>'+esc(cfg.label)+'</p>'+skeleton(cfg.format||cfg.type)).join('')+(isField?skeleton(choice):''):
+            (/text.*evidence|text.*attachment/.test(choice)?skeleton('long')+skeleton('attachment'):skeleton(choice)))+
+          '<small class="muted">Prévia sem envio de respostas.</small>';
+      };
+      form.addEventListener('input',update);form.addEventListener('change',update);update();
+    }
     const bindFieldOptions=()=>{
       const type=form.elements.namedItem('fieldType');
       const input=form.elements.namedItem('fieldOptions');
@@ -763,11 +816,13 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
       const previous=pane.innerHTML;
       const path=pane.querySelector('.gi-breadcrumb')?.outerHTML||'';
       const leaving=pane.querySelector('[data-do=edit]')||pane;
-      pane.innerHTML=path+'<h3>'+esc((n||request.data.id?'Editar ':'Adicionar ')+(node?types[kind]:assetLabels[request.data.kind]).toLowerCase())+'</h3><form></form><p role="alert"></p>';
+      pane.innerHTML=path+'<h3>'+esc((n||request.data.id?'Editar ':'Adicionar ')+(node?types[kind]:assetLabels[request.data.kind]).toLowerCase())+'</h3>'+((n?.kind.endsWith('requirement')||kind.endsWith('requirement')||request.data.kind==='form_field'||request.data.kind==='question')?'<div class="norm-edit-grid"><form></form><aside class="norm-customer-preview"></aside></div>':'<form></form>')+'<p role="alert"></p>';
       form=pane.querySelector('form');
       form.innerHTML=fields+'<div class="wide tools gi-save-actions">'+btn('cancel','Cancelar','','tertiary')+'<button type="submit">Salvar</button></div>';
       bindFieldOptions();
-    bindSections();
+      bindSections();
+      bindCustomerPreview(pane.querySelector('.norm-customer-preview'));
+      if(request.data.kind==='form_field')form.querySelector('.gi-save-actions').insertAdjacentHTML('beforebegin','<p class="wide muted">Adicione um campo para cada formato que a questão precisa coletar.</p>');
       form.onsubmit=save;
       restoreInline=()=>{pane.innerHTML=previous;form=modalForm;if(leaving!==pane)pane.querySelector('[data-do=edit]')?.focus();else pane.focus();};
       baseline=new URLSearchParams(new FormData(form)).toString();
@@ -805,6 +860,7 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
     const b=e.target.closest('button[data-do]');if(!b||busy)return;
     const {do:a,value}=b.dataset;
     if(a==='reset-filters')return;
+    if(a==='legacy'){local.click();open.hidden=false;open.textContent='Voltar ao catálogo mestre';return}
     if(a==='cancel')return cancel();
     if(a==='close'){panel.replaceChildren();open.focus();return}
     if(a==='get'||a==='list')return load(value);
@@ -843,7 +899,7 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
         data.rite_schedule={anchor:data.anchor,noticeDays:Number(data.noticeDays),output:data.output};
         delete data.anchor;delete data.noticeDays;delete data.output;
       }
-      if(['selection','checklist'].includes(data.response)&&!data.choices.trim()){form.parentElement.querySelector('[role=alert]').textContent='Preencha as opções disponíveis.';if(form.revealField)form.revealField(form.elements.choices);else form.elements.choices.focus();return}
+      if(['selection','checklist'].includes(data.response)&&!data.choices.trim()){(form.closest('.gi-context')||form.parentElement).querySelector('[role=alert]').textContent='Preencha as opções disponíveis.';if(form.revealField)form.revealField(form.elements.choices);else form.elements.choices.focus();return}
     }
     busy=true;submit.disabled=true;submit.textContent='Salvando…';
     try{
@@ -873,11 +929,11 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
         msg.className='gi-message notice success';
         msg.textContent=operation==='import_file'?(result.existing?'Este arquivo já foi importado nesta edição.':result.added+' requisitos adicionados ao rascunho.'):'Alteração salva.';
       }
-    }catch(err){if(turn===epoch)form.parentElement.querySelector('[role=alert]').textContent=err.message||'Erro ao salvar. Tente novamente.'}
+    }catch(err){if(turn===epoch)(form.closest('.gi-context')||form.parentElement).querySelector('[role=alert]').textContent=err.message||'Erro ao salvar. Tente novamente.'}
     finally{busy=false;submit.disabled=false;submit.textContent=request?.importFile?'Confirmar importação':label}
   };
   modalForm.onsubmit=save;
-  open.onclick=()=>{if(form!==modalForm&&!cancel())return;mode(true);load()};
+  open.onclick=()=>{if(root.querySelector('#standardDetail:not([hidden])')){root.querySelector('#standardBack')?.click();if(root.querySelector('#standardDetail:not([hidden])'))return}if(form!==modalForm&&!cancel())return;mode(true);load()};
   window.addEventListener('beforeunload',event=>{
     if(form===modalForm&&!dialog.open)return;
     if(busy||baseline!==new URLSearchParams(new FormData(form)).toString()){event.preventDefault();event.returnValue=''}
