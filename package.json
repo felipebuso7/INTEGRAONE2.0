@@ -20,6 +20,7 @@
     "typecheck": "node scripts/typecheck.mjs",
     "lint": "node scripts/lint.mjs",
     "build": "node scripts/build.mjs",
+    "vercel-build": "node scripts/stamp-build.mjs",
     "smoke:homologacao": "node scripts/smoke-homologation.mjs",
     "env:check": "node scripts/env-check.mjs",
     "supabase:health": "node --env-file-if-exists=.env.local scripts/supabase-health.mjs",

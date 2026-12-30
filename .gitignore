@@ -35,3 +35,5 @@ current.html
 # Brand assets are required by the published login and app shell.
 !public/brand/
 !public/brand/*.png
+.vercel
+/src/build-metadata.json
