@@ -62,6 +62,13 @@ O incremento adiciona diagnóstico agregado do legado, indicadores centrais e a 
 - A edição contextual apresenta prévia de coleta conforme o enunciado, a orientação e os campos configurados. Campos de texto e anexo podem coexistir no requisito usando os mesmos endpoints versionados. Nenhuma migration integra este release.
 - O ensaio Chromium com PostgreSQL descartável verificou criação, edição, reordenação, recarga, prévia combinada, pesquisa em 250 requisitos e proteção editorial. A verificação do domínio publicado abrange navegação autenticada, console, rede, leitura e responsividade.
 
+## Etapa 2.4 · Catálogo e LPU
+
+- Catálogo com indicadores, filtros combináveis, paginação, exportação CSV e ações contextuais. A unidade acompanha o código e os valores monetários têm leitura própria.
+- O editor único de cadastro e edição concentra identificação, preços e regras de execução em um painel com ações fixas e proteção contra descarte. O seletor pesquisável usa o Banco de Normas autorizado e mantém o vínculo pelo identificador persistido.
+- Os preços em reais passam pela validação monetária existente. Preços, histórico e vínculo continuam sendo gravados pelas operações transacionais do catálogo. O release utiliza o schema atual.
+- A homologação com dois ambientes descartáveis verifica persistência após recarga, atualização do histórico, filtros e exportação, teclado no seletor de norma, responsividade e bloqueio de leitura e gravação cruzadas.
+
 ## Etapa 3 · Comercial, serviços e contratos
 
 - CRM oferece lista e quadro por etapa com os mesmos registros e filtros. O detalhe permite consultar e registrar interações, incluindo propostas, negociações e anotações de perda. Cadastro, edição e conversão usam a API comercial existente.

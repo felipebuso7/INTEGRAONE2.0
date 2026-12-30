@@ -41,9 +41,9 @@ test('Catálogo · preços em reais e norma publicada persistem após edição',
   await page.reload();
   await catalog.click();
   const row = page.getByRole('row').filter({ hasText: code });
-  await expect(row).toContainText(fixture);
+  await expect(row).toContainText(fixture.split(' | ')[0]);
   await expect(row).toContainText(/R\$\s2\.500,50/);
-  await row.getByRole('button', { name: 'Ver / editar' }).click();
+  await row.getByRole('button', { name: /^Editar/ }).click();
   const edit = page.locator('#catalogServiceEdit');
   await expect(edit.locator('[name="standardId"]')).toHaveValue(standardId);
   await expect(edit.locator('[name="referencePrice"]')).toHaveValue(/R\$\s10\.000,00/);

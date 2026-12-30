@@ -183,13 +183,13 @@ body #app .iso-history time{color:#405c68;font-variant-numeric:tabular-nums}
  const creation = {
    projectCreate:'Novo projeto',trainingCreate:'Novo treinamento',measurementCreate:'Nova medição',
    serviceOperationCreate:'Nova execução',catalogCategoryCreate:'Nova categoria',
-   catalogServiceCreate:'Novo serviço',catalogModelCreate:'Novo modelo de execução',
+   catalogModelCreate:'Novo modelo de execução',
    allocationManagementForm:'Nova alocação',memberAdd:'Associar usuário'
  };
  const entryPermission={
    projectCreate:'projects.manage',trainingCreate:'training.manage',measurementCreate:'measurements.manage',
    serviceOperationCreate:'service_operations.manage',catalogCategoryCreate:'catalog.services.create',
-   catalogServiceCreate:'catalog.services.create',catalogModelCreate:'catalog.execution_models.manage',
+   catalogModelCreate:'catalog.execution_models.manage',
    allocationManagementForm:'allocation.manage',memberAdd:'members.manage'
  };
  const filters={
@@ -309,7 +309,7 @@ body #app .iso-history time{color:#405c68;font-variant-numeric:tabular-nums}
      }
      return;
    }
-   if(!host||table.matches('.io-records')||table.closest('form')||table.querySelector('input,select,textarea,[colspan],th button'))return;
+   if(!host||host.id==='catalogServiceList'&&host.closest('.lpu24')||table.matches('.io-records')||table.closest('form')||table.querySelector('input,select,textarea,[colspan],th button'))return;
    const [head,...rows]=table.rows;
    if(!head?.querySelector('th')||(!rows.length&&!table.dataset.emptyMessage)||rows.some(r=>r.cells.length!==head.cells.length))return;
    table.classList.add('io-records');
