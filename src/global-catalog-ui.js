@@ -1,5 +1,5 @@
 // Mounted inside the authenticated standards page. Only persisted data comes from the RPC.
-export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,standardPhaseTabs,standardFamilies,standardIcon,standardOverview}) {
+export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,standardPhaseTabs,standardFamilies,standardIcon,standardOverview,mountStandardsTree,standardsBreadcrumb,resizeStandardsPanels}) {
   const box=document.createElement('div');
   box.id='gi-catalog';
   (root.querySelector('p.muted')||root.querySelector('h1')).after(box);
@@ -191,7 +191,7 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
   function selection(){
     const params=new URLSearchParams(window.location.search);
     const uuid=value=>/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(value||'')?value:null;
-    return [uuid(params.get('modelo')),uuid(params.get('edicao')),uuid(params.get('item')),params.get('visao')==='previa'?'previa':null];
+    return [uuid(params.get('modelo')),uuid(params.get('edicao')),(params.get('item')?.startsWith('resource:')&&uuid(params.get('item').slice(9))?params.get('item'):uuid(params.get('item'))),params.get('visao')==='previa'?'previa':null];
   }
   function mode(global){
     root.classList.toggle('gi-global',global);
@@ -274,7 +274,7 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
       record=result;version=result.versions.find(x=>x.id===selected)||result.versions[0];
       context={model:id,edition:version?.id,lock:version?.lock_number};
       rows=record.nodes.filter(x=>x.edition===version?.id);
-      selectedNode=rows.some(node=>node.id===focusNode)?focusNode:undefined;
+      selectedNode=rows.some(node=>node.id===focusNode)||(record.assets||[]).some(asset=>asset.edition===version?.id&&'resource:'+asset.id===focusNode)?focusNode:undefined;
       if(view==='previa'&&version){renderPreview();return}
       render();
       if(view==='historico'){find('#gi-history').open=true;find('#gi-history summary').focus();return}
@@ -284,7 +284,7 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
           for(let ancestor=detail;ancestor&&ancestor!==panel;ancestor=ancestor.parentElement){
             if(ancestor.tagName==='DETAILS')ancestor.open=true;
           }
-          detail.querySelector('button')?.focus();
+          detail.querySelector('[data-tree-select]')?.focus();
         }
       }
     }catch(e){
@@ -369,13 +369,20 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
       tabs.auditoria=['Auditoria',materialGroup('Processos e roteiros',['process','interview_question','audit_question'])+
         materialGroup('Biblioteca de evidências',['objective_evidence'])+
         materialGroup('Banco de não conformidades',['nonconformity'])];
+      const questionAssets=materials.filter(asset=>asset.kind==='question');
+      const linkedQuestions=n.kind.endsWith('requirement')?'<section><h4>Questões vinculadas</h4>'+
+        (questionAssets.length?questionAssets.map(asset=>'<div class="norm-question"><strong>'+esc(asset.title)+'</strong>'+
+          (asset.instructions?'<p>'+esc(asset.instructions)+'</p>':'')+
+          '<button type="button" data-norm-locate="resource:'+esc(asset.id)+'">Ver questão</button></div>').join(''):'<p class="muted">Nenhuma questão vinculada.</p>')+
+        (draft?btn('asset','Nova questão','question:'+n.id,'tertiary'):'')+'</section><h4>Configuração do requisito</h4>':'';
+      if(tabs.geral&&linkedQuestions)tabs.geral[1]=linkedQuestions+tabs.geral[1];
       if(!tabs[detailTab])detailTab='geral';
       const contextualActions=(next?btn(next,'Adicionar '+types[next].toLowerCase(),n.id,'tertiary'):'')+
         (n.kind==='phase'?btn('requirement','Adicionar item da fase',n.id,'tertiary'):'')+
         (['phase','requirement'].includes(n.kind)?btn('rite','Adicionar rito',n.id,'tertiary'):'')+
         (n.kind==='clause'?btn('clause','Adicionar subcláusula',n.id,'tertiary'):'')+
         (n.kind==='phase'&&normalize(n.title)==='auditoria externa'?btn('audit_stages',actions.audit_stages,n.id,'tertiary'):'');
-      return `<div class="gi-context-head"><div><small>${esc(types[n.kind])} · ${esc(n.position)}${n.enabled?'':' · Inativo'}</small><h3>${esc(n.title)}</h3></div>
+      return `<div class="gi-context-head"><div><h3>${esc(n.title)}</h3><div class="norm-tags">${n.reference_code?'<span>'+esc(n.reference_code)+'</span>':''}<span>${esc(types[n.kind])} · ${esc(n.position)}</span><span>${n.enabled?'Ativo':'Inativo'}</span></div></div>
         ${draft?'<div class="gi-actions">'+btn('edit','Editar',n.id,'primary')+(contextualActions?'<details class="gi-menu"><summary aria-label="Ações do elemento">⋯</summary><div>'+contextualActions+'</div></details>':'')+'</div>':''}</div>
         ${'<div class="gi-tabs" role="group" aria-label="Detalhes do item">'+Object.entries(tabs).map(([key,[name]])=>
           '<button type="button" class="secondary" data-detail-tab="'+key+'" aria-pressed="'+(detailTab===key)+'">'+name+'</button>').join('')+'</div>'}
@@ -413,7 +420,7 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
     const mark=node=>{valid.add(node.id);for(const child of children.get(node.id)||[])mark(child)};
     roots.forEach(mark);
     const unplaced=rows.filter(node=>!valid.has(node.id));
-    const active=byId.get(selectedNode)||roots[0]||unplaced[0];
+    const active=byId.get(selectedNode)||byId.get((record.assets||[]).find(asset=>asset.edition===v?.id&&'resource:'+asset.id===selectedNode)?.requirement)||roots[0]||unplaced[0];
     const descendants=node=>[node,...(children.get(node.id)||[]).flatMap(descendants)];
     const phaseGroups=standardPhaseGroups(roots);
     for(const group of phaseGroups)group.content=group.phases.flatMap(descendants).filter(node=>node.kind.endsWith('requirement')||node.kind==='rite').length;
@@ -448,6 +455,7 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
         <aside class="gi-outline"><div class="gi-outline-head"><h3>Estrutura da jornada</h3><details class="gi-menu"><summary aria-label="Ações da estrutura">⋯</summary><div><button type="button" class="secondary" data-gi-expand>Expandir tudo</button><button type="button" class="secondary" data-gi-collapse>Recolher tudo</button>${draft?btn('phase','Adicionar fase'):''}</div></details></div>
         <div class="gi-tree-tools"><label>Buscar na estrutura<input type="search" id="gi-term" placeholder="Título, descrição ou referência"></label><label>Tipo<select id="gi-kind"><option value="">Todos</option>${options(types,'')}</select></label></div>
         <div role="navigation" class="gi-tree-navigation" aria-label="Fases, cláusulas e requisitos"></div></aside>
+        <div data-tree-divider role="separator" tabindex="0" aria-label="Largura da árvore" aria-orientation="vertical" aria-valuemin="26" aria-valuemax="55"></div>
         <div class="gi-context" tabindex="-1"></div>
       </section>
       <div class="gi-editor-meta">
@@ -458,53 +466,61 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
       </div>`;
     const outline=find('.gi-tree-navigation'),pane=find('.gi-context'),term=find('#gi-term'),kind=find('#gi-kind');
     for(const node of ancestry(active).slice(0,-1))expanded.add(node.id);
-    const pick=node=>'<button type="button" class="secondary" data-gi-select="'+esc(node.id)+'" aria-current="'+(node.id===selectedNode)+'">'+
-      standardIcon(node.kind)+'<span>'+esc(node.title+(node.enabled?'':' · Inativo'))+'</span>'+
-      ((children.get(node.id)||[]).length?'<small>'+children.get(node.id).length+'</small>':'')+'</button>';
-    const contextual=node=>{
-      selectedNode=node?.id;
-      if(node&&groupOf(node)>=0)picksByPhase.set(groupOf(node),node.id);
-      address(s.id,v?.id,selectedNode);
-      pane.innerHTML=node?'<div role="navigation" class="gi-breadcrumb" aria-label="Caminho do item">'+ancestry(node).map(entry=>'<span>'+esc(entry.title)+'</span>').join('<span aria-hidden="true">›</span>')+'</div>'+nodeDetail(node)+overview(node):'<h3>Nenhuma fase neste grupo</h3><p>Escolha uma etapa com fases cadastradas ou busque na estrutura.</p>';
-    };
     const phaseNav=find('[data-gi-phases]');
     const renderPhases=()=>{phaseNav.innerHTML=standardPhaseTabs(phaseGroups,phaseIndex,esc,standardIcon)};
+    const linked=new Map(),resources=new Map();
+    for(const asset of assets.filter(item=>['question','document','task'].includes(item.kind))){
+      const leaf={...asset,id:'resource:'+asset.id,assetId:asset.id,parent:asset.requirement};
+      linked.set(leaf.id,leaf);
+      const siblings=resources.get(asset.requirement)||[];
+      siblings.push(leaf);resources.set(asset.requirement,siblings);
+    }
+    const getChildren=node=>[...(children.get(node.id)||[]),...(resources.get(node.id)||[])];
+    const pathOf=node=>linked.has(node.id)?[...ancestry(byId.get(node.parent)),node]:ancestry(node);
+    const contextual=node=>{
+      selectedNode=node?.id;
+      const path=node?pathOf(node):[];
+      if(node&&groupOf(path[0])>=0)picksByPhase.set(groupOf(path[0]),node.id);
+      address(s.id,v?.id,selectedNode);
+      pane.innerHTML=standardsBreadcrumb(path,esc)+(node?
+        (linked.has(node.id)?'<h3>'+esc(node.title)+'</h3><p class="muted">'+esc(assetLabels[node.kind])+'</p>'+
+          (node.instructions?'<p>'+esc(node.instructions)+'</p>':'')+
+          (draft?btn('asset','Editar '+assetLabels[node.kind].toLowerCase(),node.kind+':'+node.parent+':'+node.assetId,'primary'):''):
+          nodeDetail(node)+overview(node)):
+        '<h3>Visão da jornada</h3><ul class="norm-related">'+roots.map(phase=>'<li>'+btn('locate',phase.title,phase.id)+'</li>').join('')+'</ul>');
+    };
+    const selectNode=(id)=>{
+      if(form!==modalForm&&!cancel())return;
+      const node=byId.get(id)||linked.get(id);
+      if(node){
+        const path=pathOf(node),next=groupOf(path[0]);
+        if(next>=0&&next!==phaseIndex){phaseIndex=next;renderPhases()}
+        for(const entry of path.slice(0,-1))expanded.add(entry.id);
+      }
+      detailTab='geral';
+      term.value=kind.value='';
+      treeFilter={term:'',kind:''};
+      contextual(node);search();pane.focus({preventScroll:true});
+      if(matchMedia('(max-width: 760px)').matches)pane.scrollIntoView({block:'nearest'});
+    };
     const search=()=>{
       const query=normalize(term.value),filtering=Boolean(query||kind.value);
-      const matches=node=>(!kind.value||kind.value===node.kind)&&normalize([node.title,node.reference_code,node.summary,node.note,node.source,node.evidence,node.responsible].join(' ')).includes(query);
-      const branch=(node,depth=0)=>{
-        const nested=(children.get(node.id)||[]).map(child=>branch(child,depth+1)).join('');
-        if(filtering&&!nested&&!matches(node))return '';
-        return '<li data-gi-node="'+esc(node.id)+'" style="--indent:'+Math.min(depth,6)*11+'px">'+(nested?
-          '<div class="gi-branch">'+pick(node)+'<details data-branch="'+esc(node.id)+'" '+(filtering||expanded.has(node.id)?'open':'')+'><summary aria-label="'+esc('Expandir ou recolher '+node.title)+'"></summary><ul>'+nested+'</ul></details></div>':pick(node))+'</li>';
-      };
-      const tree=(filtering?roots:phaseGroups[phaseIndex].phases).map(node=>branch(node)).join('');
-      const detached=unplaced.filter(matches).map(node=>'<li>'+pick(node)+'</li>').join('');
-      outline.innerHTML=(tree?'<ul>'+tree+'</ul>':'')+(detached?'<details class="gi-unplaced" open><summary>A organizar · '+unplaced.length+'</summary><p>Itens sem caminho válido até uma fase.</p><ul>'+detached+'</ul></details>':'')+
-        (!tree&&!detached?'<p class="muted">'+(filtering?'Nenhum item encontrado.':'A estrutura ainda está vazia.')+'</p>':'');
-      outline.querySelectorAll('[data-branch]').forEach(el=>{el.ontoggle=()=>{if(!filtering){if(el.open)expanded.add(el.dataset.branch);else expanded.delete(el.dataset.branch)}}});
-    };
-    outline.onclick=e=>{
-      const button=e.target.closest('[data-gi-select]');
-      if(!button)return;
-      if(form!==modalForm&&!cancel())return;
-      detailTab='geral';
-      const node=byId.get(button.dataset.giSelect);
-      const group=groupOf(node);
-      if(group>=0&&group!==phaseIndex){phaseIndex=group;renderPhases()}
-      contextual(node);
-      for(const other of outline.querySelectorAll('[data-gi-select]'))other.setAttribute('aria-current',String(other===button));
-      pane.focus();
-      if(matchMedia('(max-width: 760px)').matches)pane.scrollIntoView({block:'start'});
+      const matches=node=>(!kind.value||kind.value===node.kind)&&normalize([node.title,node.reference_code,node.summary,node.note,node.source,node.instructions].join(' ')).includes(query);
+      const detached=unplaced.length?[{id:'unplaced',title:'A organizar',kind:'clause'}]:[];
+      mountStandardsTree(outline,{
+        roots:[...(filtering?roots:phaseGroups[phaseIndex].phases),...detached],
+        getChildren:node=>node.id==='unplaced'?unplaced:getChildren(node),match:filtering?matches:null,
+        expanded,selected:selectedNode,esc,icon:standardIcon,onSelect:id=>id!=='unplaced'&&selectNode(id),
+        empty:filtering?'Nenhum item encontrado.':'Nenhuma fase cadastrada neste grupo.'
+      });
     };
     pane.addEventListener('click',event=>{
-      const button=event.target.closest('[data-norm-locate]');
-      if(!button||(form!==modalForm&&!cancel()))return;
-      const node=byId.get(button.dataset.normLocate);
-      if(!node)return;
-      for(const entry of ancestry(node).slice(0,-1))expanded.add(entry.id);
-      detailTab='geral';contextual(node);search();pane.focus();
+      const button=event.target.closest('[data-tree-crumb],[data-norm-locate],[data-do=locate]');
+      if(!button)return;
+      if(button.matches('[data-do=locate]'))event.stopPropagation();
+      selectNode(button.dataset.treeCrumb??button.dataset.normLocate??button.dataset.value);
     });
+    resizeStandardsPanels(find('#gi-tree'),find('[data-tree-divider]'));
     find('[data-norm-toggle]').onclick=event=>{
       const button=event.currentTarget;
       const collapsed=find('#gi-tree').classList.toggle('norm-outline-closed');
@@ -524,7 +540,7 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
       phaseNav.querySelector('[aria-pressed=true]').focus();
     };
     for(const [selector,open] of [['[data-gi-expand]',true],['[data-gi-collapse]',false]]){
-      find(selector).onclick=()=>{for(const el of outline.querySelectorAll('[data-branch]'))el.open=open};
+      find(selector).onclick=()=>{if(open){for(const root of phaseGroups[phaseIndex].phases)for(const node of descendants(root))expanded.add(node.id);expanded.add('unplaced')}else expanded.clear();term.value=kind.value='';treeFilter={term:'',kind:''};search()};
     }
     renderPhases();
     term.value=treeFilter.term;
@@ -533,7 +549,9 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
       treeFilter={term:term.value,kind:kind.value};
       search();
     };
-    contextual(active);
+    const initial=linked.get(selectedNode)||active;
+    if(initial)for(const entry of pathOf(initial).slice(0,-1))expanded.add(entry.id);
+    contextual(initial);
     search();
     if(v)find('#gi-version').onchange=e=>{const other=e.target.value;e.target.value=v.id;load(s.id,other,selectedNode)};
     panel.querySelector('h2').focus();
@@ -924,7 +942,7 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
       busy=false;if(form===modalForm)dialog.close();else restoreInline();
       if(request.op==='adopt'){await refresh();msg.textContent='Modelo disponível na empresa.';return}
       const operation=request.op;
-      await load(operation==='remove'?null:result.id,result.edition,result.node||(operation==='asset'?data.parent:data.id||data.parent)||selectedNode);
+      await load(operation==='remove'?null:result.id,result.edition,result.node||(operation==='asset'&&selectedNode?.startsWith('resource:')&&data.id?'resource:'+data.id:operation==='asset'?data.parent:data.id||data.parent)||selectedNode);
       if(!msg.textContent){
         msg.className='gi-message notice success';
         msg.textContent=operation==='import_file'?(result.existing?'Este arquivo já foi importado nesta edição.':result.added+' requisitos adicionados ao rascunho.'):'Alteração salva.';

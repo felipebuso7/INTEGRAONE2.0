@@ -62,6 +62,12 @@ O incremento adiciona diagnóstico agregado do legado, indicadores centrais e a 
 - A edição contextual apresenta prévia de coleta conforme o enunciado, a orientação e os campos configurados. Campos de texto e anexo podem coexistir no requisito usando os mesmos endpoints versionados. Nenhuma migration integra este release.
 - O ensaio Chromium com PostgreSQL descartável verificou criação, edição, reordenação, recarga, prévia combinada, pesquisa em 250 requisitos e proteção editorial. A verificação do domínio publicado abrange navegação autenticada, console, rede, leitura e responsividade.
 
+## Hotfix · Árvore e navegação do Banco de Normas
+
+- A renderização aninhava listas dentro de elementos expansíveis, aplicando recuo e regras de largura a cada nível. A árvore compartilhada agora monta somente as linhas visíveis, em uma lista plana, com recuo limitado, título integral acessível e contadores alinhados.
+- Breadcrumbs selecionam o ancestral e sincronizam fase, árvore e painel. A busca revela o caminho do resultado. Questões, atividades e documentos vinculados têm navegação contextual. O divisor ajusta a largura por ponteiro ou teclado.
+- Validação em Chromium com norma de 250 requisitos, navegação por teclado, expansão simultânea, recarga e resoluções de 390 a 1920 px. O hotfix utiliza as APIs existentes e não requer migration.
+
 ## Etapa 2.4 · Catálogo e LPU
 
 - Catálogo com indicadores, filtros combináveis, paginação, exportação CSV e ações contextuais. A unidade acompanha o código e os valores monetários têm leitura própria.

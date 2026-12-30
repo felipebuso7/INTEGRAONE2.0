@@ -1,3 +1,4 @@
+import { mountStandardsTree, standardsBreadcrumb, resizeStandardsPanels } from './standards-tree.js';
 import { mountGlobalCatalog } from './global-catalog-ui.js';
 import { standardFamilies, standardPhaseGroups, standardPhaseTabs, standardIcon, standardOverview, standardWorkspaceStyles } from './standards-workspace.js';
 export const standardsPage = `<script>(()=>{
@@ -11,12 +12,15 @@ const standardPhaseGroups=(${standardPhaseGroups.toString()});
 const standardPhaseTabs=(${standardPhaseTabs.toString()});
 const standardIcon=(${standardIcon.toString()});
 const standardOverview=(${standardOverview.toString()});
+const mountStandardsTree=(${mountStandardsTree.toString()});
+const standardsBreadcrumb=(${standardsBreadcrumb.toString()});
+const resizeStandardsPanels=(${resizeStandardsPanels.toString()});
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const typeLabel={phases:'Fase',clauses:'Cláusula',requirements:'Requisito',items:'Item',tasks:'Tarefa padrão',documents:'Documento esperado'};
 const childForms={phases:{label:'fase',endpoint:'phases',fields:'<input name="name" placeholder="Nome da fase" required>'},clauses:{label:'cláusula',endpoint:'clauses',fields:'<input name="title" placeholder="Título da cláusula" required><input name="code" placeholder="Código">'},requirements:{label:'requisito',endpoint:'requirements',fields:'<input name="title" placeholder="Título do requisito" required><input name="code" placeholder="Código">'},items:{label:'item',endpoint:'items',fields:'<input name="title" placeholder="Título do item" required><input name="code" placeholder="Código">'},tasks:{label:'tarefa padrão',endpoint:'tasks',fields:'<input name="title" placeholder="Título da tarefa" required>'},documents:{label:'documento esperado',endpoint:'documents',fields:'<input name="title" placeholder="Título do documento" required>'}};
 const feedback=document.createElement('p');feedback.setAttribute('role','status');
 q('#standards>p').after(feedback);
-const globalCatalog=(${mountGlobalCatalog.toString()})({root:q('#standards'),api:(...args)=>api(...args),esc,refresh:list,standardFamilies,standardPhaseGroups,standardPhaseTabs,standardIcon,standardOverview});
+const globalCatalog=(${mountGlobalCatalog.toString()})({root:q('#standards'),api:(...args)=>api(...args),esc,refresh:list,standardFamilies,standardPhaseGroups,standardPhaseTabs,standardIcon,standardOverview,mountStandardsTree,standardsBreadcrumb,resizeStandardsPanels});
 let revision=0, canManageModels=false;async function list(){const ticket=++revision;const listRoot=q('#standardList');if(!listRoot)return;listRoot.innerHTML='<p class="loading">Carregando normas…</p>';try{const p=new URLSearchParams();const search=q('#standardSearch')||q('#standard-search');if(search?.value)p.set('search',search.value);const b=await api('/api/standards?'+p);if(ticket!==revision)return;canManageModels=b.canManage===true;if(!search?.value)void globalCatalog.access(b.canManage);const standardLink=s=>'<button type="button" class="secondary" data-standard-open="'+esc(s.id)+'">'+esc(s.name)+'</button>';
 const groups=standardFamilies(b.standards);
 listRoot.innerHTML=groups.length?'<ul class="norm-legacy-list">'+groups.map(({family,models})=>{
@@ -40,7 +44,7 @@ function localWorkspace(detail,s,editable,bind){
   const state=localState,groups=standardPhaseGroups(s.phases||[]),nodes=new Map();
   const indexNode=(node,type,path)=>{
     const key=type+':'+node.id,title=node.title||node.name;
-    const entry={node,type,key,title,path,children:[]};
+    const entry={node,type,key,id:key,title,path,kind:({phases:'phase',clauses:'clause',items:'question',tasks:'task',documents:'document'})[type]||'requirement',children:[]};
     nodes.set(key,entry);
     entry.children=(childTypes[type]||[]).flatMap(child=>(node[child]||[]).map(item=>indexNode(item,child,[...path,entry])));
     return entry;
@@ -54,26 +58,19 @@ function localWorkspace(detail,s,editable,bind){
   const draw=()=>{
     tabs.innerHTML=standardPhaseTabs(byPhase,state.phase,esc,standardIcon);
     const query=normalize(state.term.trim());
-    const branch=(entry,depth=0)=>{
-      const {key,node,title,type}=entry,children=entry.children.map(child=>branch(child,depth+1)).join('');
-      if(query&&!children&&!normalize([title,node.code,node.description].join(' ')).includes(query))return '';
-      const pick='<button type="button" class="secondary" aria-current="'+(state.selected===key)+'" data-standard-pick="'+esc(key)+'">'+
-        standardIcon(({phases:'phase',clauses:'clause',items:'question'})[type]||'requirement')+'<span>'+(node.code&&node.code!==title?esc(node.code)+' · ':'')+esc(title)+'</span>'+(entry.children.length?'<small>'+entry.children.length+'</small>':'')+'</button>';
-      return '<li style="--indent:'+Math.min(depth,6)*11+'px">'+(children?'<div class="standard-branch">'+pick+'<details data-local-branch="'+esc(key)+'" '+(query||state.expanded.has(key)?'open':'')+'><summary aria-label="'+esc('Expandir ou recolher '+title)+'"></summary><ul>'+children+'</ul></details></div>':pick)+'</li>';
-    };
-    const html=(query?roots.flat():roots[state.phase]).map(entry=>branch(entry)).join('');
-    tree.innerHTML=html?'<ul>'+html+'</ul>':'<p class="muted">'+(query?'Nenhum elemento encontrado.':'Nenhuma fase neste grupo.')+'</p>';
-    tree.querySelectorAll('[data-local-branch]').forEach(branch=>{branch.ontoggle=()=>{
-      if(query)return;
-      if(branch.open)state.expanded.add(branch.dataset.localBranch);
-      else state.expanded.delete(branch.dataset.localBranch);
-    }});
+    mountStandardsTree(tree,{
+      roots:query?roots.flat():roots[state.phase],getChildren:entry=>entry.children,
+      match:query?entry=>normalize([entry.title,entry.node.code,entry.node.description].join(' ')).includes(query):null,
+      expanded:state.expanded,selected:state.selected,esc,icon:standardIcon,
+      onSelect:id=>{if(discard()){state.term=search.value='';select(nodes.get(id),true);draw()}},
+      empty:query?'Nenhum elemento encontrado.':'Nenhuma fase neste grupo.'
+    });
   };
   editor.addEventListener('click',event=>{if(event.target.closest('[data-local-cancel]')&&discard()){editor.replaceChildren();pane.querySelector('[data-node-edit]')?.focus()}});
   const select=(entry,focus=false)=>{
     state.selected=entry?.key||'';
     editor.replaceChildren();
-    if(!entry){pane.innerHTML='<h3>Estrutura da norma</h3><p>Escolha uma fase com elementos ou busque na estrutura.</p>';return}
+    if(!entry){pane.innerHTML=standardsBreadcrumb([],esc)+'<h3>Visão da jornada</h3>'+standardOverview({groups:roots.flat().length,questions:[...nodes.values()].filter(item=>item.type==='items').length,documents:[...nodes.values()].filter(item=>item.type==='documents').length},roots.flat().map(item=>({id:item.key,title:item.title,icon:standardIcon(item.kind),count:item.children.length})),esc);return}
     const {node,type,key,title,path}=entry;
     state.phase=roots.findIndex(group=>group.includes(path[0]||entry));
     state.picks.set(state.phase,key);
@@ -82,12 +79,12 @@ function localWorkspace(detail,s,editable,bind){
       (type==='requirements'?'<button type="button" class="secondary" data-add-rite="'+esc(node.id)+'">Adicionar rito</button>':'')+
       (type==='items'?'<button type="button" class="secondary" data-node-add-document="'+esc(node.id)+'">Adicionar documento</button><button type="button" class="secondary" data-node-duplicate="'+esc(node.id)+'">Duplicar</button>':'')+
       (node.status==='archived'?'':'<button type="button" class="text-action danger-text" data-node-delete="'+esc(key)+'" data-node-label="'+esc(title)+'">Excluir</button>');
-    pane.innerHTML='<div class="muted" role="navigation" aria-label="Caminho do elemento">'+[...path,entry].map(item=>esc(item.title)).join(' › ')+'</div>'+
-      '<h3 tabindex="-1">'+esc(title)+'</h3><p class="muted">'+typeLabel[type]+' · '+esc(({inactive:'Inativo',archived:'Arquivado'})[node.status]||'Ativo')+'</p>'+
+    pane.innerHTML=standardsBreadcrumb([...path,entry],esc)+
+      '<h3 tabindex="-1">'+esc(title)+'</h3><p class="muted">'+(node.code?esc(node.code)+' · ':'')+typeLabel[type]+' · '+esc(({inactive:'Inativo',archived:'Arquivado'})[node.status]||'Ativo')+'</p>'+
       (node.description?'<p>'+esc(node.description)+'</p>':'')+
       (editable?'<div class="standard-node-actions"><button type="button" data-node-edit="'+esc(key)+'" data-node-title="'+esc(title)+'" data-node-order="'+esc(node.sort_order||1)+'" data-node-status="'+esc(node.status||'active')+'">Editar</button>'+
       (extra?'<details class="standard-more"><summary aria-label="Ações do elemento">⋯</summary>'+extra+'</details>':'')+'</div>':'');
-    if(['phases','clauses'].includes(type)){
+    if(['phases','clauses','requirements','items'].includes(type)){
       const elements=entry.children.flatMap(function walk(item){return [item,...item.children.flatMap(walk)]});
       pane.insertAdjacentHTML('beforeend',standardOverview({groups:elements.filter(item=>item.type==='clauses').length,questions:elements.filter(item=>item.type==='items').length,documents:elements.filter(item=>item.type==='documents').length},entry.children.map(child=>({id:child.key,title:child.title,icon:standardIcon(child.type==='clauses'?'clause':'requirement'),count:child.children.length})),esc));
     }
@@ -96,14 +93,10 @@ function localWorkspace(detail,s,editable,bind){
   };
   search.value=state.term;
   search.oninput=()=>{state.term=search.value;draw()};
-  pane.addEventListener('click',event=>{const button=event.target.closest('[data-norm-locate]');if(button&&discard()){select(nodes.get(button.dataset.normLocate),true);draw()}});
+  pane.addEventListener('click',event=>{const button=event.target.closest('[data-norm-locate],[data-tree-crumb]');if(button&&discard()){state.term=search.value='';select(nodes.get(button.dataset.normLocate??button.dataset.treeCrumb),true);draw()}});
   const toggle=q('[data-local-toggle]');
   toggle.onclick=()=>{const closed=detail.querySelector('.standard-workspace').classList.toggle('norm-outline-closed');toggle.setAttribute('aria-expanded',String(!closed));toggle.textContent=closed?'Mostrar estrutura':'Recolher estrutura'};
-  tree.onclick=event=>{
-    const button=event.target.closest('[data-standard-pick]');
-    if(!button||!discard())return;
-    select(nodes.get(button.dataset.standardPick),true);draw();
-  };
+  resizeStandardsPanels(detail.querySelector('.standard-workspace'),detail.querySelector('[data-tree-divider]'));
   tabs.onclick=event=>{
     const button=event.target.closest('[data-standard-phase]');
     if(!button||!discard())return;
@@ -113,7 +106,7 @@ function localWorkspace(detail,s,editable,bind){
     tabs.querySelector('[aria-pressed=true]').focus();
   };
   for(const [selector,open] of [['[data-local-expand]',true],['[data-local-collapse]',false]]){
-    detail.querySelector(selector).onclick=()=>tree.querySelectorAll('details').forEach(branch=>{branch.open=open});
+    detail.querySelector(selector).onclick=()=>{if(open){for(const entry of nodes.values())if(entry.children.length)state.expanded.add(entry.key)}else state.expanded.clear();state.term=search.value='';draw()};
   }
   select(nodes.get(state.selected)||roots[state.phase][0]);draw();
 }
@@ -130,7 +123,7 @@ back.hidden=false;back.onclick=()=>{
  for(const form of detail.querySelectorAll('form'))if(!window.ioForms.discard(form))return;
  detail.hidden=true;back.hidden=true;if(listCard)listCard.hidden=false;qa('[data-standard-open]').find(el=>el.dataset.standardOpen===id)?.focus()};
 detail.tabIndex=-1;
-requestAnimationFrame(()=>{detail.focus();detail.scrollIntoView({block:'start'})});q('#standardDetail').innerHTML='<h2>'+esc(s.code)+' — '+esc(s.name)+'</h2><p>'+esc(s.description||'Sem descrição.')+'</p><p class="muted">Versão '+esc(s.version)+' · '+esc(s.status==='active'?'Ativa':s.status==='inactive'?'Inativa':s.status||'—')+' · '+esc(s.scope!=='tenant'?'Consulta do modelo':'Modelo normativo')+'</p>'+(editable?'<form id="standardMetaEdit" class="form-grid"><h3>Metadados do modelo</h3><input name="code" value="'+esc(s.code)+'" required><input name="name" value="'+esc(s.name)+'" required><input name="version" type="number" min="1" value="'+esc(s.version||1)+'" required><select name="status"><option value="active" '+(s.status==='active'?'selected':'')+'>Ativa</option><option value="inactive" '+(s.status==='inactive'?'selected':'')+'>Inativa</option></select><input name="validFrom" type="date" value="'+esc(s.valid_from||'')+'"><textarea name="description" placeholder="Descrição">'+esc(s.description||'')+'</textarea><button type="submit">Salvar metadados e criar nova versão</button></form><p id="standardMetaMessage" class="notice"></p><form id="phaseCreate"><h3>Adicionar fase</h3><label>Nome da fase<input name="name" required></label><button>Adicionar fase</button></form><p id="phaseMessage" class="notice"></p>':'')+'<div data-local-phases></div><button type="button" class="secondary" data-local-toggle aria-expanded="true" aria-controls="standard-workspace">Recolher estrutura</button><div id="standard-workspace" class="standard-workspace"><aside class="standard-outline" aria-label="Estrutura hierárquica da norma"><details class="standard-more"><summary>Ações da estrutura</summary><button type="button" class="secondary" data-local-expand>Expandir tudo</button> <button type="button" class="secondary" data-local-collapse>Recolher tudo</button></details><label>Buscar na estrutura<input type="search" data-local-search placeholder="Nome, código ou descrição"></label><nav aria-label="Elementos desta fase" data-local-tree></nav></aside><div class="standard-context"><div data-local-selected></div><div id="nodeEditor"></div></div></div>'+(editable?'<button class="danger" id="standardArchive">Arquivar norma</button>':'');
+requestAnimationFrame(()=>{detail.focus();detail.scrollIntoView({block:'start'})});q('#standardDetail').innerHTML='<h2>'+esc(s.code)+' — '+esc(s.name)+'</h2><p>'+esc(s.description||'Sem descrição.')+'</p><p class="muted">Versão '+esc(s.version)+' · '+esc(s.status==='active'?'Ativa':s.status==='inactive'?'Inativa':s.status||'—')+' · '+esc(s.scope!=='tenant'?'Consulta do modelo':'Modelo normativo')+'</p>'+(editable?'<form id="standardMetaEdit" class="form-grid"><h3>Metadados do modelo</h3><input name="code" value="'+esc(s.code)+'" required><input name="name" value="'+esc(s.name)+'" required><input name="version" type="number" min="1" value="'+esc(s.version||1)+'" required><select name="status"><option value="active" '+(s.status==='active'?'selected':'')+'>Ativa</option><option value="inactive" '+(s.status==='inactive'?'selected':'')+'>Inativa</option></select><input name="validFrom" type="date" value="'+esc(s.valid_from||'')+'"><textarea name="description" placeholder="Descrição">'+esc(s.description||'')+'</textarea><button type="submit">Salvar metadados e criar nova versão</button></form><p id="standardMetaMessage" class="notice"></p><form id="phaseCreate"><h3>Adicionar fase</h3><label>Nome da fase<input name="name" required></label><button>Adicionar fase</button></form><p id="phaseMessage" class="notice"></p>':'')+'<div data-local-phases></div><button type="button" class="secondary" data-local-toggle aria-expanded="true" aria-controls="standard-workspace">Recolher estrutura</button><div id="standard-workspace" class="standard-workspace"><aside class="standard-outline" aria-label="Estrutura hierárquica da norma"><details class="standard-more"><summary>Ações da estrutura</summary><button type="button" class="secondary" data-local-expand>Expandir tudo</button> <button type="button" class="secondary" data-local-collapse>Recolher tudo</button></details><label>Buscar na estrutura<input type="search" data-local-search placeholder="Nome, código ou descrição"></label><div role="navigation" aria-label="Elementos desta fase" data-local-tree></div></aside><div data-tree-divider role="separator" tabindex="0" aria-label="Largura da árvore" aria-orientation="vertical" aria-valuemin="26" aria-valuemax="55"></div><div class="standard-context"><div data-local-selected></div><div id="nodeEditor"></div></div></div>'+(editable?'<button class="danger" id="standardArchive">Arquivar norma</button>':'');
 
 if(editable){
  const controls=document.createElement('details');controls.className='standard-more';controls.innerHTML='<summary>Ações do modelo</summary>';

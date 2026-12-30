@@ -1,5 +1,5 @@
 export function standardIcon(kind) {
-  const paths={phase:'M4 21V4m0 1h13l-3 4 3 4H4',plan:'M4 6h16v14H4zM8 3v6m8-6v6M4 11h16',layers:'m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5m-18 4 9 5 9-5',clause:'M3 7h7l2 2h9v10H3z',requirement:'M6 3h9l4 4v14H6zM9 11h7m-7 4h7',question:'M4 5h16v12H9l-5 4zm5 5h7m-7 3h5',audit:'m4 12 5 5L20 6'};
+  const paths={task:'M4 5h16v15H4zM8 10l2 2 5-5m-7 9h7',document:'M6 3h9l4 4v14H6zM9 11h7m-7 4h7',phase:'M4 21V4m0 1h13l-3 4 3 4H4',plan:'M4 6h16v14H4zM8 3v6m8-6v6M4 11h16',layers:'m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5m-18 4 9 5 9-5',clause:'M3 7h7l2 2h9v10H3z',requirement:'M6 3h9l4 4v14H6zM9 11h7m-7 4h7',question:'M4 5h16v12H9l-5 4zm5 5h7m-7 3h5',audit:'m4 12 5 5L20 6'};
   return '<svg class="norm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(paths[kind]||paths.requirement)+'"/></svg>';
 }
 
@@ -132,4 +132,39 @@ export const standardWorkspaceStyles = `
   #standards #gi-work .io-standard-phases button{min-height:62px;padding:8px}
   #standards #gi-work .io-standard-phases .norm-icon{width:30px;height:30px;box-sizing:border-box}
   #standards #gi-work .norm-related button{background:#f5f9f6!important;border-color:var(--norm-line)!important}
+
+#standards #gi-work .gi-workspace,#standards #standardDetail .standard-workspace{display:grid;grid-template-columns:minmax(0,var(--norm-outline-size,37%)) 7px minmax(0,1fr);min-width:0;align-items:stretch}
+#standards :is(.gi-outline,.standard-outline){display:flex;flex-direction:column;min-width:0;padding:14px;overflow:hidden!important;border:0!important}
+#standards :is(.gi-tree-navigation,[data-local-tree]){position:static!important;min-width:0;width:100%;overflow:auto!important;overscroll-behavior:contain;scrollbar-gutter:stable}
+#standards :is(.gi-context,.standard-context){min-width:0;overflow:auto;overscroll-behavior:contain}
+#standards [data-tree-divider]{cursor:col-resize;touch-action:none;background:#e7efea;border-inline:1px solid #dce7e2}
+#standards [data-tree-divider]:is(:hover,:focus-visible){background:#79a998;outline:2px solid #12624f;outline-offset:-2px}
+#standards .norm-outline-closed [data-tree-divider]{display:none}
+#standards .norm-flat-tree{margin:0!important;padding:0!important;list-style:none;width:100%;min-width:0}
+#standards .norm-flat-tree .norm-tree-row{display:flex;align-items:center;gap:2px;width:100%;min-width:0;padding:0 4px 0 calc(var(--depth)*clamp(8px,1vw,16px));margin:0;box-sizing:border-box;min-height:36px;border:0;border-radius:4px;background:transparent}
+#standards .norm-flat-tree .norm-tree-row[data-current=true]{background:#e5f2ea;box-shadow:inset 3px 0 #12624f}
+#standards .norm-flat-tree .norm-tree-row:hover{background:#eff6f1}
+#standards .norm-flat-tree .norm-tree-row button{min-height:34px!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none;color:#193d34!important;font-weight:500}
+#standards .norm-flat-tree [data-tree-toggle],#standards .norm-tree-spacer{display:grid;place-items:center;flex:0 0 24px;width:24px;padding:0!important;font-size:18px}
+#standards .norm-flat-tree [data-tree-select]{display:flex;align-items:center;gap:8px;flex:1 1 0;min-width:0;text-align:start;padding:4px!important}
+#standards .norm-flat-tree [data-tree-select] small{flex:none;margin-inline-start:auto;color:#526c63}
+#standards .norm-tree-title{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;word-break:normal;overflow-wrap:normal}
+#standards .norm-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:5px;color:#456258;margin-bottom:10px}
+#standards .norm-crumb button{min-height:30px!important;padding:0 2px!important;text-decoration:underline;text-underline-offset:3px;border:0!important;background:transparent!important;color:#12624f!important}
+#standards .norm-tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+#standards .norm-tags span{background:#eaf2ed;padding:3px 7px;border-radius:4px;font-size:.8rem;color:#345449}
+#standards .norm-question{background:#f6faf7;border:1px solid #dce7e2;border-radius:8px;margin:6px 0;padding:12px}
+@media(min-width:761px){#standards :is(.gi-outline,.standard-outline,.gi-context,.standard-context){height:clamp(340px,62dvh,730px);max-height:none}}
+@media(max-width:760px){
+#standards #gi-work .gi-workspace,#standards #standardDetail .standard-workspace{grid-template-columns:minmax(0,1fr)}
+#standards [data-tree-divider]{display:none}
+#standards :is(.gi-outline,.standard-outline){max-height:44dvh}
+#standards :is(.gi-context,.standard-context){overflow:visible;height:auto;max-height:none}
+}
+  #standards #gi-work .gi-tree-navigation .norm-flat-tree > .norm-tree-row,#standards #standardDetail [data-local-tree] .norm-flat-tree > .norm-tree-row{padding-inline-start:calc(var(--depth)*clamp(8px,1vw,16px));padding-inline-end:4px}
+  #standards #gi-work .gi-context .norm-crumb,#standards #standardDetail .norm-crumb{display:flex!important;flex-flow:row wrap!important;align-items:center;padding:0!important;min-height:30px;margin-top:0}
+  #standards #gi-work .gi-context .norm-crumb button{display:inline-flex!important;width:auto!important;min-width:0}
+  #standards #gi-work .gi-editor-tools label{white-space:nowrap;overflow-wrap:normal;flex:none}
+  #standards .norm-flat-tree .norm-tree-row [aria-current=true]{background:transparent!important;box-shadow:none!important;font-weight:700}
+  #standards .norm-flat-tree [data-tree-toggle]:focus-visible,#standards .norm-flat-tree [data-tree-select]:focus-visible{outline:2px solid #12624f;outline-offset:-2px}
 `;
