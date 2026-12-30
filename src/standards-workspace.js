@@ -149,7 +149,21 @@ export const standardWorkspaceStyles = `
 #standards .norm-flat-tree [data-tree-select]{display:flex;align-items:center;gap:8px;flex:1 1 0;min-width:0;text-align:start;padding:4px!important}
 #standards .norm-flat-tree [data-tree-select] small{flex:none;margin-inline-start:auto;color:#526c63}
 #standards .norm-tree-title{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;word-break:normal;overflow-wrap:normal}
-#standards .norm-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:5px;color:#456258;margin-bottom:10px}
+#standards .norm-crumb-wrap{display:flex;align-items:start;gap:8px;position:relative;min-width:0;margin-bottom:10px}
+#standards :is(.gi-context,.standard-context) .norm-crumb{flex:1;min-width:0;padding:0;color:#456258}
+#standards .norm-crumb ol{display:flex;gap:5px;align-items:stretch;min-width:0;list-style:none;padding:0;margin:0}
+#standards .norm-crumb li{display:flex;align-items:center;gap:5px;min-width:0;flex:0 1 auto}
+#standards .norm-crumb li:last-child{flex:1 1 auto}
+#standards .norm-crumb-separator{flex:none}
+#standards .norm-crumb :is(button,[aria-current]){display:block!important;width:auto!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#standards .norm-full-path{flex:none;padding:0;margin:0;border:0}
+#standards .norm-full-path summary{cursor:pointer;min-width:30px;min-height:30px;text-align:center;list-style:none}
+#standards .norm-full-path ol{position:absolute;top:100%;right:0;z-index:3;width:min(320px,100%);box-sizing:border-box;margin:0;padding:12px 12px 12px 32px;background:#fff;border:1px solid #dce7e2;border-radius:6px}
+#standards .norm-full-path button{text-align:start}
+#standards .norm-context-section{border-top:1px solid #dce7e2;padding-block:12px}
+#standards .norm-context-section h4{margin:0}
+#standards .norm-context-section-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+#standards :is(.standard-context,.gi-context) :is(h3,h4,p){word-break:normal;overflow-wrap:break-word}
 #standards .norm-crumb button{min-height:30px!important;padding:0 2px!important;text-decoration:underline;text-underline-offset:3px;border:0!important;background:transparent!important;color:#12624f!important}
 #standards .norm-tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
 #standards .norm-tags span{background:#eaf2ed;padding:3px 7px;border-radius:4px;font-size:.8rem;color:#345449}
@@ -162,8 +176,7 @@ export const standardWorkspaceStyles = `
 #standards :is(.gi-context,.standard-context){overflow:visible;height:auto;max-height:none}
 }
   #standards #gi-work .gi-tree-navigation .norm-flat-tree > .norm-tree-row,#standards #standardDetail [data-local-tree] .norm-flat-tree > .norm-tree-row{padding-inline-start:calc(var(--depth)*clamp(8px,1vw,16px));padding-inline-end:4px}
-  #standards #gi-work .gi-context .norm-crumb,#standards #standardDetail .norm-crumb{display:flex!important;flex-flow:row wrap!important;align-items:center;padding:0!important;min-height:30px;margin-top:0}
-  #standards #gi-work .gi-context .norm-crumb button{display:inline-flex!important;width:auto!important;min-width:0}
+  #standards #gi-work .gi-context .norm-crumb,#standards #standardDetail .norm-crumb{display:block!important;padding:0!important;min-height:30px;margin-top:0}
   #standards #gi-work .gi-editor-tools label{white-space:nowrap;overflow-wrap:normal;flex:none}
   #standards .norm-flat-tree .norm-tree-row [aria-current=true]{background:transparent!important;box-shadow:none!important;font-weight:700}
   #standards .norm-flat-tree [data-tree-toggle]:focus-visible,#standards .norm-flat-tree [data-tree-select]:focus-visible{outline:2px solid #12624f;outline-offset:-2px}

@@ -53,7 +53,7 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
     #gi-work .gi-tree-tools{display:grid;gap:8px;padding:0 12px 12px;border-bottom:1px solid var(--gi-line)}
     #gi-work .gi-tree-navigation{display:block;padding:8px;overflow:auto;flex:1;min-height:0;align-self:stretch}
     #gi-work .gi-context{min-width:0;padding:20px;overflow:auto}
-    #gi-work .gi-context-head{display:flex;flex-wrap:wrap;align-items:start;justify-content:space-between;gap:12px}
+    #gi-work .gi-context-head{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
     #gi-work .gi-context-head h3{margin:0;font-size:1.25rem}
     #gi-work .gi-context-head small{display:block;color:var(--gi-muted)}
     #gi-work .gi-context-head + .gi-tabs{margin-top:16px}
@@ -334,16 +334,19 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
       materialsByNode.set(asset.requirement,grouped);
     }
     const nodeDetail=n=>{
+      const requirement=n.kind.endsWith('requirement');
       const next={phase:v.kind==='award'?'criterion':'clause',clause:'requirement',criterion:'requirement',requirement:'subrequirement'}[n.kind];
       const materials=[...(materialsByNode.get(n.id)||[])].sort((a,b)=>(a.kind==='form_field'?readForm(a).position||a.position:a.position)-(b.kind==='form_field'?readForm(b).position||b.position:b.position));
       const materialGroup=(title,kinds)=>{
         const list=materials.filter(asset=>kinds.includes(asset.kind));
-        return '<div class="gi-materials"><h4>'+title+'</h4>'+
+        const createLabels={question:'Nova questão',document:'Solicitar documento',task:'Nova atividade',evidence:'Nova evidência'};
+        return '<div class="gi-materials norm-context-section"><div class="norm-context-section-head"><h4>'+title+' · '+list.length+'</h4>'+
+          (draft?'<div class="gi-actions">'+kinds.map(kind=>btn('asset',createLabels[kind]||'Adicionar '+assetLabels[kind].toLowerCase(),kind+':'+n.id,'tertiary')).join('')+'</div>':'')+'</div>'+
           (list.length?'<ul>'+list.map(a=>'<li><strong>'+esc(assetLabels[a.kind])+'</strong> · '+esc(a.title)+
             (Object.hasOwn(auditLabels,a.kind)?auditContent(a):a.kind==='form_field'?'<p class="muted">'+esc([formTypes[readForm(a).format||readForm(a).type],readForm(a).enabled===false?'Inativo':'Ativo',readForm(a).visible===false?'Oculto':'Visível'].filter(Boolean).join(' · '))+'</p>':a.instructions?'<p>'+esc(a.instructions)+'</p>':'')+
-            (draft?btn('asset','Editar '+assetLabels[a.kind].toLowerCase(),a.kind+':'+n.id+':'+a.id,'tertiary'):'')+'</li>').join('')+'</ul>':
-            '<p class="muted">Nenhum recurso vinculado.</p>')+
-          (draft?'<div class="gi-actions">'+kinds.map(kind=>btn('asset','Adicionar '+assetLabels[kind].toLowerCase(),kind+':'+n.id,'tertiary')).join('')+'</div>':'')+'</div>';
+            (draft?btn('asset','Editar '+assetLabels[a.kind].toLowerCase(),a.kind+':'+n.id+':'+a.id,'tertiary'):'')+
+            (['question','document','task'].includes(a.kind)?btn('locate','Visualizar','resource:'+a.id,'tertiary'):'')+'</li>').join('')+'</ul>':
+            '<p class="muted">Nenhum registro vinculado.</p>')+'</div>';
       };
       const work=n.kind.endsWith('requirement')||n.kind==='rite';
       const childCount=(children.get(n.id)||[]).length;
@@ -357,33 +360,34 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
       ])+(n.rite_schedule?.anchor?'<p>Próxima ocorrência · '+(n.rite_schedule.anchor==='fixed'?'Calendário fixo':'Após a conclusão')+' · Lembrete '+esc(n.rite_schedule.noticeDays)+' dias antes</p>':'');
       const tabs={
         geral:['Geral',facts([['Referência',n.reference_code],['Obrigatoriedade',work?(n.mandatory?'Obrigatório':'Opcional'):''],['Peso',work?n.progress_weight:'']])+
-          [n.summary,n.interpretation===n.summary?'':n.interpretation,n.note].filter(Boolean).map(value=>'<p>'+esc(value)+'</p>').join('')+
+          [n.interpretation===n.summary?'':n.interpretation,n.note].filter(Boolean).map(value=>'<p>'+esc(value)+'</p>').join('')+
           (n.source?'<details><summary>Fonte e referência</summary><p>'+esc(n.source)+'</p></details>':'')+
           (!work?'<p>'+childCount+(childCount===1?' item vinculado':' itens vinculados')+'</p>':'')]
       };
       if(work){
-        tabs.execucao=[n.kind==='rite'?'Recorrência':'Execução',execution+materialGroup('Recursos de execução',['question','form_field','task'])];
-        tabs.documentos=['Documentos e evidências',facts([['Evidência esperada',n.evidence],['Critério de aceite',n.acceptance]])+materialGroup('Recursos documentais',['document','evidence'])];
+        tabs.execucao=[n.kind==='rite'?'Recorrência':'Execução',execution+materialGroup('Campos de formulário',['form_field'])];
+        tabs.documentos=['Documentos e evidências',facts([['Evidência esperada',n.evidence],['Critério de aceite',n.acceptance]])];
+        if(!requirement){
+          tabs.execucao[1]+=materialGroup('Recursos de execução',['question','task']);
+          tabs.documentos[1]+=materialGroup('Recursos documentais',['document','evidence']);
+        }
         tabs.responsaveis=['Responsabilidades',facts([['Papel responsável',n.responsible||'A definir'],['Papel aprovador',n.approver||'A definir']])];
       }
       tabs.auditoria=['Auditoria',materialGroup('Processos e roteiros',['process','interview_question','audit_question'])+
         materialGroup('Biblioteca de evidências',['objective_evidence'])+
         materialGroup('Banco de não conformidades',['nonconformity'])];
-      const questionAssets=materials.filter(asset=>asset.kind==='question');
-      const linkedQuestions=n.kind.endsWith('requirement')?'<section><h4>Questões vinculadas</h4>'+
-        (questionAssets.length?questionAssets.map(asset=>'<div class="norm-question"><strong>'+esc(asset.title)+'</strong>'+
-          (asset.instructions?'<p>'+esc(asset.instructions)+'</p>':'')+
-          '<button type="button" data-norm-locate="resource:'+esc(asset.id)+'">Ver questão</button></div>').join(''):'<p class="muted">Nenhuma questão vinculada.</p>')+
-        (draft?btn('asset','Nova questão','question:'+n.id,'tertiary'):'')+'</section><h4>Configuração do requisito</h4>':'';
-      if(tabs.geral&&linkedQuestions)tabs.geral[1]=linkedQuestions+tabs.geral[1];
+      if(requirement)tabs.geral[1]=materialGroup('Questões cadastradas',['question'])+
+        materialGroup('Documentos solicitados',['document'])+materialGroup('Atividades',['task'])+
+        materialGroup('Evidências',['evidence'])+tabs.geral[1];
       if(!tabs[detailTab])detailTab='geral';
-      const contextualActions=(next?btn(next,'Adicionar '+types[next].toLowerCase(),n.id,'tertiary'):'')+
-        (n.kind==='phase'?btn('requirement','Adicionar item da fase',n.id,'tertiary'):'')+
+      const contextualActions=(next?btn(next,n.kind==='phase'?'Novo grupo':next==='requirement'?'Novo requisito':'Novo subrequisito',n.id,'tertiary'):'')+
+        (n.kind==='phase'?btn('requirement','Novo requisito',n.id,'tertiary'):'')+
         (['phase','requirement'].includes(n.kind)?btn('rite','Adicionar rito',n.id,'tertiary'):'')+
-        (n.kind==='clause'?btn('clause','Adicionar subcláusula',n.id,'tertiary'):'')+
+        (n.kind==='clause'?btn('clause','Novo subgrupo',n.id,'tertiary'):'')+
         (n.kind==='phase'&&normalize(n.title)==='auditoria externa'?btn('audit_stages',actions.audit_stages,n.id,'tertiary'):'');
-      return `<div class="gi-context-head"><div><h3>${esc(n.title)}</h3><div class="norm-tags">${n.reference_code?'<span>'+esc(n.reference_code)+'</span>':''}<span>${esc(types[n.kind])} · ${esc(n.position)}</span><span>${n.enabled?'Ativo':'Inativo'}</span></div></div>
-        ${draft?'<div class="gi-actions">'+btn('edit','Editar',n.id,'primary')+(contextualActions?'<details class="gi-menu"><summary aria-label="Ações do elemento">⋯</summary><div>'+contextualActions+'</div></details>':'')+'</div>':''}</div>
+      return `<div class="gi-context-head"><h3>${esc(n.title)}</h3><div class="norm-tags">${n.reference_code?'<span>'+esc(n.reference_code)+'</span>':''}<span>${esc(types[n.kind])} · ${esc(n.position)}</span><span>${n.enabled?'Ativo':'Inativo'}</span></div>
+        ${n.summary?'<p>'+esc(n.summary)+'</p>':''}
+        ${draft?'<div class="gi-actions">'+btn('edit','Editar '+types[n.kind].toLowerCase(),n.id,'secondary')+contextualActions+'</div>':''}</div>
         ${'<div class="gi-tabs" role="group" aria-label="Detalhes do item">'+Object.entries(tabs).map(([key,[name]])=>
           '<button type="button" class="secondary" data-detail-tab="'+key+'" aria-pressed="'+(detailTab===key)+'">'+name+'</button>').join('')+'</div>'}
         ${Object.entries(tabs).map(([key,[,content]])=>'<div data-detail-panel="'+key+'" '+(detailTab===key?'':'hidden')+'>'+content+'</div>').join('')}`;
@@ -482,7 +486,9 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
       const path=node?pathOf(node):[];
       if(node&&groupOf(path[0])>=0)picksByPhase.set(groupOf(path[0]),node.id);
       address(s.id,v?.id,selectedNode);
-      pane.innerHTML=standardsBreadcrumb(path,esc)+(node?
+      const readOnly=v&&!draft?'<p class="norm-readonly">Versão '+esc((states[v.state]||'').toLowerCase())+' · Somente leitura.</p>'+
+        (editable?(record.versions.find(x=>x.state==='draft')?btn('open-draft','Abrir rascunho',record.versions.find(x=>x.state==='draft').id):btn('duplicate','Criar nova revisão')):''):'';
+      pane.innerHTML=standardsBreadcrumb(path,esc)+readOnly+(node?
         (linked.has(node.id)?'<h3>'+esc(node.title)+'</h3><p class="muted">'+esc(assetLabels[node.kind])+'</p>'+
           (node.instructions?'<p>'+esc(node.instructions)+'</p>':'')+
           (draft?btn('asset','Editar '+assetLabels[node.kind].toLowerCase(),node.kind+':'+node.parent+':'+node.assetId,'primary'):''):
@@ -832,7 +838,7 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
     if((node||a==='asset')&&find('.gi-context')?.offsetWidth){
       const pane=find('.gi-context');
       const previous=pane.innerHTML;
-      const path=pane.querySelector('.gi-breadcrumb')?.outerHTML||'';
+      const path=pane.querySelector('.norm-crumb-wrap')?.outerHTML||'';
       const leaving=pane.querySelector('[data-do=edit]')||pane;
       pane.innerHTML=path+'<h3>'+esc((n||request.data.id?'Editar ':'Adicionar ')+(node?types[kind]:assetLabels[request.data.kind]).toLowerCase())+'</h3>'+((n?.kind.endsWith('requirement')||kind.endsWith('requirement')||request.data.kind==='form_field'||request.data.kind==='question')?'<div class="norm-edit-grid"><form></form><aside class="norm-customer-preview"></aside></div>':'<form></form>')+'<p role="alert"></p>';
       form=pane.querySelector('form');
@@ -882,6 +888,7 @@ export function mountGlobalCatalog({root,api,esc,refresh,standardPhaseGroups,sta
     if(a==='cancel')return cancel();
     if(a==='close'){panel.replaceChildren();open.focus();return}
     if(a==='get'||a==='list')return load(value);
+    if(a==='open-draft')return load(record.model.id,value);
     if(a==='open-preview'||a==='open-history')return load(value,null,null,a==='open-preview'?'previa':'historico');
     if(a==='preview'){if(form===modalForm||cancel())renderPreview();return}
     if(a==='editor'){render();return}

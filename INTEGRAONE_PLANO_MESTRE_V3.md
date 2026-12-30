@@ -68,6 +68,12 @@ O incremento adiciona diagnóstico agregado do legado, indicadores centrais e a 
 - Breadcrumbs selecionam o ancestral e sincronizam fase, árvore e painel. A busca revela o caminho do resultado. Questões, atividades e documentos vinculados têm navegação contextual. O divisor ajusta a largura por ponteiro ou teclado.
 - Validação em Chromium com norma de 250 requisitos, navegação por teclado, expansão simultânea, recarga e resoluções de 390 a 1920 px. O hotfix utiliza as APIs existentes e não requer migration.
 
+### Hotfix · Painel contextual do Banco de Normas
+
+- O caminho do item usa navegação própria com uma linha, ancestrais clicáveis e controle para abrir o caminho completo. O painel direito preserva as dimensões e a interação da árvore aprovada.
+- As ações de cadastro e as contagens são apresentadas por nível. Recursos e nós usam os endpoints existentes. Versões protegidas indicam somente leitura. O editor mestre oferece criação de revisão ou acesso ao rascunho existente quando autorizado.
+- O ensaio local em Chrome, com as funções SQL do catálogo em um banco descartável, confirmou criação de grupo, requisito, questão e documento, contagens, recarga, navegação por ancestrais e versão publicada somente leitura. Foram capturados desktop e celular. O QA remoto estava `INACTIVE`. A publicação aguarda a homologação autenticada na aplicação completa.
+
 ## Etapa 2.4 · Catálogo e LPU
 
 - Catálogo com indicadores, filtros combináveis, paginação, exportação CSV e ações contextuais. A unidade acompanha o código e os valores monetários têm leitura própria.

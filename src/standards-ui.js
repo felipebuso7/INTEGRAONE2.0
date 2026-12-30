@@ -16,7 +16,7 @@ const mountStandardsTree=(${mountStandardsTree.toString()});
 const standardsBreadcrumb=(${standardsBreadcrumb.toString()});
 const resizeStandardsPanels=(${resizeStandardsPanels.toString()});
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const typeLabel={phases:'Fase',clauses:'Cláusula',requirements:'Requisito',items:'Item',tasks:'Tarefa padrão',documents:'Documento esperado'};
+const typeLabel={phases:'Fase',clauses:'Cláusula',requirements:'Requisito',items:'Questão',tasks:'Atividade',documents:'Solicitação de documento'};
 const childForms={phases:{label:'fase',endpoint:'phases',fields:'<input name="name" placeholder="Nome da fase" required>'},clauses:{label:'cláusula',endpoint:'clauses',fields:'<input name="title" placeholder="Título da cláusula" required><input name="code" placeholder="Código">'},requirements:{label:'requisito',endpoint:'requirements',fields:'<input name="title" placeholder="Título do requisito" required><input name="code" placeholder="Código">'},items:{label:'item',endpoint:'items',fields:'<input name="title" placeholder="Título do item" required><input name="code" placeholder="Código">'},tasks:{label:'tarefa padrão',endpoint:'tasks',fields:'<input name="title" placeholder="Título da tarefa" required>'},documents:{label:'documento esperado',endpoint:'documents',fields:'<input name="title" placeholder="Título do documento" required>'}};
 const feedback=document.createElement('p');feedback.setAttribute('role','status');
 q('#standards>p').after(feedback);
@@ -37,7 +37,7 @@ window.addEventListener('integralone:shell-ready',()=>{
   window.ioShowSection?.('standards');
 },{once:true});
 const childTypes={phases:['clauses'],clauses:['requirements'],requirements:['items'],items:['tasks','documents']};
-const addLabels={phases:'Adicionar cláusula',clauses:'Adicionar requisito',requirements:'Adicionar item',items:'Adicionar tarefa'};
+const addLabels={phases:'Novo grupo',clauses:'Novo requisito',requirements:'Nova questão',items:'Nova atividade'};
 let localState;
 function localWorkspace(detail,s,editable,bind){
   if(localState?.id!==s.id)localState={id:s.id,phase:0,term:'',selected:'',expanded:new Set(),picks:new Map()};
@@ -75,18 +75,23 @@ function localWorkspace(detail,s,editable,bind){
     state.phase=roots.findIndex(group=>group.includes(path[0]||entry));
     state.picks.set(state.phase,key);
     for(const parent of path)state.expanded.add(parent.key);
-    const extra=(addLabels[type]?'<button type="button" class="secondary" data-node-add="'+esc(key)+'">'+addLabels[type]+'</button>':'')+
-      (type==='requirements'?'<button type="button" class="secondary" data-add-rite="'+esc(node.id)+'">Adicionar rito</button>':'')+
-      (type==='items'?'<button type="button" class="secondary" data-node-add-document="'+esc(node.id)+'">Adicionar documento</button><button type="button" class="secondary" data-node-duplicate="'+esc(node.id)+'">Duplicar</button>':'')+
-      (node.status==='archived'?'':'<button type="button" class="text-action danger-text" data-node-delete="'+esc(key)+'" data-node-label="'+esc(title)+'">Excluir</button>');
+    const add=editable&&addLabels[type]?'<button type="button" class="secondary" data-node-add="'+esc(key)+'">'+addLabels[type]+'</button>':'';
+    const requestDocument=editable&&type==='items'?'<button type="button" class="secondary" data-node-add-document="'+esc(node.id)+'">Solicitar documento</button>':'';
     pane.innerHTML=standardsBreadcrumb([...path,entry],esc)+
       '<h3 tabindex="-1">'+esc(title)+'</h3><p class="muted">'+(node.code?esc(node.code)+' · ':'')+typeLabel[type]+' · '+esc(({inactive:'Inativo',archived:'Arquivado'})[node.status]||'Ativo')+'</p>'+
       (node.description?'<p>'+esc(node.description)+'</p>':'')+
-      (editable?'<div class="standard-node-actions"><button type="button" data-node-edit="'+esc(key)+'" data-node-title="'+esc(title)+'" data-node-order="'+esc(node.sort_order||1)+'" data-node-status="'+esc(node.status||'active')+'">Editar</button>'+
-      (extra?'<details class="standard-more"><summary aria-label="Ações do elemento">⋯</summary>'+extra+'</details>':'')+'</div>':'');
+      (editable?'<div class="standard-node-actions"><button type="button" class="secondary" data-node-edit="'+esc(key)+'" data-node-title="'+esc(title)+'" data-node-order="'+esc(node.sort_order||1)+'" data-node-status="'+esc(node.status||'active')+'">Editar '+typeLabel[type].toLowerCase()+'</button></div>':
+      '<p class="norm-readonly">Somente leitura. '+(s.scope==='global'?'As revisões são administradas no catálogo mestre por editores autorizados.':'Esta estrutura está protegida contra edição.')+'</p>');
     if(['phases','clauses','requirements','items'].includes(type)){
       const elements=entry.children.flatMap(function walk(item){return [item,...item.children.flatMap(walk)]});
-      pane.insertAdjacentHTML('beforeend',standardOverview({groups:elements.filter(item=>item.type==='clauses').length,questions:elements.filter(item=>item.type==='items').length,documents:elements.filter(item=>item.type==='documents').length},entry.children.map(child=>({id:child.key,title:child.title,icon:standardIcon(child.type==='clauses'?'clause':'requirement'),count:child.children.length})),esc));
+      const sections=type==='items'?[['Atividades','tasks',add],['Documentos solicitados','documents',requestDocument]]:
+        [['Grupos de trabalho','clauses',type==='phases'?add:''],['Requisitos','requirements',type==='clauses'?add:''],
+          ['Questões cadastradas','items',type==='requirements'?add:''],['Documentos solicitados','documents','']];
+      pane.insertAdjacentHTML('beforeend',sections.map(([label,kind,action])=>{
+        const entries=elements.filter(item=>item.type===kind);
+        return '<div class="norm-context-section"><div class="norm-context-section-head"><h4>'+label+' · '+entries.length+'</h4>'+action+'</div>'+
+          (entries.length?'<ul class="norm-related">'+entries.map(child=>'<li><button type="button" class="secondary" data-norm-locate="'+esc(child.key)+'">'+standardIcon(child.kind)+'<span>'+esc(child.title)+'</span></button></li>').join('')+'</ul>':'<p class="muted">Nenhum registro neste nível.</p>')+'</div>';
+      }).join(''));
     }
     bind();
     if(focus){pane.querySelector('h3').focus({preventScroll:true});if(matchMedia('(max-width:760px)').matches)pane.scrollIntoView({block:'nearest'})}

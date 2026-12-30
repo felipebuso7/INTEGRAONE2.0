@@ -38,11 +38,15 @@ export function mountStandardsTree(host, {roots,getChildren,match,expanded,selec
 }
 
 export function standardsBreadcrumb(path,esc){
-  const link=(id,title)=>'<button type="button" data-tree-crumb="'+esc(id)+'">'+esc(title)+'</button>';
-  const separator='<span aria-hidden="true">›</span>';
-  return '<nav class="norm-crumb gi-breadcrumb" aria-label="Caminho do item">'+
-    [path.length?link('','Jornada'):'<span aria-current="page">Jornada</span>',
-      ...path.map((node,index)=>index===path.length-1?'<span aria-current="page">'+esc(node.title)+'</span>':link(node.id,node.title))].join(separator)+'</nav>';
+  const entries=[{id:'',title:'Jornada'},...path];
+  const render=(node,current=false)=>current
+    ? '<span aria-current="page" title="'+esc(node.title)+'">'+esc(node.title)+'</span>'
+    : '<button type="button" data-tree-crumb="'+esc(node.id)+'" title="'+esc(node.title)+'">'+esc(node.title)+'</button>';
+  return '<div class="norm-crumb-wrap"><div role="navigation" class="norm-crumb gi-breadcrumb" aria-label="Caminho do item"><ol>'+
+    entries.map((node,index)=>'<li>'+(index?'<span class="norm-crumb-separator" aria-hidden="true">›</span>':'')+
+      render(node,index===entries.length-1)+'</li>').join('')+'</ol></div>'+
+    (path.length?'<details class="norm-full-path"><summary aria-label="Ver caminho completo">⋯</summary><ol>'+
+      entries.map((node,index)=>'<li>'+render(node,index===entries.length-1)+'</li>').join('')+'</ol></details>':'')+'</div>';
 }
 
 export function resizeStandardsPanels(workspace,divider){
